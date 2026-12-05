@@ -26,7 +26,7 @@ a{color:inherit;text-decoration:none}
 
 /* ---- 宇宙の地（全ページ共通・固定） ---- */
 #stars{position:fixed;inset:0;width:100%;height:100%;z-index:0}
-.grain{position:fixed;inset:0;z-index:30;pointer-events:none;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.grain{position:fixed;inset:0;z-index:30;pointer-events:none;opacity:.26;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 main{position:relative;z-index:1;overflow-x:clip}
 html{overflow-x:clip}
 
@@ -237,6 +237,8 @@ h1 .ob circle{fill:var(--ac)}
 .b2 .m{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.08em 0}
 .b2 .m>*{display:inline-block;will-change:transform}
 .b2 b{font-family:var(--en);font-weight:300;color:var(--ac);font-size:2.1em;line-height:.8;letter-spacing:-.01em;margin:0 .1em}
+#fx{position:absolute;left:0;top:0;width:0;height:0;z-index:1;pointer-events:none}
+#fx .cd{position:absolute;left:0;top:0;height:auto;overflow:visible;will-change:transform}
 .fvr{position:absolute;width:128px;height:64px;margin:-32px 0 0 -64px;z-index:5;pointer-events:none;opacity:0;transform-origin:64px 32px}
 .fvr img{position:relative;width:100%;height:100%;display:block}
 .fvr i{position:absolute;right:86%;top:50%;width:54px;height:22px;margin-top:-11px;border-radius:100% 0 0 100%/50%;background:var(--or);transform-origin:100% 50%;animation:fl .14s linear infinite alternate}
@@ -274,6 +276,7 @@ h1 .ob circle{fill:var(--ac)}
 <!-- ================= FV ================= -->
 <section class="fvw" id="top"><div class="fv" id="fv">
   <svg class="vx" id="vx" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+  <div id="fx" aria-hidden="true"></div>
   <div class="od" id="od" aria-hidden="true"></div>
   <div class="earth" aria-hidden="true"><img src="img/earth.webp" alt="" width="1100" height="1102"></div>
   <div id="ast" aria-hidden="true"><img class="astro" src="img/astro.webp" alt="" width="900" height="825"></div>
@@ -413,6 +416,25 @@ const swirl=(vx,specs)=>{const NS='http://www.w3.org/2000/svg';
     const b=document.createElementNS(NS,'path');b.setAttribute('d','M'+m.join('L'));b.setAttribute('class','st');b.style.animationDuration=(2.2+j*.7)+'s';vx.appendChild(b);});
 };
 swirl($('#vx'),[[38,236,28.5,36,6,'#e64e43'],[66,250,34.2,39.6,3.3,'#e9913c'],[92,262,38.2,43,2.1,'#23c322']]);
+/* ---- 渦の質感：筆の跡・飛び散るしずく・きらめき（決まった乱数で毎回同じ形） ---- */
+const paint=(vx,r0,r1,nS,nD)=>{const NS='http://www.w3.org/2000/svg';let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  const C=['#e64e43','#e9913c','#23c322','#2aa8f5','#9fd8ff','#ff7fb0','#ffd84a','#f6f1e4'],pt=(th,r)=>[(r*Math.cos(th*Math.PI/180)).toFixed(2),(r*Math.sin(th*Math.PI/180)).toFixed(2)];
+  const g=document.createElementNS(NS,'g');
+  for(let k=0;k<nS;k++){const t0=rnd()*360,len=12+rnd()*58,r=r0+rnd()*(r1-r0),dr=(rnd()-.3)*3,w=.25+rnd()*rnd()*2.2,c=C[k%C.length],o=[],i=[],n=22;
+    for(let q=0;q<=n;q++){const t=q/n,h=w*Math.pow(Math.sin(Math.PI*Math.pow(t,.7)),.8)/2*(1+.25*Math.sin(t*19+k));o.push(pt(t0+len*t,r+dr*t+h));i.push(pt(t0+len*t,r+dr*t-h));}
+    const a=document.createElementNS(NS,'path');a.setAttribute('d','M'+o.concat(i.reverse()).join('L')+'Z');a.setAttribute('fill',c);g.appendChild(a);
+    const m=1+Math.floor(rnd()*3);for(let q=0;q<m;q++){const d=document.createElementNS(NS,'ellipse'),th=t0+len+2+rnd()*9,[x,y]=pt(th,r+dr+(rnd()-.5)*2.4),s=.18+rnd()*.5;d.setAttribute('cx',x);d.setAttribute('cy',y);d.setAttribute('rx',(s*(1.2+rnd())).toFixed(2));d.setAttribute('ry',s.toFixed(2));d.setAttribute('transform',`rotate(${(th+90).toFixed(1)} ${x} ${y})`);d.setAttribute('fill',c);g.appendChild(d);}}
+  for(let k=0;k<nD;k++){const th=rnd()*360,r=r0-2+rnd()*(r1-r0+4),[x,y]=pt(th,r),s=.5+rnd()*1.1,c=C[(k*3+6)%C.length],e=document.createElementNS(NS,'path');
+    e.setAttribute('d',`M${x} ${y-s}Q${x} ${y} ${+x+s} ${y}Q${x} ${y} ${x} ${+y+s}Q${x} ${y} ${x-s} ${y}Q${x} ${y} ${x} ${y-s}Z`);e.setAttribute('fill',c);g.appendChild(e);}
+  vx.insertBefore(g,vx.firstChild);};
+paint($('#vx'),27,42.5,46,16);paint($('#vx2'),20,42,26,8);
+/* ---- 渦に乗って流れる制作物（画面パネル）：SPINOVA の HP の絵柄に合わせた平面の板 ---- */
+const fx=$('#fx'),PAL={w:['#f6f1e4','#d8cfb6','#2aa8f5'],m:['#ee4fe0','#b62fb0','#f6f1e4'],o:['#ff9a2e','#d96f10','#f6f1e4'],g:['#7be06a','#23a322','#f6f1e4'],b:['#2aa8f5','#1479c4','#f6f1e4'],n:['#4a5bdc','#2f3aa6','#f6f1e4']};
+const panel=k=>{const [c,d,i]=PAL[k],L=(x,y,w)=>`<rect x="${x}" y="${y}" width="${w}" height="7" rx="3.5" fill="${i}"/>`;
+  const body={w:`<rect x="10" y="26" width="46" height="46" rx="6" fill="${i}"/>${L(64,30,44)}${L(64,45,44)}${L(64,60,30)}`,m:`<circle cx="30" cy="48" r="15" fill="${i}"/>${L(54,36,54)}${L(54,52,40)}`,o:`<rect x="12" y="28" width="34" height="34" rx="6" fill="${i}"/>${L(54,30,54)}${L(54,45,54)}${L(54,60,36)}`,g:`<circle cx="32" cy="50" r="16" fill="${d}"/>${L(58,34,50)}${L(58,49,50)}${L(58,64,34)}`,b:`<rect x="10" y="26" width="100" height="26" rx="6" fill="${i}"/>${L(10,60,62)}`,n:`<rect x="12" y="62" width="14" height="14" rx="3" fill="${i}"/><rect x="34" y="48" width="14" height="28" rx="3" fill="${i}"/><rect x="56" y="36" width="14" height="40" rx="3" fill="${i}"/><rect x="78" y="26" width="14" height="50" rx="3" fill="#ffd84a"/>`}[k];
+  return `<svg class="cd" viewBox="0 0 120 92" xmlns="http://www.w3.org/2000/svg"><rect y="8" width="120" height="84" rx="10" fill="${d}"/><rect width="120" height="84" rx="10" fill="${c}"/><circle cx="12" cy="12" r="3.2" fill="${k=='w'?'#e64e43':i}"/><circle cx="22" cy="12" r="3.2" fill="${k=='w'?'#ffd84a':i}"/><circle cx="32" cy="12" r="3.2" fill="${k=='w'?'#23c322':i}"/>${body}</svg>`};
+/* [絵柄, 角度, 半径(u), 幅(u), 回る速さ, 傾き, 最初から見せる(1=PC・スマホ, 2=PC だけ)] */
+const CARDS=[['w',88,44,7,1,-14,1],['m',135,45,5.2,1.12,12,1],['o',147,45.5,5,.9,-8,2],['b',20,44,6.2,1.2,18,0],['g',62,46,5.4,.82,-20,0],['n',196,45,6,1.06,9,0],['w',236,44.5,5.2,.94,24,0],['o',272,46.5,6.4,1.16,-12,0],['m',310,45,5,.86,16,0],['b',338,46.5,5.6,1.04,-26,0],['g',172,47,4.6,1.24,6,0]].map(([k,a,r,w,v,t,s])=>{fx.insertAdjacentHTML('beforeend',panel(k));return{el:fx.lastElementChild,a,r,w,v,t,s}});
 swirl($('#vx2'),[[150,338,21.5,30,3.4,'#e64e43'],[178,372,24.6,35.4,2.1,'#e9913c'],[204,398,27.4,40,1.4,'#23c322']]);
 
 /* ---- 航路：各セクションの通過点をつないで1本の線にする ---- */
@@ -471,7 +493,7 @@ function rise(cs,ti,to){cs.forEach((c,i)=>{const d=i/cs.length*.5,a=ez(cl(ti*1.5
 function scene(p,t,dt){
   const W=fv.clientWidth,H=fv.clientHeight,sp=W<=820,k=sp?1.45:1,u=W/100*k;
   const eH=cl(p/.18),eA=ez(cl((p-.05)/.27)),tI=cl((p-.33)/.12),tI2=cl((p-.37)/.12),tO=cl((p-.66)/.07),eC=cl((p-.76)/.24),eC2=eC*eC;
-  const RB=Math.min(W,H)*(sp?.4:.28),fs=parseFloat(getComputedStyle(b2t).fontSize),sB=RB/(43*u),S=lp(1,sB,eA),S2=S*(1+eC2*5);
+  const RB=Math.min(W,H)*(sp?.36:.25),fs=parseFloat(getComputedStyle(b2t).fontSize),sB=RB/(43*u),S=lp(1,sB,eA),S2=S*(1+eC2*5);
   const jit=still?0:6*ez(cl((p-.66)/.05))*(1-cl((p-.78)/.04));
   const cyB=.47*H,cx=lp(sp?.82*W:.88*W,.5*W,eA)+Math.sin(t*.09)*jit,cy=lp(sp?-.05*H:-.06*H,cyB,eA)+Math.cos(t*.11)*jit;
   acc+=dt*.02*eA*(1+eC*7);
@@ -479,6 +501,9 @@ function scene(p,t,dt){
   vxe.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%) scale(${S2}) rotate(${R}deg)`;vxe.style.opacity=1-eC2;
   earth.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%) scale(${S*(1-eC2)})`;
   od.style.transform=`translate(${cx}px,${cy}px)`;od.style.setProperty('--k',k*S2);od.style.opacity=1-eC2;
+  CARDS.forEach(c=>{const an=c.a+R*c.v,a=an*Math.PI/180,r=c.r*u*S*(1+eC2*7*c.v),on=c.s==1||(c.s==2&&!sp)?1:eA;
+    c.el.style.width=c.w*u+'px';c.el.style.opacity=on*(1-eC2);
+    c.el.style.transform=`translate(${cx+Math.cos(a)*r}px,${cy+Math.sin(a)*r}px) translate(-50%,-50%) rotate(${c.t+(an-c.a)*.5+(still?0:Math.sin(t*.0011+c.a)*7)}deg) scale(${lp(1,Math.max(S*1.75,.55),eA)})`;});
   const flip=360*ez(cl((p-.42)/.1)),ra=(115+R)*Math.PI/180,rr=31.5*u*S*(1+eC2*5);
   ast.style.transform=`translate(${cx+Math.cos(ra)*rr}px,${cy+Math.sin(ra)*rr}px) rotate(${R+flip+eC*540}deg) scale(${lp(1,.62,eA)})`;ast.style.opacity=1-eC2;
   hl.forEach((e,i)=>e.style.transform=`translateY(${-112*ez(cl(eH*1.5-i*.2))}%)`);
@@ -486,8 +511,8 @@ function scene(p,t,dt){
   box.style.visibility=eH>=1?'hidden':'visible';
   if(gfv)gfv.style.opacity=1-eH*3;if(scr)scr.style.opacity=1-eH*4;
   b2t.style.visibility=b2b.style.visibility=tI>0&&tO<1?'visible':'hidden';
-  b2t.style.transform=`translate(-50%,-50%) translateY(${Math.max(sp?84:100,cyB-RB-fs*1.3)}px)`;
-  b2b.style.transform=`translate(-50%,-50%) translateY(${Math.min(H-fs*1.2,cyB+RB+fs*1.15)}px)`;
+  b2t.style.transform=`translate(-50%,-50%) translateY(${Math.max(sp?84:100,cyB-RB*1.2-fs*1.05)}px)`;
+  b2b.style.transform=`translate(-50%,-50%) translateY(${Math.min(H-fs*1.2,cyB+RB*1.2+fs*.95)}px)`;
   rise(cT,tI,tO);rise(cB,tI2,tO);
   const pop=ez(cl((p-.5)/.07)),er=26*u*S,l=Math.pow(eC,1.4),X0=cx,Y0=cy-er-30,X1=cx+.30*W,Y1=cy-.8*H,X3=(sp?.92:.62)*W,Y3=H-.012*fvw.offsetHeight,X2=X3,Y2=cy+.05*H,m=1-l;
   const bx=m*m*m*X0+3*m*m*l*X1+3*m*l*l*X2+l*l*l*X3,by=m*m*m*Y0+3*m*m*l*Y1+3*m*l*l*Y2+l*l*l*Y3;
