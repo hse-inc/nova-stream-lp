@@ -16,7 +16,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:var(--jp);font-weight:500;color:var(--w);background:var(--bg);font-size:16px;line-height:2;-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{margin:0;font-family:var(--jp);font-weight:500;color:var(--w);background:var(--bg);font-size:16px;line-height:2;-webkit-text-size-adjust:100%;overflow-x:clip}
 svg{display:block}
 a{color:inherit;text-decoration:none}
 .n{white-space:nowrap}
@@ -224,6 +224,32 @@ h1 .ob circle{fill:var(--ac)}
   .nx .in{padding:0 20px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* ---- FV：スクロールで進む場面（ここから下は場面用） ---- */
+.fvw{position:relative;height:320vh}
+.fv{position:sticky;top:0;height:100vh;min-height:0}
+.static .fvw{height:auto}.static .fv{position:relative;min-height:700px}
+.earth,#vx,.od,#ast,.fvr,.cdn{left:0;top:0;will-change:transform}
+.earth{transform:none}
+#ast{position:absolute;width:0;height:0;z-index:2}
+#ast .astro{left:0;top:0;transform:translate(-50%,-82%)}
+.fv .box{transform-origin:0 100%;will-change:transform,opacity}
+.b2{position:absolute;left:50%;top:0;margin:0;z-index:3;font-weight:900;font-size:min(8vw,9.4vh);line-height:1.2;white-space:nowrap;opacity:0;pointer-events:none;will-change:transform,opacity}
+.b2 b{font-family:var(--en);font-weight:600;color:var(--ac);font-size:1.25em;letter-spacing:-.02em;margin:0 .04em}
+.cdn{position:absolute;z-index:4;margin:0;font-family:var(--en);font-weight:600;font-size:min(30vw,34vh);line-height:1;color:var(--w);-webkit-text-stroke:.09em var(--bg);paint-order:stroke fill;opacity:0;pointer-events:none;white-space:nowrap}
+.fvr{position:absolute;width:128px;height:64px;margin:-32px 0 0 -64px;z-index:5;pointer-events:none;opacity:0;transform-origin:64px 32px}
+.fvr img{position:relative;width:100%;height:100%;display:block}
+.fvr i{position:absolute;right:86%;top:50%;width:54px;height:22px;margin-top:-11px;border-radius:100% 0 0 100%/50%;background:var(--or);transform-origin:100% 50%;animation:fl .14s linear infinite alternate}
+.fvr i::after{content:"";position:absolute;right:0;top:25%;width:56%;height:50%;border-radius:100% 0 0 100%/50%;background:#ffd84a}
+.fl{position:absolute;inset:0;background:var(--w);opacity:0;pointer-events:none;z-index:6}
+.scr{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--w)}
+.scr::after{content:"";width:1px;height:34px;background:var(--w);transform-origin:50% 0;animation:scr 1.6s ease-in-out infinite}
+@keyframes scr{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.static .scr{display:none}
+.nx .h2,.nx p,.nx a{position:relative;z-index:2}
+.vx2{will-change:transform}
+@media(max-width:820px){.b2{font-size:8.2vw}.fvr{width:92px;height:46px;margin:-23px 0 0 -46px;transform-origin:46px 23px}.fvr i{width:38px;height:16px;margin-top:-8px}.scr{display:none}}
+@media(prefers-reduced-motion:reduce){.fvw{height:auto}.fv{position:relative;min-height:700px}}
 </style>
 </head>
 <body>
@@ -246,11 +272,11 @@ h1 .ob circle{fill:var(--ac)}
 <div id="ship" aria-hidden="true"><i></i><img src="img/rocket.webp" alt="" width="700" height="348"></div>
 
 <!-- ================= FV ================= -->
-<section class="fv" id="top">
+<section class="fvw" id="top"><div class="fv" id="fv">
   <svg class="vx" id="vx" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
   <div class="od" id="od" aria-hidden="true"></div>
   <div class="earth" aria-hidden="true"><img src="img/earth.webp" alt="" width="1100" height="1102"></div>
-  <img class="astro" src="img/astro.webp" alt="" width="900" height="825" aria-hidden="true">
+  <div id="ast" aria-hidden="true"><img class="astro" src="img/astro.webp" alt="" width="900" height="825"></div>
   <p class="gag abs g-fv" aria-hidden="true">制作の波、乗りこなし中。</p>
   <div class="in box">
     <p class="mono"><b>●</b>&nbsp; Web 制作業界の、新しい BPO サービス</p>
@@ -265,7 +291,13 @@ h1 .ob circle{fill:var(--ac)}
       <a class="btn f" href="#nx">まずは相談する</a>
     </div>
   </div>
-</section>
+  <p class="b2" id="b2t" aria-hidden="true">月<b id="n30">30</b>本が、</p>
+  <p class="b2" id="b2b" aria-hidden="true">止まらずに回り続ける。</p>
+  <p class="cdn" id="cdn" aria-hidden="true"></p>
+  <div class="fvr" id="fvr" aria-hidden="true"><i></i><img src="img/rocket.webp" alt="" width="700" height="348"></div>
+  <div class="fl" id="fl" aria-hidden="true"></div>
+  <p class="mono scr" aria-hidden="true">Scroll</p>
+</div></section>
 
 <!-- ================= 01 ================= -->
 <section class="s1" id="s1">
@@ -391,12 +423,12 @@ swirl($('#vx2'),[[150,338,21.5,30,3.4,'#e64e43'],[178,372,24.6,35.4,2.1,'#e9913c
 
 /* ---- 航路：各セクションの通過点をつないで1本の線にする ---- */
 const main=$('#main'),route=$('#route'),bg=route.querySelector('.bg'),fg=route.querySelector('.fg'),ship=$('#ship');
-let len=0,W=0,Lm=1,marks=[],TB=[];const LOOP=4;const hud=$('#hud'),hs=$('#hs'),hk=$('#hk'),hb=$('#hb'),hd=$('#hd');
+let len=0,W=0,Lm=1,marks=[],TB=[];const LOOP=3;const hud=$('#hud'),hs=$('#hs'),hk=$('#hk'),hb=$('#hb'),hd=$('#hd');
 const STG=[['#top','00','Launch'],['#s1','01','Gravity'],['#s2','02','Orbit'],['#s3','03','Moon Base'],['#nx','04','To Saturn']];
 function pts(){
   W=document.documentElement.clientWidth;const sp=W<=820, m0=main.getBoundingClientRect().top;
   const at=(sel,fx,fy)=>{const r=$(sel).getBoundingClientRect();return [sp?W*.92:W*fx, r.top-m0+r.height*fy];};
-  const P=[at('#top',.80,.70),at('#top',.62,.99),at('#s1',.50,.20),at('#s1',.50,.52),at('#stmt',.80,.5),at('#hd2',.612,.45),at('#met',.612,1.04),at('#tl',.50,.02),at('#tl',.50,1)];
+  const P=[at('#top',.62,.988),at('#s1',.50,.20),at('#s1',.50,.52),at('#stmt',.80,.5),at('#hd2',.612,.45),at('#met',.612,1.04),at('#tl',.50,.02),at('#tl',.50,1)];
   const r=$('#moon').getBoundingClientRect(),mx=sp?W*.92:r.left-8;
   P.push([mx,r.top-m0-r.height*.06]);
   if(!sp){P.push([mx,r.top-m0+r.height*.36]);P.push([r.left+r.width*.2,r.top-m0+r.height*1.08]);}
@@ -433,6 +465,50 @@ function move(){
   fg.style.strokeDashoffset=len-L;ship.style.transform=`translate(${p.x}px,${p.y}px) rotate(${ang}deg)`;
   const mt=main.getBoundingClientRect().top;document.querySelectorAll('.stp').forEach(el=>{const r=el.getBoundingClientRect();el.classList.toggle('on',r.top-mt+r.height/2<=p.y+2);});
 }
+
+/* ---- FV：スクロールで進む場面（発進 → 渦に乗る → 月30本 → 秒読み → 発射） ---- */
+const fvw=$('#top'),fv=$('#fv'),earth=$('.earth'),vxe=$('#vx'),ast=$('#ast'),box=$('.fv .box'),gfv=$('.g-fv'),b2t=$('#b2t'),b2b=$('#b2b'),cdn=$('#cdn'),fvr=$('#fvr'),fl=$('#fl'),n30=$('#n30'),vx2=$('#vx2'),scr=$('.scr');
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ez=t=>t*t*(3-2*t),lp=(a,b,t)=>a+(b-a)*t;
+let pV=0,acc=0,tPrev=0;
+function scene(p,t,dt){
+  const W=fv.clientWidth,H=fv.clientHeight,sp=W<=820,k=sp?1.45:1,u=W/100*k;
+  const eH=cl(p/.18),eA=ez(cl((p-.05)/.27)),eBi=ez(cl((p-.33)/.1)),eB=eBi*(1-ez(cl((p-.58)/.05))),eC=cl((p-.78)/.22),eC2=eC*eC;
+  const RB=Math.min(W,H)*(sp?.4:.3),fs=parseFloat(getComputedStyle(b2t).fontSize),sB=RB/(43*u),S=lp(1,sB,eA),S2=S*(1+eC2*5);
+  const jit=still?0:6*ez(cl((p-.62)/.05))*(1-cl((p-.80)/.04));
+  const cyB=.47*H,cx=lp(sp?.82*W:.88*W,.5*W,eA)+Math.sin(t*.09)*jit,cy=lp(sp?-.05*H:-.06*H,cyB,eA)+Math.cos(t*.11)*jit;
+  acc+=dt*.02*eA*(1+eC*7);
+  const R=(still?0:5*Math.sin(t*.0007)*(1-eA))-acc-p*300;
+  vxe.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%) scale(${S2}) rotate(${R}deg)`;vxe.style.opacity=1-eC2;
+  earth.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%) scale(${S*(1-eC2)})`;
+  od.style.transform=`translate(${cx}px,${cy}px)`;od.style.setProperty('--k',k*S2);od.style.opacity=1-eC2;
+  const flip=360*ez(cl((p-.42)/.1)),ra=(115+R)*Math.PI/180,rr=31.5*u*S*(1+eC2*5);
+  ast.style.transform=`translate(${cx+Math.cos(ra)*rr}px,${cy+Math.sin(ra)*rr}px) rotate(${R+flip+eC*540}deg) scale(${lp(1,.62,eA)})`;ast.style.opacity=1-eC2;
+  box.style.transform=`translateY(${-eH*12}vh) scale(${1+eH*.22})`;box.style.opacity=1-eH*1.5;box.style.filter=eH>0&&eH<1?`blur(${eH*8}px)`:'none';box.style.visibility=eH>=.7?'hidden':'visible';
+  if(gfv)gfv.style.opacity=1-eH*3;if(scr)scr.style.opacity=1-eH*4;
+  b2t.style.opacity=b2b.style.opacity=eB;
+  b2t.style.transform=`translate(-50%,-50%) translateY(${Math.max(92,cyB-RB-fs*.85)-(1-eBi)*40}px) scale(${lp(1.25,1,eBi)})`;
+  b2b.style.transform=`translate(-50%,-50%) translateY(${Math.min(H-fs,cyB+RB+fs*.85)+(1-eBi)*40}px) scale(${lp(1.25,1,eBi)})`;
+  n30.textContent=Math.round(30*eBi);
+  const ci=Math.floor((p-.62)/.045),cf=((p-.62)/.045)%1;
+  if(p>=.62&&ci<4){cdn.textContent=['3','2','1','GO!'][ci];cdn.style.opacity=cf<.75?1:(1-cf)/.25;cdn.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%) scale(${(ci==3?.62:1)*(1.7-.7*ez(cl(cf*3.2)))}) rotate(${ci==3?-6:0}deg)`;}else cdn.style.opacity=0;
+  const pop=ez(cl((p-.5)/.07)),er=26*u*S,l=Math.pow(eC,1.4),X0=cx,Y0=cy-er-30,X1=cx+.30*W,Y1=cy-.8*H,X3=(sp?.92:.62)*W,Y3=H-.012*fvw.offsetHeight,X2=X3,Y2=cy+.05*H,m=1-l;
+  const bx=m*m*m*X0+3*m*m*l*X1+3*m*l*l*X2+l*l*l*X3,by=m*m*m*Y0+3*m*m*l*Y1+3*m*l*l*Y2+l*l*l*Y3;
+  const dx=3*m*m*(X1-X0)+6*m*l*(X2-X1)+3*l*l*(X3-X2),dy=3*m*m*(Y1-Y0)+6*m*l*(Y2-Y1)+3*l*l*(Y3-Y2);
+  const done=p>=.997;ship.style.opacity=still||done?1:0;fvr.style.opacity=done?0:pop;fvr.style.transform=`translate(${bx+Math.sin(t*.13)*jit*.6}px,${by}px) rotate(${l>0?Math.atan2(dy,dx)*180/Math.PI:-90}deg) scale(${pop*lp(.85,1,l)*(l>0&&l<1?1+.5*Math.sin(Math.PI*l):1)})`;
+  fvr.firstElementChild.style.opacity=cl((p-.66)/.04);
+  fl.style.opacity=.6*Math.max(0,1-Math.abs(p-.80)/.022);
+  sc.style.transform=eC2>0?`scale(${1+eC2*.6})`:'none';
+}
+function frame(now){
+  const dt=tPrev?Math.min(64,now-tPrev):16;tPrev=now;
+  const r=fvw.getBoundingClientRect(),tot=fvw.offsetHeight-innerHeight,pT=still||tot<=0?0:cl(-r.top/tot);
+  pV+=(pT-pV)*Math.min(1,dt*.009);if(Math.abs(pT-pV)<.0004)pV=pT;
+  if(r.bottom>-80)scene(pV,now,dt);
+  const q=vx2.getBoundingClientRect();if(q.top<innerHeight&&q.bottom>0)vx2.style.transform=`translate(-50%,-50%) rotate(${8+12*Math.sin(now*.0007)+cl((innerHeight-q.top-q.height/2)/innerHeight,-1,1)*10}deg) scale(${1+.03*Math.sin(now*.0011)})`;
+  requestAnimationFrame(frame);
+}
+scene(0,0,0);if(!still)requestAnimationFrame(frame);addEventListener('resize',()=>scene(pV,performance.now(),0));
+
 let tick=false;addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{move();tick=false;});},{passive:true});
 addEventListener('resize',()=>{stars();build();});
 stars();build();
