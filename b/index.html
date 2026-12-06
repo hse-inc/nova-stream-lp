@@ -23,8 +23,6 @@ a{color:inherit;text-decoration:none}
 .in{max-width:1280px;margin:0 auto;padding:0 var(--pad);position:relative;z-index:2}
 .mono{font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);line-height:1.8}
 .mono b{font-weight:500;color:var(--ac)}
-.tag{font-weight:700;font-size:clamp(14px,1.3vw,18px);letter-spacing:.08em;line-height:1.6;margin:0;color:var(--w)}
-.tag b{color:var(--ac);margin-right:.6em}
 
 /* ---- 宇宙の地（全ページ共通・固定） ---- */
 #stars{position:fixed;inset:0;width:100%;height:100%;z-index:0}
@@ -132,13 +130,13 @@ h1 .ob circle{fill:var(--ac)}
 .met{display:grid;grid-template-columns:repeat(3,1fr);margin-top:56px;max-width:62%;border-top:1px solid var(--line)}
 .met div{padding:22px 24px 0 0}
 .met div+div{padding-left:24px;border-left:1px solid var(--line)}
-.met b{display:block;white-space:nowrap;font-family:var(--en);font-weight:300;font-size:clamp(44px,5.6vw,84px);line-height:1;letter-spacing:-.02em;margin:10px 0 8px}
+.met b{display:block;font-family:var(--en);font-weight:300;font-size:clamp(44px,5.6vw,84px);line-height:1;letter-spacing:-.02em;margin:10px 0 8px}
 .met b i{font-family:var(--jp);font-style:normal;font-weight:700;font-size:.24em;margin-left:6px;letter-spacing:0}
 .met p{margin:0;font-size:13px;line-height:1.8;color:#b9bdcc;font-weight:400}
-.tl{position:relative;margin-top:clamp(64px,7vw,96px)}
+.tl{position:relative;margin-top:clamp(90px,11vw,160px)}
 .tl .cap{margin:0 0 30px;text-align:center}
 .tl .cap span{background:var(--bg);padding:4px 16px;position:relative;z-index:5}
-.stp{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:clamp(120px,11vw,160px);align-items:center}
+.stp{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:clamp(150px,15vw,210px);align-items:center}
 .stp .c{grid-column:1;text-align:right;padding-right:clamp(48px,7vw,110px)}
 .stp:nth-of-type(odd) .c{grid-column:2;text-align:left;padding:0 0 0 clamp(48px,7vw,110px)}
 .stp::before{content:"";position:absolute;left:50%;top:50%;width:13px;height:13px;margin:-6.5px;border-radius:50%;background:var(--bg);border:1.5px solid var(--w);z-index:5;transition:background .3s,box-shadow .3s}
@@ -199,7 +197,7 @@ h1 .ob circle{fill:var(--ac)}
   #lg{transform:translate(-100%,0);margin-top:12px}
   .gag{font-size:12px}
   .g-fv{display:none}
-  .vx2{--k:1.15}.nx .sat{margin-bottom:64px}
+  .vx2{--k:1.7}
   .s2 .ring{display:none}
   .hud{left:12px;bottom:12px;gap:10px;padding:5px 14px;font-size:10px}.hud .bar{width:54px}.hud .km{min-width:0}
   .fv{min-height:max(100vh,740px)}
@@ -228,7 +226,7 @@ h1 .ob circle{fill:var(--ac)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 
 /* ---- FV：スクロールで進む場面（ここから下は場面用） ---- */
-.fvw{position:relative;height:250vh}
+.fvw{position:relative;height:320vh}
 .fv{position:sticky;top:0;height:100vh;min-height:0}
 .static .fvw{height:auto}.static .fv{position:relative;min-height:700px}
 .earth,#vx,.od,#ast,.fvr{left:0;top:0;will-change:transform}
@@ -284,9 +282,9 @@ h1 .ob circle{fill:var(--ac)}
   <div id="ast" aria-hidden="true"><img class="astro" src="img/astro.webp" alt="" width="900" height="825"></div>
   <p class="gag abs g-fv" aria-hidden="true">制作の波、乗りこなし中。</p>
   <div class="in box">
-    <p class="tag"><b>●</b>Web 制作業界の、新しい BPO サービス</p>
+    <p class="mono"><b>●</b>&nbsp; Web 制作業界の、新しい BPO サービス</p>
     <h1><span class="l"><span>制作を、</span></span><span class="l l2"><span><span class="ob">軌道<svg viewBox="0 0 200 100" preserveAspectRatio="none"><ellipse cx="100" cy="50" rx="98" ry="46"/><circle r="3"><animateMotion dur="5s" repeatCount="indefinite" path="M2,50 A98,46 0 1,1 198,50 A98,46 0 1,1 2,50"/></circle></svg></span>に乗せる。</span></span></h1>
-    <p class="sub"><span class="n">制作が、止まらずに回り続ける。</span><br><span class="n">営業とディレクションに集中できる、</span><span class="n">制作のスキームを構築します。</span></p>
+    <p class="sub"><span class="n">制作が、止まらずに回り続ける。</span><br><span class="n">その制作のスキームを、</span><span class="n">あなたの事業のために構築します。</span></p>
     <div class="foot">
       <a class="btn f" href="#nx">まずは相談する</a>
     </div>
@@ -494,7 +492,7 @@ const cT=chars(b2t),cB=chars(b2b);
 function rise(cs,ti,to){cs.forEach((c,i)=>{const d=i/cs.length*.5,a=ez(cl(ti*1.5-d)),o=ez(cl(to*1.5-d));c.style.transform=`translateY(${(1-a)*108-o*108}%)`})}
 function scene(p,t,dt){
   const W=fv.clientWidth,H=fv.clientHeight,sp=W<=820,k=sp?1.45:1,u=W/100*k;
-  const eH=cl(p/.18),eA=ez(cl((p-.05)/.27)),tI=cl((p-.29)/.12),tI2=cl((p-.33)/.12),tO=cl((p-.66)/.07),eC=cl((p-.76)/.24),eC2=eC*eC;
+  const eH=cl(p/.18),eA=ez(cl((p-.05)/.27)),tI=cl((p-.33)/.12),tI2=cl((p-.37)/.12),tO=cl((p-.66)/.07),eC=cl((p-.76)/.24),eC2=eC*eC;
   const RB=Math.min(W,H)*(sp?.36:.25),fs=parseFloat(getComputedStyle(b2t).fontSize),sB=RB/(43*u),S=lp(1,sB,eA),S2=S*(1+eC2*5);
   const jit=still?0:6*ez(cl((p-.66)/.05))*(1-cl((p-.78)/.04));
   const cyB=.47*H,cx=lp(sp?.82*W:.88*W,.5*W,eA)+Math.sin(t*.09)*jit,cy=lp(sp?-.05*H:-.06*H,cyB,eA)+Math.cos(t*.11)*jit;
