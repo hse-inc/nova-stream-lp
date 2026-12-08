@@ -37,7 +37,7 @@ main{position:relative;z-index:1}
 #rk{position:fixed;z-index:50;visibility:hidden}
 
 /* ───── FV ───── */
-#fv{height:350vh;position:relative}
+#fv{height:320vh;position:relative}
 .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #fvs{position:absolute;inset:0}
 #fvs svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -395,7 +395,7 @@ function buildFV(){
   for(const c of cards){const a=c.i*2.4+1,ro=rx*(.8+c.r1*.55);c.cx=SP?cl(cx+Math.cos(a)*ro*1.05,30,W-30):cl(cx+Math.cos(a)*ro*1.15,W*.5,W-50);c.cy=SP?cl(cy+Math.sin(a)*ro*.8,Math.max(cy-ry-50,hb+26),H-28):cl(cy+Math.sin(a)*ro*1.25,90,H-60);c.rot=(c.r2-.5)*70}
   F={at,S0,C,Smax,sA,sB,L1:S0+C,cx,cy,ed,lane,end,yr};
 }
-const LAUNCH=.78;
+const LAUNCH=.9;
 function fvFrame(p,dt,pp){
   const e=cl(p/LAUNCH),head=F.Smax*Math.pow(e,1.55);
   const fr=cl(head/F.L1);$('#tp').style.strokeDashoffset=$('#tg').style.strokeDashoffset=1-fr;
@@ -415,8 +415,8 @@ function fvFrame(p,dt,pp){
   const overE=Math.hypot(x-F.cx,y-F.cy)<F.ed*.5;if(!(back&&overE))flame(x,y,a,s,thr,dt);
   if(pp<LAUNCH&&p>=LAUNCH&&p-pp<.2)boom(F.end.x,F.end.y,1);
   /* 文字 */
-  const o=1-sm((p-.68)/.09);hci.style.opacity=o;hci.style.transform=`translateX(${(o-1)*60}px)`;hci.style.pointerEvents=o<.3?'none':'';
-  late.classList.toggle('on',p>.4&&p<.9);$('#scr').style.opacity=p>.02?0:1;
+  const o=1-sm((p-.785)/.1);hci.style.opacity=o;hci.style.transform=`translateX(${(o-1)*60}px)`;hci.style.pointerEvents=o<.3?'none':'';
+  late.classList.toggle('on',p>.46&&p<.97);$('#scr').style.opacity=p>.02?0:1;
 }
 
 /* ── 月 ── */
