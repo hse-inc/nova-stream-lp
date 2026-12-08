@@ -7,7 +7,7 @@
 <title>Nova Stream｜制作を、軌道に乗せる。（パターンD）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&family=Noto+Sans+JP:wght@500;700;900&family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#070a13;--w:#f6f1e4;--dim:#9aa0bb;--line:rgba(246,241,228,.2);--ac:#ff8a2a;--rd:#e64e43;--gr:#35c93a;--sk:#2aa8f5;--mg:#ee4fe0;--nv:#101a4a;--pad:min(5vw,72px);--rw:120px;--en:Montserrat,sans-serif;--jp:"Noto Sans JP",sans-serif}
 *{box-sizing:border-box}
@@ -57,7 +57,7 @@ main{position:relative;z-index:1}
 #hw{will-change:transform}
 .hci{will-change:transform,opacity}
 .tg{display:inline-block;font-weight:800;font-size:15px;line-height:1.5;background:#fff;color:#14102a;border-radius:999px;padding:6px 18px;margin-bottom:26px;box-shadow:0 4px 0 rgba(8,12,40,.3)}
-h1{font-weight:900;font-size:clamp(44px,8.1vw,132px);line-height:1.2;letter-spacing:-.01em;white-space:nowrap;color:#fff;-webkit-text-stroke:.17em #0b0f2a;paint-order:stroke fill;filter:drop-shadow(.06em .075em 0 #0b0f2a);transform:rotate(-4deg) skewX(-7deg);transform-origin:50% 50%}
+h1{font-weight:900;font-size:clamp(44px,8.1vw,132px);line-height:1.2;letter-spacing:-.01em;white-space:nowrap;transform:rotate(-4deg) skewX(-7deg);transform-origin:50% 50%}
 h1 .l{display:inline}
 h1 .l>span{display:inline-block;animation:up .8s 1.85s cubic-bezier(.2,.9,.2,1) both}
 h1 .l:nth-child(2)>span{animation-delay:1.97s}
@@ -68,15 +68,8 @@ h1 .l:nth-child(2)>span{animation-delay:1.97s}
 .hd{animation:fi .6s 2.2s backwards}
 @media(prefers-reduced-motion:reduce){#earth,.tg,#fb,.hd,h1 .l>span{animation:none}}
 #kd{color:var(--ac)}
-/* 見出しの見せ方の候補（?h=1〜4 で切り替え。決まったら1つに絞る） */
-.h1 h1,.h2 h1,.h3 h1,.h4 h1{-webkit-text-stroke:0;filter:none}
-.h1 h1 .l>span,.h4 h1 .l>span{padding:.04em .2em .08em;border-radius:.14em;margin:0 .06em;line-height:1.15}
-.h1 h1 .l>span{background:#fff;color:#14102a;box-shadow:.055em .075em 0 #0b0f2a}
-.h1 h1 .l:nth-child(2)>span{rotate:1.6deg}
-.h4 h1 .l>span{background:#0b0f2a;color:#fff;box-shadow:.055em .075em 0 var(--ac)}
-.h4 h1 .l:nth-child(2)>span{rotate:1.6deg}
-.h2 h1{font-family:"M PLUS Rounded 1c",var(--jp);font-weight:900;text-shadow:0 .05em 0 #0b0f2a,0 0 .22em #070a13,0 0 .5em #070a13,0 0 .9em rgba(7,10,19,.9)}
-.h3 h1{font-family:"Dela Gothic One",var(--jp);font-weight:400;font-size:clamp(40px,7.2vw,118px);-webkit-text-stroke:.07em #0b0f2a;paint-order:stroke fill;filter:drop-shadow(.045em .06em 0 #0b0f2a)}
+h1 .l>span{padding:.04em .2em .08em;border-radius:.14em;margin:0 .06em;line-height:1.15;background:#fff;color:#14102a;box-shadow:.055em .075em 0 #0b0f2a}
+h1 .l:nth-child(2)>span{rotate:1.6deg}
 @keyframes up{from{transform:translateY(40%) scale(.6);opacity:0}60%{transform:translateY(-6%) scale(1.06);opacity:1}}
 .rail{height:0;position:relative}
 #fb{display:flex;justify-content:center;align-items:center;gap:18px;will-change:transform}
@@ -278,8 +271,8 @@ h2{font-weight:900;font-size:clamp(32px,4.2vw,62px);line-height:1.28;margin:16px
   <div class="bd c1"><div class="in">
     <div class="two">
       <div>
-        <p class="kk rv"><b>01</b>Earth ／ 重力を振り切る</p>
-        <h2 class="rv"><span class="n">事業を縛る重力は、</span><wbr><span class="n">制作だった。</span></h2>
+        <p class="kk rv"><b>01</b>課題</p>
+        <h2 class="rv"><span class="n">受注を止めていたのは、</span><wbr><span class="n">制作の手数だった。</span></h2>
         <p class="ld rv">売上を5倍、10倍にしたい。受注は取れている。それでも飛び立てないのは、作る側が追いつかないからです。</p>
       </div>
       <div class="drw rv"><img class="dr" src="img/drag.webp" alt="" loading="lazy"></div>
@@ -296,7 +289,7 @@ h2{font-weight:900;font-size:clamp(32px,4.2vw,62px);line-height:1.28;margin:16px
   <div class="bd c3"><div class="in">
     <div class="two">
       <div>
-        <p class="kk rv"><b>02</b>Orbit ／ 月へ向かう航路</p>
+        <p class="kk rv"><b>02</b>仕組み</p>
         <h2 class="rv"><span class="n">人を足すのではなく、</span><wbr><span class="n">回り続ける仕組みを。</span></h2>
         <p class="ld rv">制作が回り続ける仕組みを組みます。速さも量も、質を落とさずに出せます。</p>
       </div>
@@ -320,15 +313,15 @@ h2{font-weight:900;font-size:clamp(32px,4.2vw,62px);line-height:1.28;margin:16px
     <div class="beam" id="beam"></div>
     <div class="mrot" id="mrot"></div>
     <div class="chip" id="chE"><b>EARTH</b><span>あなたの会社が集中すること</span><strong>営業活動 ／ 案件のディレクション</strong></div>
-    <div class="chip" id="chM"><b>MOON</b><span>Nova Stream の基地が動かすこと</span><strong>設計 ／ デザイン ／ 実装 ／ 検査 ／ 進行の管理</strong></div>
+    <div class="chip" id="chM"><b>MOON</b><span>Nova Stream が動かすこと</span><strong>設計 ／ デザイン ／ 実装 ／ 検査 ／ 進行の管理</strong></div>
   </div>
   <div class="mtx">
-    <p class="kk"><b>03</b>Moon ／ 月の基地</p>
-    <h2><span class="n">月に、あなたの</span><wbr><span class="n">制作基地を。</span></h2>
+    <p class="kk"><b>03</b>体制</p>
+    <h2><span class="n">あなたの会社専用の、</span><wbr><span class="n">制作体制を組みます。</span></h2>
     <p class="mld" id="mld">仕組みだけを渡して離れることはしません。作る体制ごと用意して、事業が伸びるまで隣で動き続けます。</p>
     <ol class="ms" id="ms">
       <li><h3><b>01</b>相談する</h3><p>今の本数と、伸ばしたい数字を聞きます。</p></li>
-      <li><h3><b>02</b>基地を組む</h3><p>案件に合わせて、制作の流れを組みます。</p></li>
+      <li><h3><b>02</b>体制を組む</h3><p>案件に合わせて、制作の流れを組みます。</p></li>
       <li><h3><b>03</b>一緒に広げる</h3><p>回しながら、本数を増やしていきます。</p></li>
     </ol>
   </div>
@@ -337,9 +330,9 @@ h2{font-weight:900;font-size:clamp(32px,4.2vw,62px);line-height:1.28;margin:16px
 <section id="st"><div class="pin" id="stp">
   <div class="sat" id="sat"><svg id="sb"></svg><div class="rk" id="rkS"></div><svg id="spl"></svg><svg id="sf"></svg></div>
   <div class="stx" id="stx">
-    <p class="kk"><b>NEXT</b>Saturn ／ 次の星へ</p>
-    <h2><span class="n">さらに大きな星の、</span><wbr><span class="n">開拓へ。</span></h2>
-    <p class="ld">制作が回り始めたら、次の挑戦へ。今の制作体制と、これから広げたい事業について、お聞かせください。</p>
+    <p class="kk"><b>NEXT</b>ご相談</p>
+    <h2><span class="n">制作の体制ごと、</span><wbr><span class="n">次の事業規模へ。</span></h2>
+    <p class="ld">制作が回り始めたら、次の事業拡大へ。今の制作体制と、これから広げたい事業について、お聞かせください。</p>
     <a class="bt" href="https://sp1nova.com/" target="_blank" rel="noopener">まずは相談する</a>
     <p class="nt">※ デザイン検討用のページです。相談フォームは準備中です。</p>
   </div>
@@ -359,7 +352,6 @@ const bkE=t=>back(t);const back=t=>{t=cl(t);if(t<=0)return 0;if(t>=1)return 1;co
 let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
 const RK='<img src="img/rocket.webp" alt="">';
 const rkF=$('#rkF'),rkG=$('#rk'),rkS=$('#rkS');[rkF,rkG,rkS].forEach(e=>e.innerHTML=RK);rkF.insertAdjacentHTML('beforeend','<i class="wn"></i>');const BRD=.085,hdS=p=>F.Smax*Math.pow(cl((p-BRD)/(LAUNCH-BRD)),1.55);
-{const hv=new URLSearchParams(location.search).get('h');if(hv)document.documentElement.classList.add('h'+hv)}
 const fv=$('#fv'),fl=$('#fl'),mn=$('#mn'),st=$('#st'),fvp=$('#fvp'),hci=$('.hci'),late=$('#late');
 let W,H,SP,RW,sec={},F={},M={},S={},time=0,vel=0,lastY=scrollY,warp=0,shake=0;
 
