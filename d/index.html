@@ -22,10 +22,10 @@ li{list-style:none}
 #fx{z-index:49}
 #flash{position:fixed;inset:0;z-index:80;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--fx,50%) var(--fy,50%),#fff 0,#ffe08a 18%,#ff8a2a 40%,rgba(255,90,30,0) 72%)}
 main{position:relative;z-index:1}
-.hd{position:fixed;left:0;right:0;top:0;z-index:70;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);pointer-events:none}
+.hd{position:fixed;left:50%;top:14px;transform:translateX(-50%);width:min(680px,calc(100% - 28px));z-index:70;display:flex;justify-content:space-between;align-items:center;padding:7px 8px 7px 24px;background:#fff;border-radius:999px;box-shadow:0 5px 0 rgba(8,12,40,.28)}
 .hd a{pointer-events:auto}
 
-.lg{font-family:var(--en);font-weight:900;font-size:17px;letter-spacing:.02em;background:#070a13;border-radius:999px;padding:5px 16px;line-height:1.6}
+.lg{font-family:var(--en);font-weight:900;font-size:19px;letter-spacing:.02em;color:#14102a;line-height:1.6}
 .lg i{font-style:normal;color:var(--ac)}
 .bt{display:inline-flex;align-items:center;gap:10px;background:var(--ac);color:#14102a;font-weight:900;border-radius:999px;padding:14px 30px;font-size:16px;line-height:1.4;box-shadow:0 6px 0 #b9500c;transition:transform .15s,box-shadow .15s}
 .bt:hover{transform:translateY(3px);box-shadow:0 3px 0 #b9500c}
@@ -41,26 +41,26 @@ main{position:relative;z-index:1}
 .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #fvs{position:absolute;inset:0}
 #fvs svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-#trk{z-index:1}#trf{z-index:6}
+#vx{position:absolute;inset:0;width:100%;height:100%;z-index:0}#trk{z-index:1}#trf{z-index:6}
 #earth{position:absolute;z-index:4;left:0;top:0;will-change:transform}
 #rkF{z-index:7}
 .cd{position:absolute;left:0;top:0;width:78px;height:54px;margin:-27px 0 0 -39px;border-radius:8px;background:var(--c);box-shadow:0 5px 0 rgba(0,0,0,.28);overflow:hidden;will-change:transform}
 .cd::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:rgba(255,255,255,.55)}
 .cd::after{content:"";position:absolute;left:7px;right:22px;bottom:7px;height:4px;border-radius:2px;background:rgba(255,255,255,.75);box-shadow:0 -8px 0 rgba(255,255,255,.45)}
 .cd span{position:absolute;right:6px;bottom:5px;font-family:var(--en);font-weight:900;font-size:10px;line-height:1;color:rgba(10,14,40,.72);letter-spacing:.04em}
-.hc{position:absolute;z-index:8;left:var(--pad);top:50%;transform:translateY(-50%);width:min(52vw,720px)}
+.hc{position:absolute;z-index:8;left:var(--pad);top:52%;transform:translateY(-50%);width:min(56vw,820px)}
 .hci{will-change:transform,opacity}
-.tg{display:inline-block;font-weight:700;font-size:15px;line-height:1.5;border:1.5px solid var(--line);border-radius:999px;padding:6px 18px;margin-bottom:22px}
-h1{font-weight:900;font-size:clamp(44px,6.5vw,104px);line-height:1.16;letter-spacing:.01em}
-h1 .l{display:block;overflow:hidden}
+.tg{display:inline-block;font-weight:800;font-size:15px;line-height:1.5;background:#fff;color:#14102a;border-radius:999px;padding:6px 18px;margin-bottom:26px;box-shadow:0 4px 0 rgba(8,12,40,.3)}
+h1{font-weight:900;font-size:clamp(44px,7.3vw,116px);line-height:1.2;letter-spacing:-.01em;color:#fff;-webkit-text-stroke:.17em #0b0f2a;paint-order:stroke fill;filter:drop-shadow(.06em .075em 0 #0b0f2a);transform:rotate(-5deg) skewX(-7deg);transform-origin:0 60%}
+h1 .l{display:block}
 h1 .l>span{display:inline-block;animation:up .9s cubic-bezier(.2,.9,.2,1) both}
 h1 .l:nth-child(2)>span{animation-delay:.12s}
 #kd{color:var(--ac)}
-@keyframes up{from{transform:translateY(105%)}}
+@keyframes up{from{transform:translateY(40%) scale(.6);opacity:0}60%{transform:translateY(-6%) scale(1.06);opacity:1}}
 .rail{height:96px;position:relative}
-.sb{font-size:19px;font-weight:700;line-height:1.9;max-width:30em}
+.sb{font-size:18px;font-weight:800;line-height:1.8;display:inline-block;background:#0b0f2a;border-radius:18px;padding:12px 20px}
 .hc .bt{margin-top:24px}
-.late{position:absolute;z-index:8;font-weight:900;font-size:clamp(18px,2vw,28px);letter-spacing:.08em;white-space:nowrap;transform:translate(-50%,0);line-height:1.4}
+.late{-webkit-text-stroke:.34em #0b0f2a;paint-order:stroke fill;position:absolute;z-index:8;font-weight:900;font-size:clamp(18px,2vw,28px);letter-spacing:.08em;white-space:nowrap;transform:translate(-50%,0);line-height:1.4}
 .late span{display:inline-block;opacity:0;transform:translateY(70%);transition:.5s cubic-bezier(.2,1.2,.3,1)}
 .late.on span{opacity:1;transform:none}
 .scr{position:absolute;z-index:8;left:50%;bottom:22px;transform:translateX(-50%);font-family:var(--en);font-weight:800;font-size:11px;letter-spacing:.3em;color:var(--dim);text-transform:uppercase}
@@ -231,6 +231,7 @@ h2{font-weight:900;font-size:clamp(32px,4.2vw,62px);line-height:1.28;margin:16px
 <main>
 <section id="fv"><div class="pin" id="fvp">
   <div id="fvs">
+    <canvas id="vx"></canvas>
     <svg id="trk"><path id="t0" fill="none" stroke="rgba(246,241,228,.3)" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/><path id="tg" fill="none" stroke="#ff8a2a" stroke-opacity=".2" stroke-width="16" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path id="tp" fill="none" stroke="#ff8a2a" stroke-width="4" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
     <img id="earth" src="img/earth.webp" alt="">
     <svg id="trf"><path id="tf" fill="none" stroke="#ffb35c" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
@@ -394,9 +395,27 @@ function buildFV(){
   const end=at(Smax);
   for(const c of cards){const a=c.i*2.4+1,ro=rx*(.8+c.r1*.55);c.cx=SP?cl(cx+Math.cos(a)*ro*1.05,30,W-30):cl(cx+Math.cos(a)*ro*1.15,W*.5,W-50);c.cy=SP?cl(cy+Math.sin(a)*ro*.8,Math.max(cy-ry-50,hb+26),H-28):cl(cy+Math.sin(a)*ro*1.25,90,H-60);c.rot=(c.r2-.5)*70}
   F={at,S0,C,Smax,sA,sB,L1:S0+C,cx,cy,ed,lane,end,yr};
+  buildVx(cx,cy,rx);
+}
+/* ── 画面いっぱいの渦（筆の跡） ── */
+const vx=$('#vx'),vc=vx.getContext('2d');let VX=[],VD=[];
+function buildVx(cx,cy,rx){
+  const dpr=Math.min(devicePixelRatio||1,1.5);vx.width=W*dpr;vx.height=H*dpr;vc.setTransform(dpr,0,0,dpr,0,0);
+  const R=Math.max(Math.hypot(cx,cy),Math.hypot(W-cx,cy),Math.hypot(cx,H-cy),Math.hypot(W-cx,H-cy))/.88,rc=rx*(SP?1.2:1.22),k=SP?.55:1;
+  const OUT=['#bfe4ff','#bfe4ff','#8ecbff','#8ecbff','#dff2ff','#2f8cf0','#2f8cf0','#1f5fe0','#41d35a','#41d35a','#ff8a2a','#ff86b8','#ffd23f'],INN=['#41d35a','#41d35a','#ff8a2a','#ff86b8','#ffd23f','#2aa8f5','#8ecbff'];
+  seed=11;VX=[];VD=[];
+  for(let i=0;i<(SP?60:96);i++){const u=Math.pow(rnd(),1.15),r0=lerp(rc*1.04,R*1.1,u);VX.push({r0,a0:rnd()*T2,da:.45+rnd()*1.15,dr:r0*(.08+rnd()*.24),w:lerp(20,96,u)*(.6+rnd()*.8)*k,c:OUT[Math.floor(rnd()*OUT.length)],al:1,sp:lerp(1.5,.55,u)})}
+  for(let i=0;i<(SP?26:40);i++){const u=rnd(),r0=lerp(rc*.3,rc*1.12,u);VX.push({r0,a0:rnd()*T2,da:.35+rnd()*1.3,dr:r0*(.05+rnd()*.2),w:(2+rnd()*5)*(SP?.8:1),c:INN[Math.floor(rnd()*INN.length)],al:.5+rnd()*.3,sp:lerp(2.4,1.5,u)})}
+  for(let i=0;i<(SP?40:70);i++){const u=rnd();VD.push({r:lerp(rc*.5,R,u),a:rnd()*T2,s:(2+rnd()*6)*k+1,c:INN[Math.floor(rnd()*INN.length)],sp:lerp(2,.6,u)})}
+}
+function drawVx(p){
+  vc.clearRect(0,0,W,H);const rot=time*.085+p*1.5+(1-Math.pow(1-warp,2))*.6,cx=F.cx,cy=F.cy,q=.9;vc.lineCap='round';vc.lineJoin='round';
+  for(const v of VX){const a=v.a0+rot*v.sp,n=Math.max(6,Math.ceil(v.da*9));vc.beginPath();for(let i=0;i<=n;i++){const t=i/n,an=a+v.da*t,r=v.r0+v.dr*t,x=cx+Math.cos(an)*r,y=cy+Math.sin(an)*r*q;i?vc.lineTo(x,y):vc.moveTo(x,y)}vc.globalAlpha=v.al;vc.strokeStyle=v.c;vc.lineWidth=v.w;vc.stroke()}
+  vc.globalAlpha=1;for(const d of VD){const a=d.a+rot*d.sp;vc.fillStyle=d.c;vc.beginPath();vc.arc(cx+Math.cos(a)*d.r,cy+Math.sin(a)*d.r*q,d.s,0,T2);vc.fill()}
 }
 const LAUNCH=.9;
 function fvFrame(p,dt,pp){
+  drawVx(p);
   const e=cl(p/LAUNCH),head=F.Smax*Math.pow(e,1.55);
   const fr=cl(head/F.L1);$('#tp').style.strokeDashoffset=$('#tg').style.strokeDashoffset=1-fr;
   $('#tf').style.strokeDashoffset=1-cl((head-F.S0-F.sA)/(F.sB-F.sA));
