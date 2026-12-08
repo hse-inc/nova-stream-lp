@@ -44,6 +44,8 @@ main{position:relative;z-index:1}
 #vx{position:absolute;inset:0;width:100%;height:100%;z-index:0}#trk{z-index:1}#trf{z-index:6}
 #earth{position:absolute;z-index:4;left:0;top:0;will-change:transform}
 #rkF{z-index:7}
+.rk .wn{position:absolute;z-index:2;left:57.1%;top:58.9%;width:21.6%;aspect-ratio:1;margin:-10.8% 0 0 -10.8%;border-radius:50%;background:radial-gradient(circle at 34% 30%,#3b63c9 0 16%,#16224f 17%)}
+#as{position:absolute;left:0;top:0;z-index:9;will-change:transform;pointer-events:none;filter:drop-shadow(0 12px 0 rgba(8,12,40,.38))}
 .cd{position:absolute;left:0;top:0;width:78px;height:54px;margin:-27px 0 0 -39px;border-radius:8px;background:var(--c);box-shadow:0 5px 0 rgba(0,0,0,.28);overflow:hidden;will-change:transform}
 .cd::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:rgba(255,255,255,.55)}
 .cd::after{content:"";position:absolute;left:7px;right:22px;bottom:7px;height:4px;border-radius:2px;background:rgba(255,255,255,.75);box-shadow:0 -8px 0 rgba(255,255,255,.45)}
@@ -240,6 +242,7 @@ h2{font-weight:900;font-size:clamp(32px,4.2vw,62px);line-height:1.28;margin:16px
     <img id="earth" src="img/earth.webp" alt="">
     <svg id="trf"><path id="tf" fill="none" stroke="#ffb35c" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
     <div class="rk" id="rkF"></div>
+    <img id="as" src="img/astro.webp" alt="">
   </div>
   <div class="hc"><div class="hci">
     <div id="hw"><span class="tg">Web 制作業界の、新しい BPO サービス</span>
@@ -334,10 +337,10 @@ h2{font-weight:900;font-size:clamp(32px,4.2vw,62px);line-height:1.28;margin:16px
 (()=>{
 const $=s=>document.querySelector(s),PI=Math.PI,T2=PI*2;
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,sm=t=>{t=cl(t);return t*t*(3-2*t)};
-const back=t=>{t=cl(t);if(t<=0)return 0;if(t>=1)return 1;const c=2.2;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+const bkE=t=>back(t);const back=t=>{t=cl(t);if(t<=0)return 0;if(t>=1)return 1;const c=2.2;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
 let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
 const RK='<img src="img/rocket.webp" alt="">';
-const rkF=$('#rkF'),rkG=$('#rk'),rkS=$('#rkS');[rkF,rkG,rkS].forEach(e=>e.innerHTML=RK);
+const rkF=$('#rkF'),rkG=$('#rk'),rkS=$('#rkS');[rkF,rkG,rkS].forEach(e=>e.innerHTML=RK);rkF.insertAdjacentHTML('beforeend','<i class="wn"></i>');const BRD=.085,hdS=p=>F.Smax*Math.pow(cl((p-BRD)/(LAUNCH-BRD)),1.55);
 const fv=$('#fv'),fl=$('#fl'),mn=$('#mn'),st=$('#st'),fvp=$('#fvp'),hci=$('.hci'),late=$('#late');
 let W,H,SP,RW,sec={},F={},M={},S={},time=0,vel=0,lastY=scrollY,warp=0,shake=0;
 
@@ -401,7 +404,9 @@ function buildFV(){
   document.documentElement.style.setProperty('--lx',(W-lane.x)+'px');
   const end=at(Smax);
   for(const c of cards){const a=c.i*2.4+1,ro=rx*(.8+c.r1*.55);c.cx=SP?cl(cx+Math.cos(a)*ro*1.05,30,W-30):cl(cx+Math.cos(a)*ro*1.75,60,W-60);c.cy=SP?cl(cy+Math.sin(a)*ro*.8,Math.max(cy-ry-50,hb+26),H-28):cl(cy+Math.sin(a)*ro*1.25,96,H-150);c.rot=(c.r2-.5)*70}
-  F={at,S0,C,Smax,sA,sB,L1:S0+C,cx,cy,ed,lane,end,yr,hy:F.hy};
+  const aw=SP?Math.min(W*.52,220):Math.min(W*.31,H*.56);
+  F={at,S0,C,Smax,sA,sB,L1:S0+C,cx,cy,ed,lane,end,yr,hy:F.hy,as:{w:aw,x:SP?W-aw*.46:W-aw*.5,y:SP?H-aw*.5:H-aw*.52}};
+  if(!SP){const fr2=fb.lastElementChild.getBoundingClientRect();const over=fr2.right+28-(W-aw*.9);if(over>0)fb.style.transform+=` translateX(${(-over).toFixed(1)}px)`}
   buildVx(cx,cy,rx);
 }
 /* ── 画面いっぱいの渦（筆の跡） ── */
@@ -423,8 +428,8 @@ function drawVx(p){
 const LAUNCH=.9;
 function fvFrame(p,dt,pp){
   drawVx(p);
-  {const hk=SP?0:sm((F.Smax*Math.pow(cl(p/LAUNCH),1.55)-F.S0*.55)/(F.S0*.7));$('#hw').style.transform=hk?`translateY(${(F.hy*hk).toFixed(1)}px) scale(${lerp(1,.46,hk).toFixed(3)})`:'';$('.tg').style.opacity=1-cl(hk*2.5)}
-  const e=cl(p/LAUNCH),head=F.Smax*Math.pow(e,1.55);
+  {const hk=SP?0:sm((hdS(p)-F.S0*.55)/(F.S0*.7));$('#hw').style.transform=hk?`translateY(${(F.hy*hk).toFixed(1)}px) scale(${lerp(1,.46,hk).toFixed(3)})`:'';$('.tg').style.opacity=1-cl(hk*2.5)}
+  const e=cl((p-BRD)/(LAUNCH-BRD)),head=hdS(p);
   const fr=cl(head/F.L1);$('#tp').style.strokeDashoffset=$('#tg').style.strokeDashoffset=1-fr;
   $('#tf').style.strokeDashoffset=1-cl((head-F.S0-F.sA)/(F.sB-F.sA));
   /* カード */
@@ -435,12 +440,18 @@ function fvFrame(p,dt,pp){
     c.e.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${rot.toFixed(1)}deg) scale(${sc.toFixed(3)})`;c.e.style.zIndex=q.th!=null&&dep<0&&b>.99?2:7;c.e.style.opacity=lerp(.78,1,b)}
   /* ロケット */
   let x,y,a,s=1,thr,back=false;
-  if(p<LAUNCH){const q=F.at(head);x=q.x;y=q.y+(p<.01?Math.sin(time*2.2)*2.5:0);a=q.a;if(q.th!=null){const d=Math.sin(q.th);s=.84+.2*d;back=d<0}thr=p<.004?.22+.06*Math.sin(time*9):.55+e*.6+cl(vel/1400)*.5}
+  if(p<LAUNCH){const q=F.at(head);x=q.x;y=q.y+(p<BRD?Math.sin(time*2.2)*2.5:0);a=q.a;if(q.th!=null){const d=Math.sin(q.th);s=.84+.2*d;back=d<0}thr=p<BRD?.22+.06*Math.sin(time*9):.55+e*.6+cl(vel/1400)*.5}
   else{const q=(p-LAUNCH)/(1-LAUNCH),t=1-Math.pow(1-q,2.6),E=F.end,dx=Math.cos(E.a),dy=Math.sin(E.a),dist=Math.hypot(F.lane.x-E.x,F.lane.y-E.y),c=[E.x+dx*dist*.9,E.y+dy*dist*.9],u=1-t;
     x=u*u*E.x+2*u*t*c[0]+t*t*F.lane.x;y=u*u*E.y+2*u*t*c[1]+t*t*F.lane.y;const tx=2*u*(c[0]-E.x)+2*t*(F.lane.x-c[0]),ty=2*u*(c[1]-E.y)+2*t*(F.lane.y-c[1]);a=t>.97?PI/2:Math.atan2(ty,tx);s=lerp(1.04,1,t);thr=1.7-q*.9}
   rkF.style.zIndex=back?3:8;put(rkF,x,y,a,s,thr);show(rkF);
   const overE=Math.hypot(x-F.cx,y-F.cy)<F.ed*.5;if(!(back&&overE))flame(x,y,a,s,thr,dt);
   if(pp<LAUNCH&&p>=LAUNCH&&p-pp<.2)boom(F.end.x,F.end.y,1);
+  /* 宇宙飛行士：手前に大きく出て、スクロールでロケットへ乗り込む */
+  {const el=$('#as'),wn=rkF.lastChild,t=cl(p/BRD),u=t*t*(3-2*t),ik=bkE(cl((time-.35)/.8)),A=F.as,q0=F.at(0);
+    const bx=A.x+Math.sin(time*.9)*8,by=A.y+Math.cos(time*1.3)*12+(1-ik)*H*.8,mx=lerp(bx,q0.x,.5),my=Math.min(by,q0.y)-H*.3,v=1-u;
+    const x=v*v*bx+2*v*u*mx+u*u*q0.x,y=v*v*by+2*v*u*my+u*u*q0.y,w=lerp(A.w,RW*.36,u*u),r=lerp(Math.sin(time*1.1)*4-4,-380,u);
+    el.style.width=w.toFixed(1)+'px';el.style.transform=`translate3d(${(x-w/2).toFixed(1)}px,${(y-w*.46).toFixed(1)}px,0) rotate(${r.toFixed(1)}deg)`;el.style.opacity=t>=1?0:1-cl((u-.9)/.1);
+    wn.style.opacity=t>=1?0:1;if(pp<BRD&&p>=BRD&&p-pp<.2){emit(q0.x,q0.y,0,.7,30,'s',1.5);RG.push({x:q0.x,y:q0.y,l:0,m:.45,r:10})}}
   /* 文字 */
   const o=1-sm((p-.785)/.1);hci.style.opacity=o;hci.style.transform=`translateX(${(o-1)*60}px)`;hci.style.pointerEvents=o<.3?'none':'';
   late.classList.toggle('on',p>.46&&p<.97);$('#scr').style.opacity=p>.02?0:1;
