@@ -535,8 +535,8 @@ h2{font-weight:900;font-size:clamp(32px,4.2vw,62px);line-height:1.28;margin:16px
 .stp li{position:relative;padding-left:1.1em;font-weight:700;font-size:14.5px;line-height:1.8}
 .stp li::before{content:"・";position:absolute;left:0}
 .stp li b{font-weight:900;background:linear-gradient(transparent 62%,#ffd98a 62%)}
-.dn{display:block;width:0;height:26px;margin:0 0 0 60px;border-left:3px solid #b9b4a6;position:relative}
-.dn::after{content:"";position:absolute;left:-8.5px;bottom:0;width:11px;height:11px;border:solid #b9b4a6;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.dnw{display:block;width:0;height:26px;margin:0 0 0 60px;border-left:3px solid #b9b4a6;position:relative}
+.dnw::after{content:"";position:absolute;left:-8.5px;bottom:0;width:11px;height:11px;border:solid #b9b4a6;border-width:0 3px 3px 0;transform:rotate(45deg)}
 .csq{margin:34px 0 0;position:relative;background:#f6f1e4;border-radius:22px;padding:24px 30px 24px 74px;font-weight:900;font-size:clamp(15px,1.3vw,17.5px);line-height:1.9}
 .csq::before{content:"“";position:absolute;left:22px;top:6px;font-family:var(--en);font-weight:900;font-size:70px;line-height:1;color:var(--ac)}
 .more small{max-width:46em;line-height:1.8;font-size:12.5px}
@@ -549,9 +549,42 @@ h2{font-weight:900;font-size:clamp(32px,4.2vw,62px);line-height:1.28;margin:16px
   .cst{font-size:18.5px!important;margin-bottom:24px!important}
   .csg{grid-template-columns:1fr;gap:24px}.cic{aspect-ratio:16/8}.cic svg{width:34%}
   .stp{padding:16px 16px 18px;border-radius:16px}.sth{gap:8px}.sth b{font-size:12.5px;padding:4px 14px}.sth strong{font-size:15.5px;min-width:100%}
-  .stp li{font-size:13.5px}.dn{height:20px;margin-left:40px}
+  .stp li{font-size:13.5px}.dnw{height:20px;margin-left:40px}
   .csq{padding:50px 18px 20px;font-size:14px;margin-top:24px}.csq::before{left:16px;top:8px;font-size:54px}
   .more small{font-size:11.5px}
+}
+
+/* ===== v2 12/10 夜の資料（全体構成・FAQ・フッター） ===== */
+.ld2{max-width:46em;line-height:2;text-align:center}
+.ctr h2{font-size:clamp(30px,4.4vw,66px)}
+
+.cm{background:#f6f1e4;color:#14102a;min-height:0;padding:clamp(120px,14vh,170px) 0 clamp(170px,19vh,230px)}
+.cm h2{font-size:clamp(26px,3.4vw,50px);margin:0 0 36px}
+.cm .cta2,.stx .cta2{justify-content:center;flex-wrap:wrap}.stx .cta2{justify-content:flex-start;margin-top:24px}.stx .cta2 .bt{margin-top:0}
+.cm .bt.w{box-shadow:0 6px 0 #14102a;border:3px solid #14102a;padding:11px 27px}
+.c4{margin-top:-48px}
+.sv li{font-size:13.5px}
+.mtx{width:min(44vw,600px)}.mtx h2{font-size:clamp(28px,3.5vw,52px);line-height:1.35}
+.bg{width:900px;margin-left:-450px}
+.bg .tt{font-size:clamp(34px,4vw,62px)}
+.bg p{max-width:30em;margin:0 auto;font-size:16.5px;line-height:1.8}
+.b3 .tt{letter-spacing:.02em}
+.cs h2{font-size:clamp(28px,3.8vw,56px)}
+.qa summary{padding-right:64px}
+.qa details p b{font-weight:900;background:linear-gradient(transparent 62%,#ffd98a 62%)}
+.ft{align-items:center;flex-wrap:wrap}
+.fn{display:flex;gap:10px;flex-wrap:wrap}
+.fn a{border:1px solid var(--line);border-radius:999px;padding:7px 18px;font-weight:700;font-size:12.5px;line-height:1.5;color:#e9e6dc}
+.fn a:hover{background:rgba(255,255,255,.1)}
+@media(max-width:759px){
+  .ld2{text-align:left;font-size:14px;line-height:1.9}
+  #fl .ctr h2,.xs .ctr h2{font-size:min(6.6vw,26px)}
+  .cm{padding:80px 0 120px}.cm h2{font-size:21px;margin-bottom:24px}
+  .c4{margin-top:-28px}
+  .mtx{width:auto}.mtx h2{font-size:22px}
+  .bg{width:340px;margin-left:-170px}.bg .tt{font-size:25px}.bg p{font-size:12.5px;line-height:1.7}
+  .stx .cta2{align-items:flex-start}
+  .ft{align-items:flex-start}.fn{margin-top:8px}.fn a{font-size:12px;padding:6px 14px}
 }
 </style>
 </head>
@@ -587,13 +620,13 @@ h2{font-weight:900;font-size:clamp(32px,4.2vw,62px);line-height:1.28;margin:16px
   <div class="lane" id="lane"></div>
   <div class="bd c1"><div class="in ctr">
     <p class="kk rv"><b>01</b>課題</p>
-    <h2 class="rv"><span class="n">もっと伸ばしたい。</span><wbr><span class="n">でも、作り手が足りない。</span></h2>
-    <p class="ld rv"><span class="n">受注は取れている。</span><wbr><span class="n">それなのに、作る側が追いつかない。</span></p>
+    <h2 class="rv"><span class="n">案件はあるのに、</span><wbr><span class="n">「作る手」が</span><wbr><span class="n">成長を止めていませんか？</span></h2>
+    <p class="ld ld2 rv">案件や引き合いは増えているのに、社内の制作キャパシティが限界。フリーランスや外注先を増やすほど進行管理や品質のばらつきが膨らみ、気づけば管理コストが利益を圧迫している——そんな「制作の天井」を抱える企業が増えています。</p>
     <div class="wr">
       <div class="drw rv"><img class="dr" src="img/drag.webp" alt="" loading="lazy"></div>
-      <p class="bb b-1 rv"><span class="n">営業は取ってこられる。</span><wbr><span class="n">なのに、制作が回らない。</span></p>
-      <p class="bb b-2 rv"><span class="n">人を増やすほど、</span><wbr><span class="n">連絡と管理が重くなる。</span></p>
-      <p class="bb b-3 rv"><span class="n">どこに頼めばいいのか、</span><wbr><span class="n">分からない。</span></p>
+      <p class="bb b-1 rv"><span class="n">案件は取れるのに、</span><wbr><span class="n">制作キャパが上限。</span></p>
+      <p class="bb b-2 rv"><span class="n">外注を増やすほど、</span><wbr><span class="n">管理・支払工数が膨らむ。</span></p>
+      <p class="bb b-3 rv"><span class="n">連絡が途絶える</span><wbr><span class="n">リスクも増える。</span></p>
     </div>
     <p class="ask rv"><span>じゃあ、どうする？</span></p>
   </div></div>
@@ -603,45 +636,42 @@ h2{font-weight:900;font-size:clamp(32px,4.2vw,62px);line-height:1.28;margin:16px
   </div></div>
   <div class="bd c3"><div class="in ctr">
     <p class="kk rv"><b>02</b>解決</p>
-    <h2 class="rv"><span class="n">人を増やすのではなく、</span><wbr><span class="n">仕組みを入れる。</span></h2>
-    <p class="ld rv"><span class="n">制作の窓口をひとつにまとめ、</span><wbr><span class="n">設計から納品までを一気通貫で回します。</span></p>
+    <h2 class="rv"><span class="n">人手を増やすのではなく、</span><wbr><span class="n">「制作の仕組み」を</span><wbr><span class="n">導入するという選択。</span></h2>
+    <p class="ld ld2 rv">属人的な外注管理（As-Is）から、発注・制作・本番反映までを一元化した専用ライン（To-Be）へ。単なるスポット外注ではなく、貴社の業務フローに合わせたWeb制作BPO基盤を構築します。</p>
     <div class="ba">
-      <div class="bf rv"><p class="bl"><b>BEFORE</b>人を増やして、回そうとする</p>
+      <div class="bf rv"><p class="bl"><b>As-Is</b>属人的な外注管理</p>
         <div class="sc sb4"><svg class="tng" viewBox="0 0 400 300" preserveAspectRatio="none"><path d="M30 40C140 120 90 220 210 150S330 60 380 210"/><path d="M40 250C120 150 230 280 300 120S120 30 370 40"/><path d="M200 20C80 90 330 180 60 160S300 260 350 280"/></svg>
           <i class="tk k0">LP</i><i class="tk k1">修正</i><i class="tk k2">HP</i><i class="tk k3">確認</i><i class="tk k4">素材</i><i class="tk k5">見積</i><i class="tk k6">LP</i><i class="tk k7">連絡</i><i class="tk k8">HP</i><i class="tk k9">急ぎ</i><img class="ab" src="img/astro-jump.webp" alt=""><i class="ex">!</i><i class="ex e2">!?</i>
-          <span class="sy s1">まだですか？</span><span class="sy s2">誰の担当？</span><span class="sy s3">修正が戻ってこない</span></div>
-        <ul><li>営業は取れるのに、制作が回らない</li><li>人を増やすほど、連絡と管理が重くなる</li><li>どこに頼めばいいのか、分からない</li></ul></div>
+          <span class="sy s1">進行どうなってる？</span><span class="sy s2">連絡がつかない</span><span class="sy s3">支払・見積の調整が…</span></div>
+        <ul><li>案件は取れるが、制作キャパが上限</li><li>外注を増やすほど、管理・支払工数が膨らむ</li><li>品質のばらつき、連絡途絶のリスク</li></ul></div>
       <div class="arw rv"><i></i></div>
-      <div class="af rv"><p class="bl"><b>AFTER</b>仕組みを入れて、回す</p>
+      <div class="af rv"><p class="bl"><b>To-Be</b>一元化した専用ライン</p>
         <div class="sc sa4"><div class="orb"><i class="ring"></i><img src="img/earth.webp" alt=""><div class="spn"><i class="ot" style="--a:0deg"><b class="tk" style="--c:#ff8a2a">LP</b></i><i class="ot" style="--a:60deg"><b class="tk" style="--c:#2aa8f5">HP</b></i><i class="ot" style="--a:120deg"><b class="tk" style="--c:#ffd23f">LP</b></i><i class="ot" style="--a:180deg"><b class="tk" style="--c:#35c93a">修正</b></i><i class="ot" style="--a:240deg"><b class="tk" style="--c:#ee4fe0">HP</b></i><i class="ot" style="--a:300deg"><b class="tk" style="--c:#ff8a2a">LP</b></i></div></div>
-          <i class="wv w1"></i><i class="wv w2"></i><span class="hub">窓口はひとつ</span></div>
-        <ul><li>少ない人数で、制作が止まらずに回る</li><li>設計から納品まで、一気通貫</li><li>品質もスピードも、落とさない</li></ul></div>
+          <i class="wv w1"></i><i class="wv w2"></i><span class="hub">一元管理</span></div>
+        <ul><li>発注・制作・本番反映までを一元管理</li><li>貴社の業務フローに合わせた専用ライン</li><li>スムーズに回り、次の事業開発へ進める</li></ul></div>
     </div>
-    <p class="so2 rv"><span class="n">だから、</span><wbr><span class="n">事業そのものが<em>加速する。</em></span></p>
-    <p class="nt">※ 絵は仮です。Before・After 用の宇宙飛行士の絵を新しく作ります。</p>
+    <p class="so2 rv"><span class="n">スピード・品質・</span><wbr><span class="n">単価の改善が、</span><wbr><span class="n"><em>事業の加速</em>につながる。</span></p>
+  </div></div>
+  <div class="bd cm"><div class="in ctr">
+    <h2 class="rv"><span class="n">まずは貴社の制作課題を</span><wbr><span class="n">お聞かせください</span></h2>
+    <div class="cta2 rv"><a class="bt" href="#st">無料相談する</a><a class="bt w" href="#st">サービス資料をダウンロード</a></div>
   </div></div>
   <div class="bd c4"><div class="in ctr">
     <p class="kk rv"><b>03</b>サービス概要</p>
-    <h2 class="rv"><span class="n">Nova Stream は、</span><wbr><span class="n">Web 制作の</span><wbr><span class="n">BPO サービスです。</span></h2>
-    <p class="ld rv"><span class="n">人を採るより早く、</span><wbr><span class="n">個別に頼むより手間なく。</span><wbr><span class="n">設計から納品まで、</span><wbr><span class="n">ひとつの窓口で動かします。</span></p>
+    <h2 class="rv"><span class="n">貴社専用のWeb制作ラインを、</span><wbr><span class="n">オーダーメイドで</span><wbr><span class="n">まるごと構築。</span></h2>
+    <p class="ld ld2 rv">LP制作（FV動画対応）からコーポレートHP構築、WordPress実装・本番反映、納品後の保守運用まで。貴社の案件規模や進行ルールに合わせて設計した制作基盤を、月額固定費なしの成果ベースでご提供します。</p>
     <div class="rl rv">
-      <div class="yu"><small>あなたの会社</small><b><span class="n">営業と、</span><wbr><span class="n">ディレクション</span></b><ul><li>営業活動</li><li>案件のディレクション</li></ul><img src="img/astro-jump.webp" alt=""></div>
+      <div class="yu"><small>貴社</small><b><span class="n">営業と</span><wbr><span class="n">コア業務に集中</span></b><ul><li>営業</li><li>コア業務</li></ul><img src="img/astro-jump.webp" alt=""></div>
       <i class="pl">＋</i>
-      <div class="nv"><small>Nova Stream</small><b><span class="n">制作の</span><wbr><span class="n">すべて</span></b><ul><li>設計</li><li>デザイン</li><li>実装</li><li>検査</li><li>進行の管理</li></ul><img src="img/rocket.webp" alt=""></div>
+      <div class="nv"><small>Nova Stream</small><b><span class="n">貴社専用の</span><wbr><span class="n">Web制作基盤</span></b><ul><li>発注</li><li>制作</li><li>本番反映</li><li>保守運用</li></ul><img src="img/rocket.webp" alt=""></div>
     </div>
-    <h3 class="h3 rv"><span>対応できる制作</span></h3>
+    <h3 class="h3 rv"><span>対象範囲</span></h3>
     <div class="sv">
-      <div class="rv"><svg viewBox="0 0 64 64" fill="none" stroke="#14102a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="16" y="4" width="32" height="56" rx="6" fill="#ffd23f"/><path d="M24 16h16M24 26h16M24 36h10"/><rect x="24" y="44" width="16" height="8" rx="4" fill="#ff8a2a"/></svg><b>LP</b><ul><li>構成</li><li>デザイン</li><li>実装</li><li>公開</li></ul></div>
-      <div class="rv"><svg viewBox="0 0 64 64" fill="none" stroke="#14102a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="10" width="56" height="44" rx="7" fill="#2aa8f5"/><path d="M4 22h56" /><rect x="12" y="30" width="18" height="16" rx="3" fill="#fff"/><path d="M38 32h14M38 42h10"/></svg><b>ホームページ</b><ul><li>設計</li><li>デザイン</li><li>実装</li><li>公開</li></ul></div>
-      <div class="rv"><svg viewBox="0 0 64 64" fill="none" stroke="#14102a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="6" width="48" height="52" rx="7" fill="#35c93a"/><path d="M18 22l5 5 8-9M18 40l5 5 8-9M38 24h10M38 42h10" stroke="#fff"/></svg><b>進行の管理</b><ul><li>スケジュール</li><li>検査</li><li>修正の取りまとめ</li></ul></div>
-      <div class="rv tb"><svg viewBox="0 0 64 64" fill="none" stroke="#14102a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="12" width="56" height="40" rx="7" fill="#ee4fe0"/><path d="M27 23v18l15-9z" fill="#fff"/></svg><b><span class="n">動画・</span><wbr><span class="n">バナーなど</span></b><ul><li>対応の範囲は確認中</li></ul></div>
+      <div class="rv"><svg viewBox="0 0 64 64" fill="none" stroke="#14102a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="16" y="4" width="32" height="56" rx="6" fill="#ffd23f"/><path d="M24 16h16M24 26h16M24 36h10"/><rect x="24" y="44" width="16" height="8" rx="4" fill="#ff8a2a"/></svg><b>LP制作</b><ul><li>FV動画対応</li></ul></div>
+      <div class="rv"><svg viewBox="0 0 64 64" fill="none" stroke="#14102a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="10" width="56" height="44" rx="7" fill="#2aa8f5"/><path d="M4 22h56" /><rect x="12" y="30" width="18" height="16" rx="3" fill="#fff"/><path d="M38 32h14M38 42h10"/></svg><b>HP制作</b><ul><li>コーポレートサイト</li><li>採用サイト</li></ul></div>
+      <div class="rv"><svg viewBox="0 0 64 64" fill="none" stroke="#14102a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="6" width="48" height="52" rx="7" fill="#35c93a"/><path d="M18 22l5 5 8-9M18 40l5 5 8-9M38 24h10M38 42h10" stroke="#fff"/></svg><b><span class="n">WordPress実装・</span><wbr><span class="n">本番反映</span></b><ul><li>本番サーバーへのアップロード</li></ul></div>
+      <div class="rv"><svg viewBox="0 0 64 64" fill="none" stroke="#14102a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="12" width="56" height="40" rx="7" fill="#ee4fe0"/><path d="M27 23v18l15-9z" fill="#fff"/></svg><b>保守運用</b><ul><li>月額保守</li><li>納品後の軽微な修正</li></ul></div>
     </div>
-    <h3 class="h3 rv"><span>ご利用までの流れ</span></h3>
-    <ol class="fw">
-      <li class="rv"><b>01</b><strong>相談する</strong><p>今の本数と、伸ばしたい数字を聞きます。</p></li>
-      <li class="rv"><b>02</b><strong>体制を組む</strong><p>案件に合わせて、制作の流れを組みます。</p></li>
-      <li class="rv"><b>03</b><strong>一緒に広げる</strong><p>回しながら、本数を増やしていきます。</p></li>
-    </ol>
   </div></div>
 </section>
 
@@ -651,28 +681,29 @@ h2{font-weight:900;font-size:clamp(32px,4.2vw,62px);line-height:1.28;margin:16px
     <img class="me" id="me" src="img/earth.webp" alt="">
     <div class="beam" id="beam"></div>
     <div class="mrot" id="mrot"></div>
-    <div class="chip" id="chE"><b>EARTH</b><span>あなたの会社が集中すること</span><strong>営業活動 ／ 案件のディレクション</strong></div>
+    <div class="chip" id="chE"><b>EARTH</b><span>貴社が集中すること</span><strong>営業 ／ コア業務</strong></div>
     <div id="big">
-      <div class="bg b1"><span class="no">REASON 01</span><strong class="tt">速い</strong><i class="spd"><s></s><s></s><s></s></i><p>今の進め方より、初稿までがぐっと早い。</p></div>
-      <div class="bg b2"><span class="no">REASON 02</span><strong class="tt">止まらない</strong><i class="gr"></i><i class="gr g2"></i><p>本数が増えても、安定して回り続ける。</p></div>
-      <div class="bg b3"><span class="no">REASON 03</span><strong class="tt">落ちない</strong><i class="ar l"></i><i class="ar r"></i><i class="brs"><s></s><s></s><s></s><s></s><s></s></i><p>速さと量を出しても、質はそのまま。</p></div>
+      <div class="bg b1"><span class="no">REASON 01</span><strong class="tt">一元管理で工数削減</strong><p>専用アプリ上で完結。都度の見積・外注調整を撤廃し、ディレクション工数を大幅削減。</p></div>
+      <div class="bg b2"><span class="no">REASON 02</span><strong class="tt">スピードと安定品質</strong><p>最短当日〜3営業日の初稿提出。標準化された独自スキームとプロ監修により、大量案件でも品質がブレない。</p></div>
+      <div class="bg b3"><span class="no">REASON 03</span><strong class="tt">現場に合わせた運用改善</strong><p>納品して終わりではなく、貴社の受注増に合わせて運用フロー自体を継続的に改善。</p></div>
     </div>
     <div class="chip" id="chM"><b>MOON</b><span>Nova Stream が動かすこと</span><strong>設計 ／ デザイン ／ 実装 ／ 検査 ／ 進行の管理</strong></div>
   </div>
   <div class="mtx">
-    <p class="kk"><b>04</b>選ぶ理由</p>
-    <h2><span class="n">Nova Stream を選ぶ、</span><wbr><span class="n">3つの理由。</span></h2>
-    <p class="mld" id="mld">仕組みを渡して終わりではありません。体制ごと用意して、事業が伸びるまで隣で動き続けます。</p>
+    <p class="kk"><b>04</b>選ばれる理由</p>
+    <h2><span class="n">Nova Streamが、</span><wbr><span class="n">事業拡大のパートナーに</span><wbr><span class="n">選ばれる3つの理由</span></h2>
     <ol class="ms" id="ms">
-      <li><h3><b>01</b>速い</h3><p>今の進め方より、初稿までがぐっと早い。</p></li>
-      <li><h3><b>02</b>止まらない</h3><p>本数が増えても、安定して回り続ける。</p></li>
-      <li><h3><b>03</b>落ちない</h3><p>速さと量を出しても、質はそのまま。</p></li>
+      <li><h3><b>01</b>一元管理で工数削減</h3></li>
+      <li><h3><b>02</b>スピードと安定品質</h3></li>
+      <li><h3><b>03</b>現場に合わせた運用改善</h3></li>
     </ol>
+    <p class="mld" id="mld" hidden></p>
   </div>
 </div></section>
 
 <section class="xs cs" id="cs"><div class="in ctr">
   <p class="kk rv"><b>05</b>導入事例</p>
+  <h2 class="rv"><span class="n">制作・管理工数を</span><wbr><span class="n">半分以下に削減。</span><br><span class="n">月間80〜100件規模の</span><wbr><span class="n">体制へ。</span></h2>
   <div class="csc rv">
     <h2 class="cst"><span class="n">制作・管理工数を</span><wbr><span class="n">半分以下に削減し、</span><wbr><span class="n">受注拡大のボトルネックを解消。</span><br><em><span class="n">月間80〜100件（約2倍）の</span><wbr><span class="n">制作体制を確立し、</span></em><wbr><span class="n">事業成長を加速！</span></h2>
     <div class="csg">
@@ -688,10 +719,10 @@ h2{font-weight:900;font-size:clamp(32px,4.2vw,62px);line-height:1.28;margin:16px
       <div class="csr">
         <div class="stp s1"><p class="sth"><b>背景課題</b><strong>営業は強いが、制作リソースと管理工数が「受注の天井」になっていた</strong></p>
           <ul><li>受注を伸ばしたくても、社内の制作キャパシティやディレクション工数が逼迫し、月40〜50件が上限になっていた</li><li>案件増加に伴い外注管理や進行確認の負荷が膨らみ、納品スピードと品質を両立しながらの事業拡大が難しかった</li></ul></div>
-        <i class="dn"></i>
+        <i class="dnw"></i>
         <div class="stp s2"><p class="sth"><b>Nova Streamによる解決</b><strong>制作ラインの仕組み化と、柔軟な運用改善でボトルネックを撤廃</strong></p>
           <ul><li>専用アプリを用いた一元発注・進行管理スキームを導入し、都度の見積・外注調整の手間を徹底排除</li><li>最短当日〜2〜3営業日の初稿提出からWordPress実装・本番反映までを一気通貫で標準化</li><li>現場の要望に合わせて運用フロー自体もスピーディに改善し、変化するニーズに臨機応変に対応</li></ul></div>
-        <i class="dn"></i>
+        <i class="dnw"></i>
         <div class="stp s3"><p class="sth"><b>成果</b><strong>内部工数が半分以下に。歩留まりが解消され、売上拡大へ一直線に加速</strong></p>
           <ul><li><b>社内ディレクション・管理工数を従来の1/2以下に削減</b>し、受注から納品までの歩留まりを解消</li><li>制作側のスピード向上により社内全体の進行も加速。同じ人員体制のまま<b>月間80〜100件（約2倍）を捌ける事業基盤</b>へ</li><li><b>「別事業の担当者からもLPの質が評判」「エンドクライアントからもデザインを高く評価されている」</b>と品質面でも高い満足度を獲得</li></ul></div>
       </div>
@@ -703,14 +734,17 @@ h2{font-weight:900;font-size:clamp(32px,4.2vw,62px);line-height:1.28;margin:16px
 
 <section class="xs fq" id="fq"><div class="in ctr">
   <p class="kk rv"><b>06</b>FAQ</p>
-  <h2 class="rv">よくある質問</h2>
+  <h2 class="rv">よくあるご質問</h2>
   <div class="qa">
-    <details class="rv"><summary>費用は、どのくらいですか？</summary><p>回答は準備中です。</p></details>
-    <details class="rv"><summary><span><span class="n">何本くらいから</span><wbr><span class="n">相談できますか？</span></span></summary><p>回答は準備中です。</p></details>
-    <details class="rv"><summary><span><span class="n">どこからどこまで</span><wbr><span class="n">対応してもらえますか？</span></span></summary><p>回答は準備中です。</p></details>
-    <details class="rv"><summary><span><span class="n">今の制作体制と、</span><wbr><span class="n">併用できますか？</span></span></summary><p>回答は準備中です。</p></details>
-    <details class="rv"><summary><span><span class="n">相談から開始まで、</span><wbr><span class="n">どのくらいかかりますか？</span></span></summary><p>回答は準備中です。</p></details>
-    <details class="rv"><summary><span><span class="n">修正のやり取りは、</span><wbr><span class="n">どう進みますか？</span></span></summary><p>回答は準備中です。</p></details>
+    <details class="rv"><summary><span>どのくらいの規模・発注本数から依頼できますか？</span></summary><p>継続的な制作基盤として効果を最大化していただくため、<b>目安として月間20本以上の制作見込みがある法人様</b>を対象としております。月間の発注本数に応じたコストメリット（ボリュームディスカウント）もご提案可能ですので、現在の制作状況をお気軽にご相談ください。</p></details>
+    <details class="rv"><summary><span>本導入の前に、品質や進行感を試すことはできますか？</span></summary><p>はい、本導入をご検討中の法人様向けに<b>1〜3本の無償トライアル</b>をご用意しております。実際の制作クオリティや進行スピード、コミュニケーションのしやすさを事前にご体感いただいたうえで、ご導入を判断いただけます。（※適用には事前のヒアリング・審査がございます）</p></details>
+    <details class="rv"><summary><span>料金体系や初期費用について教えてください。</span></summary><p><b>初期費用・月額固定費は不要</b>で、制作本数に応じた成果ベースの従量課金制となっております。また、月間の見込み本数に応じた個別優遇単価（ボリュームディスカウント）もご用意しております。具体的な単価表はサービス概要資料、またはお打ち合わせの場にてご案内いたします。</p></details>
+    <details class="rv"><summary><span>どのような制作物に対応していますか？</span></summary><p>LP制作（ファーストビュー動画対応含む）を中心に、コーポレートサイトや採用サイト等のHP制作、WordPress実装・本番サーバーへのアップロード、納品後の軽微な修正に対応する月額保守プランまで一気通貫で対応しております。貴社の案件内容に合わせて専用ラインを設計いたします。</p></details>
+    <details class="rv"><summary><span>発注から納品までのスピード（納期目安）はどのくらいですか？</span></summary><p>標準化された独自スキームにより、<b>最短当日〜通常2〜3営業日</b>での初稿提出を標準としております。月間数十〜100件規模の大量案件であっても、スピードと品質を落とさず安定稼働できる体制を整えております。</p></details>
+    <details class="rv"><summary><span>契約から運用開始まで、どのくらいの期間がかかりますか？</span></summary><p>貴社の制作ルールや進行フローを丁寧にヒアリングのうえ、専用アプリの環境構築および制作ラインの設計を行い、<b>お申し込みから最短1週間程度（通常2〜3週間目安）</b>で稼働を開始いただけます。複雑なシステム導入は不要で、貴社の運用に無理なくフィットする体制を立ち上げることが可能です。</p></details>
+    <details class="rv"><summary><span>発注や進行管理はどのように行いますか？</span></summary><p>すべて<b>専用の進行管理アプリ上</b>で一元管理いたします。貴社側のアプリ利用料は一切かかりません。都度のメール連絡や見積調整の手間をなくし、ディレクター様の管理工数を大幅に削減できる運用フローを構築します。</p></details>
+    <details class="rv"><summary><span>クライアント企業への再販売（代理店・OEM案件）や、秘密保持契約（NDA）に対応していますか？</span></summary><p>はい、対応しております。制作会社様・広告代理店様・採用支援企業様などの裏方（BPOパートナー）として多数の稼働実績がございます。秘密保持契約（NDA）の締結はもちろん、制作実績の非公開設定にも柔軟に対応いたします。</p></details>
+    <details class="rv"><summary><span>デザインデータの提供可否や、修正ルールはどうなっていますか？</span></summary><p>制作物の権利関係、デザインデータの取り扱い、修正・検収ルール、納品後の保守対応などの詳細条件はサービス利用約款に定めております。導入時のミスマッチを防ぐため、お打ち合わせの場にて貴社の運用に即して丁寧にご説明いたします。</p></details>
   </div>
 </div></section>
 
@@ -718,14 +752,14 @@ h2{font-weight:900;font-size:clamp(32px,4.2vw,62px);line-height:1.28;margin:16px
   <div class="sat" id="sat"><svg id="sb"></svg><div class="rk" id="rkS"></div><svg id="spl"></svg><svg id="sf"></svg></div>
   <div class="stx" id="stx">
     <p class="kk"><b>07</b>ご相談</p>
-    <h2><span class="n">制作の体制ごと、</span><wbr><span class="n">次の事業規模へ。</span></h2>
-    <p class="ld">制作が回り始めたら、次の事業拡大へ。今の制作体制と、これから広げたい事業について、お聞かせください。</p>
-    <a class="bt" href="https://sp1nova.com/" target="_blank" rel="noopener">まずは相談する</a>
+    <h2><span class="n">制作の天井を壊し、</span><wbr><span class="n">事業を次のフェーズへ。</span></h2>
+    <p class="ld">現在の月間制作本数や進行フローをもとに、最適な制作基盤をご提案します。まずはお気軽にご相談ください。</p>
+    <div class="cta2"><a class="bt" href="https://sp1nova.com/" target="_blank" rel="noopener">無料相談する</a><a class="bt w" href="#st">サービス資料をダウンロード</a></div>
     <p class="nt">※ デザイン検討用のページです。相談フォームは準備中です。</p>
   </div>
 </div></section>
 </main>
-<footer class="ft"><span>Nova Stream ／ 株式会社SPINOVA</span><span>v2（たたき台）</span></footer>
+<footer class="ft"><span>Nova Stream ／ 株式会社SPINOVA</span><nav class="fn"><a href="#" data-todo="privacy">プライバシーポリシー</a><a href="#" data-todo="yakkan">利用約款</a><a href="https://sp1nova.com/" target="_blank" rel="noopener">運営元（コーポレートサイト）</a></nav></footer>
 
 <canvas id="fx"></canvas>
 <div class="rk" id="rk"></div>
