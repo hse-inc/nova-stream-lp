@@ -312,110 +312,181 @@ h2{font-weight:900;font-size:clamp(32px,4.2vw,62px);line-height:1.28;margin:16px
 .bd{padding:clamp(150px,17vh,220px) 0 clamp(190px,22vh,280px);min-height:112vh;display:flex;align-items:center}
 .bd>.in{width:100%}
 .c2{padding:clamp(170px,19vh,240px) 0 clamp(200px,23vh,290px)}
-.vc{list-style:none;margin:72px 0 0;padding:0;display:grid;gap:clamp(26px,3.4vw,46px)}
-.vc li{font-weight:900;font-size:clamp(22px,2.6vw,38px);line-height:1.45;display:flex;gap:20px;align-items:baseline}
-.vc li:nth-child(2){padding-left:9%}.vc li:nth-child(3){padding-left:18%}
-.vc span{font-family:var(--en);font-size:.42em;font-weight:800;color:var(--ac);letter-spacing:.12em;flex:none}
-.ask{margin:80px 0 0;text-align:right;font-weight:900;font-size:clamp(32px,4.4vw,66px);line-height:1.3}
-.ask span{background:linear-gradient(transparent 62%,#ffd23f 62%,#ffd23f 90%,transparent 90%)}
-.c3 .ld{margin-bottom:8px}
-.ba{display:grid;grid-template-columns:1fr 70px 1fr;gap:22px;align-items:stretch;margin-top:56px}
-.bf,.af{border-radius:28px;padding:26px 28px 30px}
-.bf{background:#14307e;color:#fff}.af{background:#f6f1e4;color:#14102a}
-.bl{font-family:var(--en);font-weight:800;font-size:15px;letter-spacing:.2em;display:flex;align-items:baseline;gap:10px}
-.bl small{font-family:var(--jp);font-size:13px;letter-spacing:.06em;opacity:.8}
-.bf .bl{color:#ffd23f}.af .bl{color:#e0711a}
-.sc{position:relative;height:250px;margin:14px 0 18px;border-radius:18px;overflow:hidden}
-.sb4{background:#0d2266}.sa4{background:#fff}
-.ab{position:absolute;left:50%;bottom:10px;width:170px;margin-left:-85px;animation:aw .45s ease-in-out infinite alternate}
-@keyframes aw{from{transform:rotate(-7deg) translateY(0)}to{transform:rotate(7deg) translateY(-6px)}}
-.cd{position:absolute;font-style:normal;font-family:var(--en);font-weight:800;font-size:12px;background:#fff;color:#14102a;border-radius:6px;padding:8px 12px;box-shadow:0 3px 0 rgba(0,0,0,.25)}
-.sb4 .cd{animation:fl3 2.4s ease-in-out infinite}
-.sb4 .k0{left:6%;top:12%}.sb4 .k1{left:22%;top:58%;animation-delay:-.4s}.sb4 .k2{left:70%;top:10%;animation-delay:-.9s}.sb4 .k3{left:80%;top:52%;animation-delay:-1.3s}
-.sb4 .k4{left:40%;top:6%;animation-delay:-1.7s}.sb4 .k5{left:8%;top:78%;animation-delay:-.2s}.sb4 .k6{left:62%;top:74%;animation-delay:-1.1s}.sb4 .k7{left:86%;top:30%;animation-delay:-2s}
-@keyframes fl3{0%,100%{transform:translate(0,0) rotate(-8deg)}50%{transform:translate(10px,-14px) rotate(10deg)}}
-.sw{position:absolute;left:calc(50% + 46px);top:96px;width:10px;height:14px;background:#7fd0ff;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:sw 1s ease-in infinite}
-.sw.s2{left:calc(50% - 56px);top:104px;animation-delay:-.5s}
-@keyframes sw{0%{transform:translateY(0);opacity:1}100%{transform:translateY(26px);opacity:0}}
-.ex{position:absolute;font-style:normal;font-weight:900;font-size:26px;color:#ff5a4f;left:calc(50% + 70px);top:44px;animation:ex .8s steps(2) infinite}
-.ex.e2{left:calc(50% - 90px);top:60px;animation-delay:-.4s}
+.ctr{text-align:center}
+#fl .ctr .kk,.xs .ctr .kk{margin-left:auto;margin-right:auto;width:fit-content}
+#fl .c3 .kk::after,#fl .c4 .kk::after{display:none}
+.ctr h2{font-size:clamp(34px,5vw,76px);line-height:1.26;margin:20px 0 22px}
+.ctr .ld{margin-left:auto;margin-right:auto;font-size:clamp(16px,1.35vw,20px)}
+.tgl{font-size:clamp(15px,1.55vw,23px);margin-bottom:22px}.tgl b{padding:6px 20px}
+
+/* 01 課題 */
+.wr{position:relative;max-width:1060px;margin:64px auto 0}
+.wr .drw{border-radius:48px;padding:76px 0 56px}
+.wr .dr{width:min(600px,62%);margin:0 auto}
+.bb{position:absolute;z-index:2;background:#fff;color:#14102a;border:3px solid #14102a;border-radius:26px;padding:16px 26px 17px;font-weight:900;font-size:clamp(17px,1.75vw,25px);line-height:1.5;text-align:left;box-shadow:6px 7px 0 #14102a}
+.bb::after{content:"";position:absolute;width:22px;height:22px;background:#fff;border:solid #14102a;border-width:0 3px 3px 0}
+.b-1{left:-3%;top:9%;rotate:-3deg;transition-delay:.15s}.b-1::after{right:54px;bottom:-14px;transform:rotate(45deg)}
+.b-2{right:-4%;top:64%;rotate:2.5deg;transition-delay:.4s}.b-2::after{left:44px;bottom:-14px;transform:rotate(45deg)}
+.b-3{left:1%;bottom:-7%;rotate:-1.5deg;transition-delay:.65s}.b-3::after{right:70px;top:-14px;transform:rotate(-135deg)}
+.ask{margin:110px 0 0;font-weight:900;font-size:clamp(38px,6vw,92px);line-height:1.3;rotate:-3deg}
+.ask span{display:inline-block;padding:0 .12em;background:linear-gradient(transparent 58%,#ffd23f 58%,#ffd23f 92%,transparent 92%)}
+
+/* 02 解決 */
+.ba{display:grid;grid-template-columns:1fr 76px 1fr;gap:18px;align-items:stretch;margin-top:60px;text-align:left}
+.bf,.af{border-radius:40px;padding:30px 30px 34px}
+.bf{background:#0d1c5c;color:#fff}.af{background:#f6f1e4;color:#14102a;box-shadow:0 10px 0 #ffd23f}
+.bl{display:flex;align-items:center;gap:14px;font-weight:900;font-size:clamp(17px,1.5vw,22px);line-height:1.5}
+.bl b{font-family:var(--en);font-weight:900;font-size:13px;letter-spacing:.18em;border-radius:999px;padding:5px 16px;flex:none}
+.bf .bl b{background:#ff5a4f;color:#fff}.af .bl b{background:var(--ac);color:#14102a}
+.sc{position:relative;height:clamp(320px,31vw,420px);margin:18px 0 24px;border-radius:26px;overflow:hidden}
+.sb4{background:#081240}.sa4{background:#fff}
+.tk{position:absolute;display:grid;place-items:center;width:84px;height:58px;font-style:normal;font-weight:900;font-size:14px;line-height:1;color:#14102a;background:#fff;border-radius:10px;border-top:12px solid var(--c,#ff8a2a);box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.sb4 .tk{animation:tb1 3.2s ease-in-out infinite}
+.sb4 .k0{left:5%;top:8%;--c:#ffd23f}.sb4 .k1{left:27%;top:60%;--c:#2aa8f5;animation-name:tb2;animation-duration:2.6s}.sb4 .k2{left:71%;top:7%;--c:#ee4fe0;animation-duration:2.2s}
+.sb4 .k3{left:78%;top:56%;--c:#35c93a;animation-name:tb2;animation-duration:3.6s}.sb4 .k4{left:38%;top:3%;--c:#ff8a2a;animation-name:tb3;animation-duration:2.9s}.sb4 .k5{left:4%;top:72%;--c:#ee4fe0;animation-name:tb3;animation-duration:2.3s}
+.sb4 .k6{left:58%;top:76%;--c:#ffd23f;animation-duration:2.5s}.sb4 .k7{left:86%;top:30%;--c:#2aa8f5;animation-name:tb3;animation-duration:3.1s}.sb4 .k8{left:-2%;top:38%;--c:#35c93a;animation-name:tb2;animation-duration:2.1s}.sb4 .k9{left:50%;top:26%;--c:#ff5a4f;animation-duration:1.9s}
+@keyframes tb1{0%,100%{transform:translate(0,0) rotate(-14deg)}35%{transform:translate(26px,-22px) rotate(18deg)}70%{transform:translate(-14px,16px) rotate(-30deg)}}
+@keyframes tb2{0%,100%{transform:translate(0,0) rotate(12deg)}40%{transform:translate(-30px,-14px) rotate(-24deg)}75%{transform:translate(18px,20px) rotate(34deg)}}
+@keyframes tb3{0%,100%{transform:translate(0,0) rotate(-6deg)}50%{transform:translate(12px,26px) rotate(40deg)}}
+.tng{position:absolute;inset:0;width:100%;height:100%}
+.tng path{fill:none;stroke:#ff5a4f;stroke-width:3;stroke-linecap:round;stroke-dasharray:7 9;opacity:.75;animation:flow 1.1s linear infinite}
+.ab{position:absolute;left:50%;bottom:11%;width:48%;max-width:260px;translate:-50% 0;animation:aw .32s ease-in-out infinite alternate;z-index:2}
+@keyframes aw{from{transform:rotate(-9deg) translate(-6px,0)}to{transform:rotate(9deg) translate(6px,-8px)}}
+.sy{position:absolute;z-index:3;background:#ff5a4f;color:#fff;font-weight:900;font-size:14px;line-height:1.3;border-radius:999px;padding:6px 14px;white-space:nowrap;animation:syp 2.4s ease-in-out infinite}
+.sy.s1{left:8%;top:34%}.sy.s2{right:6%;top:42%;animation-delay:-.8s}.sy.s3{left:34%;bottom:6%;animation-delay:-1.6s;z-index:4}
+@keyframes syp{0%,12%{transform:scale(0)}20%,80%{transform:scale(1)}90%,100%{transform:scale(0)}}
+.ex{position:absolute;z-index:3;font-style:normal;font-weight:900;font-size:40px;line-height:1;color:#ffd23f;left:calc(50% + 17%);top:40%;animation:ex .6s steps(2) infinite}
+.ex.e2{left:calc(50% - 24%);top:50%;animation-delay:-.3s;font-size:30px}
 @keyframes ex{50%{opacity:0}}
-.aa{position:absolute;bottom:12px;width:120px;left:16%}.aa.a2{left:auto;right:16%;width:110px;transform:scaleX(-1)}
-.belt{position:absolute;left:0;right:0;top:34px;height:40px}
-.belt::before{content:"";position:absolute;left:8%;right:8%;top:50%;border-top:3px dashed #d9d5c8}
-.sa4 .cd{top:6px;left:8%;opacity:0;background:var(--ac);animation:belt 4s linear infinite}
-.sa4 .cd:nth-child(2){animation-delay:1s}.sa4 .cd:nth-child(3){animation-delay:2s}.sa4 .cd:nth-child(4){animation-delay:3s}
-@keyframes belt{0%{transform:translateX(0);opacity:0}10%,85%{opacity:1}100%{transform:translateX(min(26vw,360px));opacity:0}}
-.ok{position:absolute;right:7%;top:26px;font-style:normal;font-weight:900;font-size:22px;width:40px;height:40px;border-radius:50%;background:#35c93a;color:#fff;display:grid;place-items:center}
-.bf ul,.af ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-weight:800;font-size:16px;line-height:1.6}
-.bf li,.af li{padding-left:22px;position:relative}
-.bf li::before{content:"×";position:absolute;left:0;color:#ff8f86}.af li::before{content:"○";position:absolute;left:0;color:#e0711a}
-.arw{display:grid;place-items:center}.arw i{width:58px;height:58px;border-radius:50%;background:var(--ac);position:relative;box-shadow:0 5px 0 #b9500c}
-.arw i::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:16px;border:solid #14102a;border-width:5px 5px 0 0;transform:translate(-65%,-50%) rotate(45deg)}
-.so2{margin:64px 0 0;text-align:center;font-weight:900;font-size:clamp(26px,3.2vw,46px)}
-.c3 .nt{margin-top:24px;font-size:12px;opacity:.7;text-align:center}
-.c4{background:#f6f1e4;color:#14102a}
-.c4 .kk{color:#e0711a}
-.df{font-weight:900;font-size:clamp(22px,2.5vw,36px);line-height:1.5;margin:8px 0 26px}
-.f3{list-style:none;margin:0 0 40px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
-.f3 li{border:2px solid #14102a;border-radius:999px;padding:8px 18px;font-weight:800;font-size:15px}
-.rl{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;margin:0 0 70px}
-.rl>div{border-top:4px solid #14102a;padding:16px 4px 0}.rl .nv{border-color:var(--ac)}
-.rl small{display:block;font-family:var(--en);font-weight:800;font-size:12px;letter-spacing:.14em;color:#6b6676}
-.rl b{font-size:clamp(18px,1.9vw,26px);font-weight:900}.rl i{font-style:normal;text-align:center;font-weight:900;font-size:26px;color:var(--ac)}
-.h3{font-size:clamp(20px,1.9vw,26px);font-weight:900;margin:0 0 18px;display:flex;align-items:center;gap:14px}
-.h3::after{content:"";flex:1;border-top:2px solid #14102a}
-.sv{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0 0 70px;border-left:2px solid #14102a}
-.sv>div{padding:6px 22px 10px;border-right:2px solid #14102a}
-.sv b{display:block;font-size:20px;font-weight:900;margin-bottom:8px}.sv p{margin:0;font-size:14.5px;font-weight:700;line-height:1.8}
-.sv .tb{color:#8a8594}
-.fw{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:f}
-.fw li{position:relative;padding:0 0 0 0}
-.fw b{font-family:var(--en);font-weight:800;font-size:40px;color:var(--ac);line-height:1}
-.fw strong{display:block;font-size:20px;font-weight:900;margin:8px 0 6px}.fw p{margin:0;font-size:14.5px;font-weight:700}
-.fw li:not(:last-child)::after{content:"";position:absolute;right:-14px;top:16px;width:12px;height:12px;border:solid #14102a;border-width:3px 3px 0 0;transform:rotate(45deg)}
+.orb{position:absolute;left:50%;top:46%;width:var(--R,270px);aspect-ratio:1;margin:calc(var(--R,270px)/-2) 0 0 calc(var(--R,270px)/-2)}
+.orb .ring{position:absolute;inset:0;border:4px dashed #c9c3b2;border-radius:50%;animation:spin 30s linear infinite}
+.orb>img{position:absolute;left:50%;top:50%;width:44%;translate:-50% -50%}
+.spn{position:absolute;inset:0;animation:spin 16s linear infinite}
+.ot{position:absolute;left:50%;top:50%;width:0;height:0;transform:rotate(var(--a)) translateY(calc(var(--R,270px)/-2))}
+.ot .tk{left:-42px;top:-29px;animation:cspin 16s linear infinite;box-shadow:0 5px 0 rgba(20,16,42,.85)}
+.ot .tk::after{content:"✓";position:absolute;right:-9px;top:-20px;width:22px;height:22px;border-radius:50%;background:#35c93a;color:#fff;font-size:13px;display:grid;place-items:center;border:2px solid #fff}
+@keyframes cspin{from{transform:rotate(calc(var(--a)*-1))}to{transform:rotate(calc(var(--a)*-1 - 360deg))}}
+.wv{position:absolute;bottom:-6%;width:21%;max-width:120px;aspect-ratio:454/617;background:url(img/astro-wave.webp) 0 0/200% 100% no-repeat;animation:wv .84s steps(2,jump-none) infinite}
+.wv.w1{left:4%}.wv.w2{right:4%;scale:-1 1;animation-delay:-.42s}
+.hub{position:absolute;left:50%;bottom:5%;translate:-50% 0;background:#14102a;color:#fff;font-weight:900;font-size:14px;line-height:1.3;border-radius:999px;padding:7px 18px;white-space:nowrap}
+.bf ul,.af ul{display:grid;gap:12px;font-weight:900;font-size:clamp(15px,1.3vw,18.5px);line-height:1.6}
+.bf li,.af li{padding-left:34px;position:relative}
+.bf li::before,.af li::before{position:absolute;left:0;top:.18em;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;line-height:1}
+.bf li::before{content:"×";background:#ff5a4f;color:#fff}.af li::before{content:"✓";background:#35c93a;color:#fff}
+.arw{display:grid;place-items:center}.arw i{width:76px;height:76px;border-radius:50%;background:#ffd23f;position:relative;box-shadow:0 6px 0 #14102a;animation:al2 1.2s ease-in-out infinite}
+.arw i::after{content:"";position:absolute;left:50%;top:50%;width:20px;height:20px;border:solid #14102a;border-width:6px 6px 0 0;transform:translate(-68%,-50%) rotate(45deg)}
+@keyframes al2{50%{translate:8px 0}}
+.so2{margin:96px 0 0;font-weight:900;font-size:clamp(30px,4.6vw,70px);line-height:1.35}
+.so2 em{font-style:normal;color:#14102a;background:#ffd23f;border-radius:.22em;padding:0 .18em;display:inline-block;rotate:-2deg}
+.c3 .nt{margin-top:28px;font-size:12px;opacity:.65;text-align:center}
+
+/* 03 サービス概要 */
+.c4{background:#f6f1e4;color:#14102a}.c4 .kk{color:#e0711a}
+.rl{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin:64px 0 0;position:relative;text-align:left}
+.rl>div{position:relative;border-radius:40px;padding:38px 40px 42px;min-height:300px;overflow:hidden}
+.rl .yu{background:#101a4a;color:#fff}.rl .nv{background:var(--ac);color:#14102a}
+.rl small{display:inline-block;font-weight:900;font-size:14px;line-height:1.5;border-radius:999px;padding:4px 16px;background:#fff;color:#14102a}
+.rl b{display:block;font-weight:900;font-size:clamp(26px,3vw,44px);line-height:1.35;margin:18px 0 16px}
+.rl ul{display:flex;flex-wrap:wrap;gap:8px;max-width:68%}
+.rl li{font-weight:900;font-size:15px;line-height:1.5;border-radius:999px;padding:5px 16px;border:2px solid currentColor}
+.rl img{position:absolute;right:44px;bottom:-14px;width:34%;max-width:210px}
+.rl .nv img{right:10px;bottom:22px;width:38%;max-width:240px;rotate:-24deg;animation:fl2 4s ease-in-out infinite}
+.rl .pl{position:absolute;left:50%;top:50%;z-index:2;width:72px;height:72px;margin:-36px;border-radius:50%;background:#fff;border:4px solid #14102a;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:40px;line-height:1;color:#14102a;box-shadow:0 5px 0 #14102a}
+.h3{font-weight:900;font-size:clamp(24px,2.7vw,40px);line-height:1.4;margin:120px 0 34px}
+.h3 span{background:linear-gradient(transparent 62%,#ffd23f 62%,#ffd23f 92%,transparent 92%);padding:0 .2em}
+.sv{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:left}
+.sv>div{background:#fff;border:3px solid #14102a;border-radius:28px;padding:26px 24px 28px;box-shadow:0 8px 0 #14102a}
+.sv svg{width:64px;height:64px;margin-bottom:16px}
+.sv b{display:block;font-size:clamp(20px,1.8vw,25px);font-weight:900;line-height:1.4;margin-bottom:12px}
+.sv ul{display:flex;flex-wrap:wrap;gap:6px}
+.sv li{font-weight:900;font-size:13.5px;line-height:1.5;background:#f6f1e4;border-radius:999px;padding:4px 13px}
+.sv .tb{background:transparent;border-style:dashed;box-shadow:none}.sv .tb li{background:#ebe5d6}
+.fw{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative}
+.fw::before{content:"";position:absolute;left:16.6%;right:16.6%;top:42px;border-top:4px dashed #14102a}
+.fw li{position:relative;padding:0 18px}
+.fw b{position:relative;display:grid;place-items:center;width:84px;height:84px;margin:0 auto 20px;border-radius:50%;background:var(--ac);border:4px solid #14102a;box-shadow:0 6px 0 #14102a;font-family:var(--en);font-weight:900;font-size:30px;line-height:1;color:#14102a}
+.fw li:last-child b{background:#ffd23f}
+.fw strong{display:block;font-size:clamp(20px,2vw,28px);font-weight:900;line-height:1.4;margin-bottom:8px}
+.fw p{font-size:15.5px;font-weight:700;line-height:1.8}
+
+/* 04 月（v2 の調整） */
 .b1 .qq,.b1 .rp{display:none}
 .spd{position:absolute;left:4%;top:34%;width:26%;font-style:normal}
 .spd s{display:block;height:6px;border-radius:6px;background:var(--ac);margin:12px 0;opacity:0}
 .spd s:nth-child(2){width:70%;margin-left:30%}.spd s:nth-child(3){width:85%;margin-left:15%}
 .b1.on .spd s{animation:spd .8s linear infinite}.b1.on .spd s:nth-child(2){animation-delay:.25s}.b1.on .spd s:nth-child(3){animation-delay:.5s}
 @keyframes spd{0%{transform:translateX(70px) scaleX(.3);opacity:0}30%{opacity:1}100%{transform:translateX(-70px) scaleX(1);opacity:0}}
+
+/* 05・06 */
 .xs{position:relative;z-index:3;margin-top:-48px;border-radius:48px 48px 0 0;padding:clamp(150px,17vh,220px) 0 clamp(190px,22vh,280px);min-height:100vh;display:flex;align-items:center}
 .xs>.in{width:100%}
-.cs{background:var(--ac);color:#14102a}.cs .kk{color:#14102a}
-.csb{display:grid;grid-template-columns:1fr 1.1fr 1.4fr;gap:0;margin-top:40px;border-top:4px solid #14102a;border-bottom:4px solid #14102a}
-.csb>*{padding:30px 26px;margin:0}.csb>*+*{border-left:2px solid rgba(20,16,42,.35)}
-.lg2{font-family:var(--en);font-weight:800;font-size:34px;letter-spacing:.08em}.lg2 small{display:block;font-family:var(--jp);font-size:12px;letter-spacing:.04em;font-weight:700;opacity:.7}
-.num span{display:block;font-weight:900;font-size:16px}.num b{display:block;font-family:var(--en);font-weight:800;font-size:clamp(64px,7vw,104px);line-height:1}.num small{font-size:12px;font-weight:700;opacity:.7}
-.csb blockquote{font-size:18px;font-weight:800;line-height:1.8}.csb cite{display:block;margin-top:10px;font-style:normal;font-size:13px;opacity:.75}
-.more{margin:34px 0 0;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.more a{display:inline-flex;gap:12px;align-items:center;background:#14102a;color:#fff;border-radius:999px;padding:14px 28px;font-weight:900}
+.cs{background:var(--ac);color:#14102a}.cs .kk{color:#14102a}.cs .kk b{background:#14102a;color:#fff}
+.csc{display:grid;grid-template-columns:.9fr 1.1fr;gap:0;margin:56px auto 0;max-width:1080px;background:#fff;border:4px solid #14102a;border-radius:44px;box-shadow:0 12px 0 #14102a;text-align:left;overflow:hidden}
+.csl{padding:44px 44px 46px;background:#14102a;color:#fff;position:relative}
+.lg2{font-family:var(--en);font-weight:900;font-size:clamp(26px,2.6vw,38px);letter-spacing:.1em;line-height:1.3}
+.lg2 small{display:block;font-family:var(--jp);font-size:12px;letter-spacing:.04em;font-weight:700;opacity:.6;margin-top:4px}
+.num{margin-top:34px}.num span{display:block;font-weight:900;font-size:clamp(17px,1.5vw,21px);line-height:1.5}
+.num b{display:block;font-family:var(--en);font-weight:900;font-size:clamp(96px,12vw,188px);line-height:.95;color:#ffd23f;letter-spacing:-.02em}
+.num small{display:block;font-size:12px;font-weight:700;opacity:.6;margin-top:10px}
+.csr{padding:44px 44px 46px;display:flex;flex-direction:column;justify-content:center;gap:34px}
+.brx{display:grid;gap:16px}
+.brx p{display:grid;grid-template-columns:5em 1fr;align-items:center;gap:14px;font-weight:900;font-size:15.5px;line-height:1.4}
+.brx i{display:block;height:34px;border-radius:999px;background:#c9c3b2;transform-origin:0 50%;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.9,.2,1) .3s}
+.brx p+p i{width:50%;background:var(--ac);transition-delay:.7s;box-shadow:0 4px 0 #b9500c}
+.csc.on .brx i{transform:none}
+.csr blockquote{margin:0;position:relative;background:#f6f1e4;border-radius:24px;padding:22px 26px;font-size:clamp(16px,1.4vw,19px);font-weight:900;line-height:1.8}
+.csr blockquote::before{content:"";position:absolute;left:36px;top:-11px;width:22px;height:22px;background:#f6f1e4;transform:rotate(45deg)}
+.csr cite{display:block;margin-top:8px;font-style:normal;font-size:13px;font-weight:700;opacity:.7}
+.more{margin:54px 0 0;display:flex;flex-direction:column;align-items:center;gap:14px}
+.more a{display:inline-flex;gap:14px;align-items:center;background:#14102a;color:#fff;border-radius:999px;padding:18px 40px;font-weight:900;font-size:18px;line-height:1.4;box-shadow:0 6px 0 rgba(20,16,42,.35);transition:transform .15s}
+.more a:hover{transform:translateY(3px)}
 .more i{font-style:normal}.more small{font-size:12px;font-weight:700;opacity:.75}
 .fq{background:#101a4a;color:#fff}
-.qa{margin-top:36px;border-top:1px solid rgba(255,255,255,.3)}
-.qa details{border-bottom:1px solid rgba(255,255,255,.3)}
-.qa summary{list-style:none;cursor:pointer;padding:24px 50px 24px 0;font-weight:900;font-size:clamp(17px,1.5vw,21px);position:relative}
+.qa{margin:56px auto 0;max-width:900px;display:grid;gap:16px;text-align:left}
+.qa details{background:#fff;color:#14102a;border-radius:24px;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.qa summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:18px;padding:22px 70px 22px 26px;font-weight:900;font-size:clamp(16.5px,1.5vw,21px);line-height:1.5;position:relative}
 .qa summary::-webkit-details-marker{display:none}
-.qa summary::before{content:"Q";font-family:var(--en);color:var(--ac);margin-right:16px}
-.qa summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:26px;color:var(--ac)}
-.qa details[open] summary::after{content:"−"}
-.qa details p{margin:0 0 24px 34px;font-weight:700;opacity:.8}
+.qa summary::before{content:"Q";flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ac);font-family:var(--en);font-weight:900;font-size:18px;line-height:1}
+.qa summary::after{content:"";position:absolute;right:28px;top:50%;width:12px;height:12px;border:solid #14102a;border-width:0 4px 4px 0;transform:translateY(-70%) rotate(45deg);transition:transform .25s}
+.qa details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.qa details p{margin:0;padding:0 26px 24px 84px;font-weight:700;line-height:1.9}
+
 @media(max-width:759px){
   .tgl{font-size:12.5px;gap:6px;margin-bottom:12px}.tgl b{padding:4px 12px}
   .bd,.xs{padding:90px 0 120px;min-height:auto}.c2{padding:110px 0 130px}
   .xs{margin-top:-28px;border-radius:28px 28px 0 0}
-  .vc{margin-top:40px;gap:20px}.vc li{font-size:18px;gap:12px}.vc li:nth-child(n){padding-left:0}
-  .ask{margin-top:44px;font-size:28px}
-  .ba{grid-template-columns:1fr;gap:14px;margin-top:32px}.arw i{transform:rotate(90deg);width:46px;height:46px}
-  .bf,.af{padding:20px 18px 22px;border-radius:20px}.sc{height:200px}.ab{width:130px;margin-left:-65px}.aa{width:92px}.aa.a2{width:84px}
-  .bf ul,.af ul{font-size:14.5px}
-  .so2{margin-top:40px;font-size:22px}
-  .df{font-size:19px}.f3 li{font-size:13.5px;padding:6px 14px}
-  .rl{grid-template-columns:1fr;gap:10px;margin-bottom:46px}.rl i{text-align:left}
-  .sv{grid-template-columns:1fr 1fr;border-left:0;margin-bottom:46px;gap:22px 0}.sv>div{border-right:0;border-left:2px solid #14102a;padding:2px 14px 4px}
-  .fw{grid-template-columns:1fr;gap:26px}.fw li::after{display:none}
-  .csb{grid-template-columns:1fr}.csb>*+*{border-left:0;border-top:2px solid rgba(20,16,42,.35)}.csb>*{padding:22px 4px}
-  .qa summary{font-size:16px;padding:18px 40px 18px 0}
+  #fl .ctr h2,.xs .ctr h2{font-size:min(7.6vw,30px)}
+  .wr{margin-top:34px;display:grid;gap:16px}
+  .wr .drw{border-radius:26px;padding:26px 0 18px}.wr .dr{width:84%}
+  .bb{position:relative;left:auto;right:auto;top:auto;bottom:auto;font-size:15.5px;padding:12px 18px 13px;border-radius:20px;box-shadow:4px 5px 0 #14102a;width:fit-content;max-width:92%}
+  .bb::after{width:16px;height:16px}
+  .b-1{justify-self:start}.b-1::after{right:auto;left:36px;top:-11px;bottom:auto;transform:rotate(-135deg)}
+  .b-2{justify-self:end}.b-2::after{left:auto;right:36px;top:-11px;bottom:auto;transform:rotate(-135deg)}
+  .b-3{justify-self:start}.b-3::after{right:auto;left:50px;top:-11px}
+  .ask{margin-top:60px;font-size:min(9.4vw,38px)}
+  .ba{grid-template-columns:1fr;gap:10px;margin-top:34px}.arw i{rotate:90deg;width:56px;height:56px;animation:none}.arw i::after{width:15px;height:15px;border-width:5px 5px 0 0}
+  .bf,.af{padding:20px 16px 24px;border-radius:26px}.sc{height:290px;border-radius:20px;margin:14px 0 18px;--R:200px}
+  .bl{font-size:15px;gap:10px}.bl b{font-size:11px;padding:4px 12px}
+  .tk{width:62px;height:44px;font-size:11.5px;border-top-width:9px;border-radius:8px}.ot .tk{left:-31px;top:-22px}
+  .ot .tk::after{width:18px;height:18px;font-size:11px;right:-8px;top:-16px}
+  .sy{font-size:12px;padding:5px 11px}.ex{font-size:30px}.hub{font-size:12px;padding:5px 14px}
+  .so2{margin-top:60px;font-size:min(7.4vw,30px)}
+  .rl{grid-template-columns:1fr;gap:18px;margin-top:36px}.rl>div{border-radius:26px;padding:24px 22px 28px;min-height:0}
+  .rl b{font-size:25px;margin:12px 0 12px}.rl li{font-size:13px;padding:4px 12px}.rl ul{max-width:70%}
+  .rl .pl{width:54px;height:54px;margin:-27px;font-size:30px}
+  .h3{font-size:23px;margin:76px 0 22px}
+  .sv{grid-template-columns:1fr 1fr;gap:12px}.sv>div{padding:18px 14px 20px;border-radius:20px;box-shadow:0 6px 0 #14102a}
+  .sv svg{width:46px;height:46px;margin-bottom:10px}.sv b{font-size:17px;margin-bottom:8px}.sv li{font-size:12px;padding:3px 10px}
+  .fw{grid-template-columns:1fr;gap:26px;text-align:left}.fw::before{left:31px;right:auto;top:20px;bottom:60px;border-top:0;border-left:4px dashed #14102a}
+  .fw li{padding:0 0 0 84px;min-height:64px}.fw b{position:absolute;left:0;top:0;width:64px;height:64px;font-size:22px;margin:0}
+  .fw strong{font-size:20px;padding-top:4px}.fw p{font-size:14px}
+  .csc{grid-template-columns:1fr;border-radius:28px;margin-top:34px;box-shadow:0 8px 0 #14102a}.csl,.csr{padding:26px 22px 28px}.csr{gap:24px}
+  .num{margin-top:18px}.num b{font-size:108px}
+  .more{margin-top:38px}.more a{font-size:16px;padding:15px 30px}
+  .qa{margin-top:32px;gap:12px}.qa details{border-radius:18px}
+  .qa summary{font-size:15.5px;padding:16px 46px 16px 16px;gap:12px}.qa summary::before{width:32px;height:32px;font-size:15px}
+  .qa summary::after{right:20px;width:9px;height:9px;border-width:0 3px 3px 0}
+  .qa details p{padding:0 16px 18px 60px;font-size:14px}
 }
 </style>
 </head>
@@ -449,56 +520,58 @@ h2{font-weight:900;font-size:clamp(32px,4.2vw,62px);line-height:1.28;margin:16px
 
 <section id="fl">
   <div class="lane" id="lane"></div>
-  <div class="bd c1"><div class="in">
-    <div class="two">
-      <div>
-        <p class="kk rv"><b>01</b>課題</p>
-        <h2 class="rv"><span class="n">もっと伸ばしたい。</span><wbr><span class="n">でも、作り手が足りない。</span></h2>
-        <p class="ld rv">売上を5倍、10倍にしたい。受注も取れている。それなのに、作る側が追いつかない。</p>
-      </div>
+  <div class="bd c1"><div class="in ctr">
+    <p class="kk rv"><b>01</b>課題</p>
+    <h2 class="rv"><span class="n">もっと伸ばしたい。</span><wbr><span class="n">でも、作り手が足りない。</span></h2>
+    <p class="ld rv"><span class="n">受注は取れている。</span><wbr><span class="n">それなのに、作る側が追いつかない。</span></p>
+    <div class="wr">
       <div class="drw rv"><img class="dr" src="img/drag.webp" alt="" loading="lazy"></div>
+      <p class="bb b-1 rv"><span class="n">営業は取ってこられる。</span><wbr><span class="n">なのに、制作が回らない。</span></p>
+      <p class="bb b-2 rv"><span class="n">人を増やすほど、</span><wbr><span class="n">連絡と管理が重くなる。</span></p>
+      <p class="bb b-3 rv"><span class="n">どこに頼めばいいのか、</span><wbr><span class="n">分からない。</span></p>
     </div>
-    <ul class="vc">
-      <li class="rv"><span>01</span>「営業は取ってこられる。なのに、制作が回らない。」</li>
-      <li class="rv"><span>02</span>「人を増やすほど、連絡と管理が重くなる。」</li>
-      <li class="rv"><span>03</span>「どこに頼めばいいのか、分からない。」</li>
-    </ul>
     <p class="ask rv"><span>じゃあ、どうする？</span></p>
   </div></div>
   <div class="bd c2"><div class="in">
     <p class="so rv"><small>だから</small><span class="n">力を入れるのは、</span><wbr><span class="n"><em>営業</em>と<em>ディレクション</em></span><wbr><span class="n">だけでいい。</span></p>
     <div class="fr rv"><i class="ob"></i><img src="img/astro-jump.webp" alt="" width="900" height="779"><s></s><s></s><s></s></div>
   </div></div>
-  <div class="bd c3"><div class="in">
+  <div class="bd c3"><div class="in ctr">
     <p class="kk rv"><b>02</b>解決</p>
     <h2 class="rv"><span class="n">人を増やすのではなく、</span><wbr><span class="n">仕組みを入れる。</span></h2>
-    <p class="ld rv">制作の窓口をひとつにまとめ、設計から納品までを一気通貫で回します。</p>
+    <p class="ld rv"><span class="n">制作の窓口をひとつにまとめ、</span><wbr><span class="n">設計から納品までを一気通貫で回します。</span></p>
     <div class="ba">
-      <div class="bf rv"><p class="bl">BEFORE<small>今</small></p>
-        <div class="sc sb4"><img class="ab" src="img/astro.webp" alt=""><i class="cd k0">LP</i><i class="cd k1">修正</i><i class="cd k2">HP</i><i class="cd k3">確認</i><i class="cd k4">素材</i><i class="cd k5">請求</i><i class="cd k6">LP</i><i class="cd k7">連絡</i><i class="sw"></i><i class="sw s2"></i><i class="ex">!</i><i class="ex e2">!</i></div>
-        <ul><li>受注は取れるのに、制作が回らない</li><li>人を増やすほど、連絡と管理が重くなる</li><li>どこに頼めばいいのか、分からない</li></ul></div>
+      <div class="bf rv"><p class="bl"><b>BEFORE</b>人を増やして、回そうとする</p>
+        <div class="sc sb4"><svg class="tng" viewBox="0 0 400 300" preserveAspectRatio="none"><path d="M30 40C140 120 90 220 210 150S330 60 380 210"/><path d="M40 250C120 150 230 280 300 120S120 30 370 40"/><path d="M200 20C80 90 330 180 60 160S300 260 350 280"/></svg>
+          <i class="tk k0">LP</i><i class="tk k1">修正</i><i class="tk k2">HP</i><i class="tk k3">確認</i><i class="tk k4">素材</i><i class="tk k5">見積</i><i class="tk k6">LP</i><i class="tk k7">連絡</i><i class="tk k8">HP</i><i class="tk k9">急ぎ</i><img class="ab" src="img/astro-jump.webp" alt=""><i class="ex">!</i><i class="ex e2">!?</i>
+          <span class="sy s1">まだですか？</span><span class="sy s2">誰の担当？</span><span class="sy s3">修正が戻ってこない</span></div>
+        <ul><li>営業は取れるのに、制作が回らない</li><li>人を増やすほど、連絡と管理が重くなる</li><li>どこに頼めばいいのか、分からない</li></ul></div>
       <div class="arw rv"><i></i></div>
-      <div class="af rv"><p class="bl">AFTER<small>導入後</small></p>
-        <div class="sc sa4"><img class="aa" src="img/astro-wave.webp" alt=""><img class="aa a2" src="img/astro.webp" alt=""><div class="belt"><i class="cd">LP</i><i class="cd">HP</i><i class="cd">LP</i><i class="cd">修正</i></div><i class="ok">✓</i></div>
-        <ul><li>制作が、止まらずに回り続ける</li><li>窓口はひとつ。まとめて管理</li><li>設計から納品まで一気通貫。品質もスピードも落とさない</li></ul></div>
+      <div class="af rv"><p class="bl"><b>AFTER</b>仕組みを入れて、回す</p>
+        <div class="sc sa4"><div class="orb"><i class="ring"></i><img src="img/earth.webp" alt=""><div class="spn"><i class="ot" style="--a:0deg"><b class="tk" style="--c:#ff8a2a">LP</b></i><i class="ot" style="--a:60deg"><b class="tk" style="--c:#2aa8f5">HP</b></i><i class="ot" style="--a:120deg"><b class="tk" style="--c:#ffd23f">LP</b></i><i class="ot" style="--a:180deg"><b class="tk" style="--c:#35c93a">修正</b></i><i class="ot" style="--a:240deg"><b class="tk" style="--c:#ee4fe0">HP</b></i><i class="ot" style="--a:300deg"><b class="tk" style="--c:#ff8a2a">LP</b></i></div></div>
+          <i class="wv w1"></i><i class="wv w2"></i><span class="hub">窓口はひとつ</span></div>
+        <ul><li>少ない人数で、制作が止まらずに回る</li><li>設計から納品まで、一気通貫</li><li>品質もスピードも、落とさない</li></ul></div>
     </div>
-    <p class="so2 rv"><span class="n">だから、</span><wbr><span class="n">事業そのものが加速する。</span></p>
+    <p class="so2 rv"><span class="n">だから、</span><wbr><span class="n">事業そのものが<em>加速する。</em></span></p>
     <p class="nt">※ 絵は仮です。Before・After 用の宇宙飛行士の絵を新しく作ります。</p>
   </div></div>
-  <div class="bd c4"><div class="in">
+  <div class="bd c4"><div class="in ctr">
     <p class="kk rv"><b>03</b>サービス概要</p>
-    <h2 class="rv">Nova Stream とは</h2>
-    <p class="df rv"><span class="n">人を採るより早く、</span><wbr><span class="n">個別に頼むより手間なく</span><wbr><span class="n">始められる、</span><wbr><span class="n">Web 制作の BPO サービスです。</span></p>
-    <ul class="f3 rv"><li>設計から納品まで、一気通貫</li><li>窓口は、ひとつ</li><li>本数が増えても、回り続ける</li></ul>
-    <div class="rl rv"><div><small>あなたの会社</small><b>営業 ／ 案件のディレクション</b></div><i>＋</i><div class="nv"><small>Nova Stream</small><b>制作のすべて</b></div></div>
-    <h3 class="h3 rv">対応できる制作</h3>
-    <div class="sv">
-      <div class="rv"><b>LP</b><p>構成 ／ デザイン ／ 実装 ／ 公開</p></div>
-      <div class="rv"><b>ホームページ</b><p>設計 ／ デザイン ／ 実装 ／ 公開</p></div>
-      <div class="rv"><b>進行の管理</b><p>スケジュール ／ 検査 ／ 修正の取りまとめ</p></div>
-      <div class="rv tb"><b><span class="n">動画・</span><wbr><span class="n">バナーなど</span></b><p>対応の範囲は確認中</p></div>
+    <h2 class="rv"><span class="n">Nova Stream は、</span><wbr><span class="n">Web 制作の</span><wbr><span class="n">BPO サービスです。</span></h2>
+    <p class="ld rv"><span class="n">人を採るより早く、</span><wbr><span class="n">個別に頼むより手間なく。</span><wbr><span class="n">設計から納品まで、</span><wbr><span class="n">ひとつの窓口で動かします。</span></p>
+    <div class="rl rv">
+      <div class="yu"><small>あなたの会社</small><b><span class="n">営業と、</span><wbr><span class="n">ディレクション</span></b><ul><li>営業活動</li><li>案件のディレクション</li></ul><img src="img/astro-jump.webp" alt=""></div>
+      <i class="pl">＋</i>
+      <div class="nv"><small>Nova Stream</small><b><span class="n">制作の</span><wbr><span class="n">すべて</span></b><ul><li>設計</li><li>デザイン</li><li>実装</li><li>検査</li><li>進行の管理</li></ul><img src="img/rocket.webp" alt=""></div>
     </div>
-    <h3 class="h3 rv">ご利用までの流れ</h3>
+    <h3 class="h3 rv"><span>対応できる制作</span></h3>
+    <div class="sv">
+      <div class="rv"><svg viewBox="0 0 64 64" fill="none" stroke="#14102a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="16" y="4" width="32" height="56" rx="6" fill="#ffd23f"/><path d="M24 16h16M24 26h16M24 36h10"/><rect x="24" y="44" width="16" height="8" rx="4" fill="#ff8a2a"/></svg><b>LP</b><ul><li>構成</li><li>デザイン</li><li>実装</li><li>公開</li></ul></div>
+      <div class="rv"><svg viewBox="0 0 64 64" fill="none" stroke="#14102a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="10" width="56" height="44" rx="7" fill="#2aa8f5"/><path d="M4 22h56" /><rect x="12" y="30" width="18" height="16" rx="3" fill="#fff"/><path d="M38 32h14M38 42h10"/></svg><b>ホームページ</b><ul><li>設計</li><li>デザイン</li><li>実装</li><li>公開</li></ul></div>
+      <div class="rv"><svg viewBox="0 0 64 64" fill="none" stroke="#14102a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="6" width="48" height="52" rx="7" fill="#35c93a"/><path d="M18 22l5 5 8-9M18 40l5 5 8-9M38 24h10M38 42h10" stroke="#fff"/></svg><b>進行の管理</b><ul><li>スケジュール</li><li>検査</li><li>修正の取りまとめ</li></ul></div>
+      <div class="rv tb"><svg viewBox="0 0 64 64" fill="none" stroke="#14102a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="12" width="56" height="40" rx="7" fill="#ee4fe0"/><path d="M27 23v18l15-9z" fill="#fff"/></svg><b><span class="n">動画・</span><wbr><span class="n">バナーなど</span></b><ul><li>対応の範囲は確認中</li></ul></div>
+    </div>
+    <h3 class="h3 rv"><span>ご利用までの流れ</span></h3>
     <ol class="fw">
       <li class="rv"><b>01</b><strong>相談する</strong><p>今の本数と、伸ばしたい数字を聞きます。</p></li>
       <li class="rv"><b>02</b><strong>体制を組む</strong><p>案件に合わせて、制作の流れを組みます。</p></li>
@@ -533,27 +606,30 @@ h2{font-weight:900;font-size:clamp(32px,4.2vw,62px);line-height:1.28;margin:16px
   </div>
 </div></section>
 
-<section class="xs cs" id="cs"><div class="in">
+<section class="xs cs" id="cs"><div class="in ctr">
   <p class="kk rv"><b>05</b>導入事例</p>
   <h2 class="rv"><span class="n">導入した会社で、</span><wbr><span class="n">起きたこと。</span></h2>
-  <div class="csb rv">
-    <div class="lg2">FRUOR<small>ロゴ（掲載を確認中）</small></div>
-    <div class="num"><span>単純工数</span><b>1/2</b><small>※ 数字は掲載前に確認します</small></div>
-    <blockquote>担当者さまの感想が入ります（1〜2文）。<cite>FRUOR 社 ご担当者さま</cite></blockquote>
+  <div class="csc rv">
+    <div class="csl"><p class="lg2">FRUOR<small>ロゴ（掲載を確認中）</small></p>
+      <p class="num"><span>単純工数が</span><b>1/2</b><small>※ 数字は掲載前に確認します</small></p></div>
+    <div class="csr">
+      <div class="brx"><p>導入前<i></i></p><p>導入後<i></i></p></div>
+      <blockquote>担当者さまの感想が入ります（1〜2文）。<cite>FRUOR 社 ご担当者さま</cite></blockquote>
+    </div>
   </div>
   <p class="more rv"><a href="#cs">制作事例を見る<i>→</i></a><small>事例集は準備中です</small></p>
 </div></section>
 
-<section class="xs fq" id="fq"><div class="in">
-  <p class="kk rv"><b>06</b>よくある質問</p>
+<section class="xs fq" id="fq"><div class="in ctr">
+  <p class="kk rv"><b>06</b>FAQ</p>
   <h2 class="rv">よくある質問</h2>
   <div class="qa">
     <details class="rv"><summary>費用は、どのくらいですか？</summary><p>回答は準備中です。</p></details>
-    <details class="rv"><summary>何本くらいから相談できますか？</summary><p>回答は準備中です。</p></details>
-    <details class="rv"><summary><span class="n">どこからどこまで</span><wbr><span class="n">対応してもらえますか？</span></summary><p>回答は準備中です。</p></details>
-    <details class="rv"><summary>今の制作体制と、併用できますか？</summary><p>回答は準備中です。</p></details>
-    <details class="rv"><summary><span class="n">相談から開始まで、</span><wbr><span class="n">どのくらいかかりますか？</span></summary><p>回答は準備中です。</p></details>
-    <details class="rv"><summary>修正のやり取りは、どう進みますか？</summary><p>回答は準備中です。</p></details>
+    <details class="rv"><summary><span><span class="n">何本くらいから</span><wbr><span class="n">相談できますか？</span></span></summary><p>回答は準備中です。</p></details>
+    <details class="rv"><summary><span><span class="n">どこからどこまで</span><wbr><span class="n">対応してもらえますか？</span></span></summary><p>回答は準備中です。</p></details>
+    <details class="rv"><summary><span><span class="n">今の制作体制と、</span><wbr><span class="n">併用できますか？</span></span></summary><p>回答は準備中です。</p></details>
+    <details class="rv"><summary><span><span class="n">相談から開始まで、</span><wbr><span class="n">どのくらいかかりますか？</span></span></summary><p>回答は準備中です。</p></details>
+    <details class="rv"><summary><span><span class="n">修正のやり取りは、</span><wbr><span class="n">どう進みますか？</span></span></summary><p>回答は準備中です。</p></details>
   </div>
 </div></section>
 
