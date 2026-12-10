@@ -488,6 +488,71 @@ h2{font-weight:900;font-size:clamp(32px,4.2vw,62px);line-height:1.28;margin:16px
   .qa summary::after{right:20px;width:9px;height:9px;border-width:0 3px 3px 0}
   .qa details p{padding:0 16px 18px 60px;font-size:14px}
 }
+
+/* ===== v2 12/10 吉田さんの原稿と「FV 以外は控えめ」 ===== */
+#h1{position:relative}
+.va,.vb{display:block}.vb{position:absolute;left:0;right:0;top:0;opacity:0}
+.va{animation:hva 8s 1.6s infinite}.vb{animation:hvb 8s 1.6s infinite}
+@keyframes hva{0%,42%{opacity:1}48%,94%{opacity:0}100%{opacity:1}}
+@keyframes hvb{0%,42%{opacity:0}48%,94%{opacity:1}100%{opacity:0}}
+.vb em{font-style:normal;color:var(--ac)}
+.rb{position:relative;display:inline-block}
+.rb i{position:absolute;left:0;right:0;bottom:92%;text-align:center;font-style:normal;font-size:.26em;line-height:1;letter-spacing:.5em;text-indent:.5em;color:#ffd23f;text-shadow:0 2px 0 #0b0f2a}
+.tgl{margin-bottom:38px}
+.sb{font-size:16.5px;max-width:44em}
+.cta2{display:flex;gap:14px;flex:none}
+.bt.w{background:#fff;box-shadow:0 6px 0 rgba(8,12,40,.45)}.bt.w:hover{box-shadow:0 3px 0 rgba(8,12,40,.45)}
+#fb{flex-direction:column;gap:18px}
+@media(prefers-reduced-motion:reduce){.va,.vb{animation:none}}
+/* 02：動きを抑える */
+.sb4 .tk{animation:none}
+.sb4 .k0{rotate:-10deg}.sb4 .k1{rotate:8deg}.sb4 .k2{rotate:6deg}.sb4 .k3{rotate:-14deg}.sb4 .k4{rotate:16deg}.sb4 .k5{rotate:-6deg}.sb4 .k6{rotate:12deg}.sb4 .k7{rotate:22deg}.sb4 .k8{rotate:-18deg}.sb4 .k9{rotate:-4deg}
+.tng path{animation:none}
+.ab{animation:fl2 4s ease-in-out infinite}
+.sy,.ex,.arw i{animation:none}
+.spn{animation-duration:48s}.ot .tk{animation-duration:48s}.orb .ring{animation:none}
+.wv{animation-duration:1.4s}
+/* 05：事例（動きなし） */
+.csc{display:block;max-width:1160px;margin:34px auto 0;padding:54px 54px 50px;border-radius:44px;text-align:left;overflow:visible}
+.cst{font-size:clamp(22px,2.5vw,36px)!important;line-height:1.55!important;margin:0 0 40px!important;text-align:center}
+.cst em{font-style:normal;color:#e0660a}
+.csg{display:grid;grid-template-columns:300px 1fr;gap:40px;align-items:start}
+.csl{padding:0;background:none;color:#14102a}
+.cic{background:#eaf3ff;border-radius:20px;display:grid;place-items:center;aspect-ratio:4/3;margin-bottom:22px}.cic svg{width:52%}
+.csl dl{margin:0;display:grid;gap:14px}
+.csl dl div{display:grid;gap:5px}
+.csl dt{width:fit-content;font-weight:900;font-size:12.5px;line-height:1.5;background:#e7e2d6;border-radius:6px;padding:2px 12px}
+.csl dd{margin:0;font-weight:900;font-size:15px;line-height:1.7}.csl dd b{color:#e0660a}
+.csr{padding:0;display:block}
+.stp{border-radius:20px;padding:20px 24px 22px}
+.stp.s1{background:#ebe9e6}.stp.s2{background:#fff;border:2px solid #cfcabd}.stp.s3{background:#fff1df}
+.sth{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+.sth b{flex:none;font-weight:900;font-size:14.5px;line-height:1.5;border-radius:999px;padding:5px 20px;background:#14102a;color:#fff}
+.s2 .sth b{background:#ffe9a3;color:#14102a}.s3 .sth b{background:#e0660a}
+.sth strong{font-weight:900;font-size:clamp(16.5px,1.5vw,20px);line-height:1.5;flex:1;min-width:14em}
+.s3 .sth strong{color:#e0660a}
+.stp ul{display:grid;gap:5px}
+.stp li{position:relative;padding-left:1.1em;font-weight:700;font-size:14.5px;line-height:1.8}
+.stp li::before{content:"・";position:absolute;left:0}
+.stp li b{font-weight:900;background:linear-gradient(transparent 62%,#ffd98a 62%)}
+.dn{display:block;width:0;height:26px;margin:0 0 0 60px;border-left:3px solid #b9b4a6;position:relative}
+.dn::after{content:"";position:absolute;left:-8.5px;bottom:0;width:11px;height:11px;border:solid #b9b4a6;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.csq{margin:34px 0 0;position:relative;background:#f6f1e4;border-radius:22px;padding:24px 30px 24px 74px;font-weight:900;font-size:clamp(15px,1.3vw,17.5px);line-height:1.9}
+.csq::before{content:"“";position:absolute;left:22px;top:6px;font-family:var(--en);font-weight:900;font-size:70px;line-height:1;color:var(--ac)}
+.more small{max-width:46em;line-height:1.8;font-size:12.5px}
+@media(max-width:759px){
+  h1{font-size:min(9.4vw,40px)}
+  .tgl{margin-bottom:26px;flex-direction:column;gap:6px}.tgl b{font-size:12px}
+  .sb{font-size:13px;line-height:1.75;padding:10px 14px}
+  .cta2{flex-direction:column;gap:12px;align-items:center}.cta2 .bt{font-size:14px;padding:12px 24px}
+  .csc{padding:28px 18px 26px;border-radius:26px;margin-top:22px}
+  .cst{font-size:18.5px!important;margin-bottom:24px!important}
+  .csg{grid-template-columns:1fr;gap:24px}.cic{aspect-ratio:16/8}.cic svg{width:34%}
+  .stp{padding:16px 16px 18px;border-radius:16px}.sth{gap:8px}.sth b{font-size:12.5px;padding:4px 14px}.sth strong{font-size:15.5px;min-width:100%}
+  .stp li{font-size:13.5px}.dn{height:20px;margin-left:40px}
+  .csq{padding:50px 18px 20px;font-size:14px;margin-top:24px}.csq::before{left:16px;top:8px;font-size:54px}
+  .more small{font-size:11.5px}
+}
 </style>
 </head>
 <body>
@@ -508,11 +573,11 @@ h2{font-weight:900;font-size:clamp(32px,4.2vw,62px);line-height:1.28;margin:16px
   </div>
   <div class="hc"><div class="hci">
     <div id="hw">
-    <p class="tgl"><span>Web 制作会社・広告代理店のための</span><b>制作 BPO サービス</b></p>
-    <h1 id="h1"><span class="l"><span>制作を、</span></span><span class="l"><span id="l2"><span id="kd">軌道</span>に乗せる。</span></span></h1></div>
+    <p class="tgl"><span>制作会社・代理店向け</span><b>Web制作BPOサービス「Nova Stream」</b></p>
+    <h1 id="h1"><span class="va"><span class="l"><span>Web制作で、</span></span><span class="l"><span id="l2">売上の<span id="kd">天井</span>を壊す。</span></span></span><span class="vb" aria-hidden="true"><span class="l"><span><span class="rb">制作<i>重力</i></span>から、</span></span><span class="l"><span>事業を<em>解き放つ。</em></span></span></span></h1></div>
     <div class="rail" id="rail"></div>
-    <div id="fb"><p class="sb"><span class="n">受注は取れる。でも、作り手が足りない。</span><wbr><span class="n">その制作を、体制ごと動かします。</span></p>
-    <a class="bt" href="#st">まずは相談する</a></div>
+    <div id="fb"><p class="sb"><span class="n">外注管理も、採用の手間もいらない。</span><wbr><span class="n">貴社専用のWeb制作基盤を</span><wbr><span class="n">オーダーメイドで構築し、</span><wbr><span class="n">営業とコア業務に集中できる</span><wbr><span class="n">体制を提供します。</span></p>
+    <div class="cta2"><a class="bt" href="#st">まずは相談する</a><a class="bt w" href="#st">サービス資料をダウンロード</a></div></div>
   </div></div>
   <p class="late" id="late"></p>
   <div class="scr" id="scr">Scroll</div>
@@ -608,16 +673,32 @@ h2{font-weight:900;font-size:clamp(32px,4.2vw,62px);line-height:1.28;margin:16px
 
 <section class="xs cs" id="cs"><div class="in ctr">
   <p class="kk rv"><b>05</b>導入事例</p>
-  <h2 class="rv"><span class="n">導入した会社で、</span><wbr><span class="n">起きたこと。</span></h2>
   <div class="csc rv">
-    <div class="csl"><p class="lg2">FRUOR<small>ロゴ（掲載を確認中）</small></p>
-      <p class="num"><span>単純工数が</span><b>1/2</b><small>※ 数字は掲載前に確認します</small></p></div>
-    <div class="csr">
-      <div class="brx"><p>導入前<i></i></p><p>導入後<i></i></p></div>
-      <blockquote>担当者さまの感想が入ります（1〜2文）。<cite>FRUOR 社 ご担当者さま</cite></blockquote>
+    <h2 class="cst"><span class="n">制作・管理工数を</span><wbr><span class="n">半分以下に削減し、</span><wbr><span class="n">受注拡大のボトルネックを解消。</span><br><em><span class="n">月間80〜100件（約2倍）の</span><wbr><span class="n">制作体制を確立し、</span></em><wbr><span class="n">事業成長を加速！</span></h2>
+    <div class="csg">
+      <div class="csl">
+        <div class="cic"><svg viewBox="0 0 120 90" fill="none" stroke="#14102a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="18" y="14" width="46" height="66" rx="4" fill="#fff"/><rect x="64" y="38" width="38" height="42" rx="4" fill="#ffd23f"/><path d="M30 28h8M46 28h8M30 42h8M46 42h8M30 56h8M46 56h8M76 52h14M76 64h14M6 80h108"/></svg></div>
+        <dl>
+          <div><dt>企業名</dt><dd>採用支援・Webマーケティング企業 A社様</dd></div>
+          <div><dt>事業内容</dt><dd>採用支援事業 / Web制作・運用支援</dd></div>
+          <div><dt>導入メニュー</dt><dd>採用LP/採用HP/ コーポレートHP 制作<br>LP用ダイジェスト動画/企業紹介動画 製作</dd></div>
+          <div><dt>月間制作規模</dt><dd>導入前：月40〜50件 →<br><b>導入後：月80〜100件規模（約2倍の体制へ）</b></dd></div>
+        </dl>
+      </div>
+      <div class="csr">
+        <div class="stp s1"><p class="sth"><b>背景課題</b><strong>営業は強いが、制作リソースと管理工数が「受注の天井」になっていた</strong></p>
+          <ul><li>受注を伸ばしたくても、社内の制作キャパシティやディレクション工数が逼迫し、月40〜50件が上限になっていた</li><li>案件増加に伴い外注管理や進行確認の負荷が膨らみ、納品スピードと品質を両立しながらの事業拡大が難しかった</li></ul></div>
+        <i class="dn"></i>
+        <div class="stp s2"><p class="sth"><b>Nova Streamによる解決</b><strong>制作ラインの仕組み化と、柔軟な運用改善でボトルネックを撤廃</strong></p>
+          <ul><li>専用アプリを用いた一元発注・進行管理スキームを導入し、都度の見積・外注調整の手間を徹底排除</li><li>最短当日〜2〜3営業日の初稿提出からWordPress実装・本番反映までを一気通貫で標準化</li><li>現場の要望に合わせて運用フロー自体もスピーディに改善し、変化するニーズに臨機応変に対応</li></ul></div>
+        <i class="dn"></i>
+        <div class="stp s3"><p class="sth"><b>成果</b><strong>内部工数が半分以下に。歩留まりが解消され、売上拡大へ一直線に加速</strong></p>
+          <ul><li><b>社内ディレクション・管理工数を従来の1/2以下に削減</b>し、受注から納品までの歩留まりを解消</li><li>制作側のスピード向上により社内全体の進行も加速。同じ人員体制のまま<b>月間80〜100件（約2倍）を捌ける事業基盤</b>へ</li><li><b>「別事業の担当者からもLPの質が評判」「エンドクライアントからもデザインを高く評価されている」</b>と品質面でも高い満足度を獲得</li></ul></div>
+      </div>
     </div>
+    <blockquote class="csq">「対応スピードだけでなく、運用の改善スピードも速く臨機応変に応えてもらえるので助かっています。エンドのお客様からもデザインを含めお褒めの言葉をいただいており、社内の別事業部でも質が良いと評判です。」</blockquote>
   </div>
-  <p class="more rv"><a href="#cs">制作事例を見る<i>→</i></a><small>事例集は準備中です</small></p>
+  <p class="more rv"><a href="#cs">実際の制作事例・サンプルを見る<i>→</i></a><small>※公開用サンプルはどなたでもご覧いただけます。<wbr>詳細事例集（限定公開）の閲覧をご希望の方は、<wbr>お問い合わせフォームよりご連絡ください。</small></p>
 </div></section>
 
 <section class="xs fq" id="fq"><div class="in ctr">
