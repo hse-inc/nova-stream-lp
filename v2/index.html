@@ -595,13 +595,20 @@ h2{font-weight:900;font-size:clamp(32px,4.2vw,62px);line-height:1.28;margin:16px
 .sy.s1{left:4%;top:5%}
 .sy.s2{right:4%;top:auto;bottom:22%}
 .sy.s3{left:50%;bottom:4%;translate:-50% 0}
+
+/* ロゴ（吉田さんのロゴ案） */
+.lg img{height:22px;width:auto}
+.fl{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.fl img{height:20px;width:auto}
+.fl small{font-size:12px}
+@media (max-width:760px){.lg img{height:18px}.fl img{height:18px}}
 </style>
 </head>
 <body>
 <div id="ld"><b><i style="--i:0">N</i><i style="--i:1">o</i><i style="--i:2">v</i><i style="--i:3">a</i><i class="sp">&nbsp;</i><i style="--i:5" class="o">S</i><i style="--i:6" class="o">t</i><i style="--i:7" class="o">r</i><i style="--i:8" class="o">e</i><i style="--i:9" class="o">a</i><i style="--i:10" class="o">m</i></b></div>
 <canvas id="sky"></canvas>
 <img id="hop" src="img/astro-jump.webp" alt="">
-<header class="hd"><a class="lg" href="#fv">Nova <i>Stream</i></a><a class="bt s" href="#st">相談する</a></header>
+<header class="hd"><a class="lg" href="#fv"><img src="img/logo-mint.webp" alt="Nova Stream" width="936" height="120"></a><a class="bt s" href="#st">相談する</a></header>
 
 <main>
 <section id="fv"><div class="pin" id="fvp">
@@ -766,7 +773,7 @@ h2{font-weight:900;font-size:clamp(32px,4.2vw,62px);line-height:1.28;margin:16px
   </div>
 </div></section>
 </main>
-<footer class="ft"><span>Nova Stream ／ 株式会社SPINOVA</span><nav class="fn"><a href="#" data-todo="privacy">プライバシーポリシー</a><a href="#" data-todo="yakkan">利用約款</a><a href="https://sp1nova.com/" target="_blank" rel="noopener">運営元（コーポレートサイト）</a></nav></footer>
+<footer class="ft"><span class="fl"><img src="img/logo-white.webp" alt="Nova Stream" width="936" height="120"><small>運営：株式会社SPINOVA</small></span><nav class="fn"><a href="#" data-todo="privacy">プライバシーポリシー</a><a href="#" data-todo="yakkan">利用約款</a><a href="https://sp1nova.com/" target="_blank" rel="noopener">運営元（コーポレートサイト）</a></nav></footer>
 
 <canvas id="fx"></canvas>
 <div class="rk" id="rk"></div>
