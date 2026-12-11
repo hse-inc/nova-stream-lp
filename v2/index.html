@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<link rel="preload" as="image" href="img/logo-white.webp">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Nova Stream｜Web 制作の BPO サービス（v2 たたき台）</title>
@@ -602,10 +603,19 @@ h2{font-weight:900;font-size:clamp(32px,4.2vw,62px);line-height:1.28;margin:16px
 .fl img{height:20px;width:auto}
 .fl small{font-size:12px}
 @media (max-width:760px){.lg img{height:18px}.fl img{height:18px}}
+
+/* ロード画面：ロゴ案を左から描き出す */
+#ld{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;animation-delay:.9s}
+#ld .ldl{width:clamp(220px,38vw,520px);height:auto;clip-path:inset(0 100% 0 0);animation:ldw .5s .05s cubic-bezier(.6,0,.2,1) forwards,ldz2 .45s .85s cubic-bezier(.6,0,.9,.4) forwards}
+#ld .ldb{display:block;width:clamp(220px,38vw,520px);height:3px;border-radius:3px;background:#fff;transform-origin:0 50%;transform:scaleX(0);animation:ldb .5s .05s cubic-bezier(.6,0,.2,1) forwards,ldbo .2s .8s forwards}
+@keyframes ldw{to{clip-path:inset(0 0 0 0)}}
+@keyframes ldz2{to{transform:scale(1.5);opacity:0}}
+@keyframes ldb{to{transform:scaleX(1)}}
+@keyframes ldbo{to{opacity:0}}
 </style>
 </head>
 <body>
-<div id="ld"><b><i style="--i:0">N</i><i style="--i:1">o</i><i style="--i:2">v</i><i style="--i:3">a</i><i class="sp">&nbsp;</i><i style="--i:5" class="o">S</i><i style="--i:6" class="o">t</i><i style="--i:7" class="o">r</i><i style="--i:8" class="o">e</i><i style="--i:9" class="o">a</i><i style="--i:10" class="o">m</i></b></div>
+<div id="ld"><img class="ldl" src="img/logo-white.webp" alt=""><i class="ldb"></i></div>
 <canvas id="sky"></canvas>
 <img id="hop" src="img/astro-jump.webp" alt="">
 <header class="hd"><a class="lg" href="#fv"><img src="img/logo-mint.webp" alt="Nova Stream" width="936" height="120"></a><a class="bt s" href="#st">相談する</a></header>
