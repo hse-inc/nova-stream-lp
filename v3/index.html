@@ -797,6 +797,34 @@ main,#fv{word-break:keep-all;overflow-wrap:anywhere}
 .ns b{position:absolute;left:50%;top:112%;translate:-50% 0;white-space:nowrap;font-family:var(--en);font-weight:800;font-size:12px;letter-spacing:.2em;color:#a05a14}
 #npth{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:4;pointer-events:none;opacity:0;transition:opacity .6s}
 @media(max-width:759px){.ns{width:64px;height:64px;margin:-32px 0 0 -32px}.ns::before{inset:-18px}.ns b{font-size:9.5px;letter-spacing:.14em}}
+
+/* ── 12/14 AIっぽさを抜く ── */
+.kk>b{background:none!important;color:inherit!important;padding:0!important;border-radius:0!important;font-size:16px;letter-spacing:.04em;display:inline-flex;align-items:center;gap:12px}
+.kk>b::after{content:"";width:26px;height:1.5px;background:currentColor;opacity:.55}
+.kk{letter-spacing:.12em}
+.ln .ill{display:flex;align-items:flex-end;justify-content:center;width:100%;height:108px;margin:2px 0 4px;border-radius:16px;background:radial-gradient(130% 70% at 50% 118%,#d9d4c4 0 46%,transparent 47%),#f3efe4}
+.ln .ill svg{height:88px;width:auto;margin-bottom:10px}
+.ln li i{font-size:24px;color:#ff8a2a;top:12px;right:16px}
+.ln li:nth-child(odd){rotate:-.8deg}.ln li:nth-child(even){rotate:.8deg}
+.sv .mk{width:110px;height:72px;margin-bottom:14px;animation:none}
+.sv>div:nth-child(odd){rotate:-1deg}.sv>div:nth-child(even){rotate:1.2deg}
+.cic{position:relative;overflow:hidden;background:#14102a;color:#fff;aspect-ratio:auto;place-items:start;padding:24px 22px 26px}
+.cic .cir{position:absolute;right:-14px;bottom:-10px;width:96px;rotate:-40deg;opacity:.9}
+.csl dt{background:none!important;padding:0!important;color:#8a8270;font-size:12px!important}
+.cn{margin:0;display:grid;gap:4px;font-weight:900;line-height:1.4}
+.cn small{font-size:12.5px;opacity:.7;margin-bottom:6px}
+.cn em{font-style:normal;font-size:12.5px;opacity:.7;margin-right:4px}
+.cn .b4{font-size:16px;opacity:.85}
+.cn .af4{display:block;margin-top:6px}.cn .af4 em{display:block}
+.cn strong{font-size:clamp(26px,2.6vw,34px);color:#ffd23f;letter-spacing:-.01em;line-height:1.15}
+.cn .x2{font-size:14px;color:#ffd23f}
+.sth b{background:none!important;color:#14102a!important;padding:0 0 0 12px!important;border-radius:0!important;border-left:4px solid currentColor}
+.s2 .sth b{color:#1b5fd0!important}.s3 .sth b{color:#e0660a!important}
+.bf li,.af li{padding:0 0 10px 26px;border-bottom:2px dashed rgba(255,255,255,.22)}
+.af li{border-bottom-color:rgba(20,16,42,.18)}
+.bf li::before,.af li::before{content:""!important;top:.78em;width:14px;height:3px;border-radius:2px;background:#ff5a4f}
+.af li::before{background:#e0711a}
+@media(max-width:759px){.ln .ill{width:64px;height:56px;flex:none;margin:0}.ln .ill svg{height:44px;margin-bottom:5px}.ln li i{font-size:18px}.sv .mk{width:84px;height:55px;margin-bottom:8px}.cic{padding:20px 18px 22px}.cic .cir{width:70px}.kk>b{font-size:14px}.bf li,.af li{padding-left:22px}}
 </style>
 </head>
 <body>
@@ -863,7 +891,7 @@ main,#fv{word-break:keep-all;overflow-wrap:anywhere}
     <p class="so2 rv"><span class="n">スピード・品質・</span><wbr><span class="n">単価の<wbr>改善が、</span><wbr><span class="n"><em>事業の<wbr>加速</em>につながる。</span></p>
   </div></div>
   <div class="bd cm"><div class="in ctr">
-    <p class="kk rv"><b>CONTACT</b>ご相談</p>
+    <p class="kk rv">ご相談</p>
     <i class="cms s1"></i><i class="cms s2"></i><i class="cms s3"></i>
     <h2 class="rv"><span class="n">まずは<wbr>貴社の<wbr>制作課題を</span><wbr><span class="n">お聞かせください</span></h2>
     <div class="lp rv" aria-hidden="true"><span class="rkw"><img src="img/rocket.webp" alt=""></span><i class="pd"></i></div><p class="cd3 rv" aria-hidden="true"><span>3</span><span>2</span><b>1</b></p>
@@ -875,10 +903,10 @@ main,#fv{word-break:keep-all;overflow-wrap:anywhere}
     <p class="ld ld2 rv">LP制作<wbr>（FV動画対応）から<wbr>コーポレートHP構築、<wbr>WordPress実装・本番反映、<wbr>納品後の<wbr>保守運用まで。<wbr>貴社の<wbr>案件規模や<wbr>進行ルールに<wbr>合わせて<wbr>設計した<wbr>制作基盤を、<wbr>月額固定費なし<wbr>・制作本数に<wbr>応じた<wbr>従量課金で<wbr>ご提供します。</p>
     <h3 class="lnh rv"><span>貴社専用に<wbr>構築する<wbr>制作ラインの<wbr>例</span></h3>
     <div class="lnw"><img class="trv" src="img/ba-astro.webp" alt="" aria-hidden="true"><ul class="ln">
-      <li class="rv"><i>01</i><svg viewBox="0 0 64 64" fill="none" stroke="#14102a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="16" y="4" width="32" height="56" rx="7" fill="#2aa8f5"/><rect x="22" y="14" width="20" height="30" rx="3" fill="#fff"/><path d="M26 22l3 3 6-6M26 34h12"/><circle cx="32" cy="52" r="2.5" fill="#14102a"/></svg><b><span class="n">専用アプリによる</span><wbr><span class="n">発注・進捗の</span><wbr><span class="n">一元管理</span></b></li>
-      <li class="rv"><i>02</i><svg viewBox="0 0 64 64" fill="none" stroke="#14102a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="8" width="20" height="16" rx="4" fill="#ffd23f"/><rect x="40" y="8" width="20" height="16" rx="4" fill="#ffd23f"/><rect x="22" y="40" width="20" height="16" rx="4" fill="#ff8a2a"/><path d="M24 16h16M50 24v8a6 6 0 0 1-6 6h-2M14 24v8a6 6 0 0 0 6 6h2"/></svg><b><span class="n">統一された</span><wbr><span class="n">発注・フィードバック</span><wbr><span class="n">フローの整備</span></b></li>
-      <li class="rv"><i>03</i><svg viewBox="0 0 64 64" fill="none" stroke="#14102a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><circle cx="27" cy="27" r="19" fill="#35c93a"/><path d="M19 27l6 6 11-12" stroke="#fff"/><path d="M41 41l15 15"/></svg><b><span class="n">プロ監修による</span><wbr><span class="n">品質チェック体制の</span><wbr><span class="n">構築</span></b></li>
-      <li class="rv"><i>04</i><svg viewBox="0 0 64 64" fill="none" stroke="#14102a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M32 4l22 8v16c0 15-10 26-22 32C20 54 10 43 10 28V12z" fill="#ee4fe0"/><path d="M22 30l7 7 13-14" stroke="#fff"/></svg><b><span class="n">納品後の<wbr>修正ルール・</span><wbr><span class="n">保守運用体制の</span><wbr><span class="n">明確化</span></b></li>
+      <li class="rv"><i>01</i><span class="ill"><svg class="art" viewBox="0 0 92 190"><rect x="44" y="0" width="4" height="26" fill="#cfd3e6"/><circle cx="46" cy="4" r="5" fill="#ffd23f"/><path d="M6 24h80l-10 40H16z" fill="#35c93a"/><path d="M12 30h68l-5 22H17z" fill="#b9f5ff"/><rect x="30" y="62" width="32" height="128" fill="#eef1fb"/><rect x="30" y="62" width="13" height="128" fill="#fff"/><rect x="18" y="176" width="56" height="14" rx="4" fill="#1e9a25"/><g fill="#2aa8f5"><rect x="41" y="80" width="10" height="12" rx="2"/><rect x="41" y="106" width="10" height="12" rx="2"/><rect x="41" y="132" width="10" height="12" rx="2"/></g></svg></span><b><span class="n">専用アプリによる</span><wbr><span class="n">発注・進捗の</span><wbr><span class="n">一元管理</span></b></li>
+      <li class="rv"><i>02</i><span class="ill"><svg class="art" viewBox="0 0 126 92"><rect x="60" y="0" width="4" height="22" fill="#cfd3e6"/><circle cx="62" cy="4" r="5" fill="#e64e43"/><path d="M4 92V70a59 59 0 01118 0v22z" fill="#eef1fb"/><path d="M4 92V70a59 59 0 0159-59v81z" fill="#fff"/><rect x="0" y="78" width="126" height="14" rx="4" fill="#2aa8f5"/><path d="M50 92V62a13 13 0 0126 0v30z" fill="#1b2a6b"/><circle cx="26" cy="54" r="9" fill="#6fd0ff"/><circle cx="100" cy="54" r="9" fill="#6fd0ff"/></svg></span><b><span class="n">統一された</span><wbr><span class="n">発注・フィードバック</span><wbr><span class="n">フローの整備</span></b></li>
+      <li class="rv"><i>03</i><span class="ill"><svg class="art" viewBox="0 0 112 124"><path d="M56 60L80 20" stroke="#cfd3e6" stroke-width="5"/><circle cx="82" cy="17" r="7" fill="#e64e43"/><path d="M10 40a52 52 0 0086 44z" fill="#fff"/><path d="M10 40a52 52 0 0050 52z" fill="#dfe4f6"/><rect x="46" y="78" width="14" height="30" fill="#cfd3e6"/><rect x="16" y="100" width="80" height="24" rx="8" fill="#ee4fe0"/><rect x="46" y="108" width="20" height="16" rx="3" fill="#1b2a6b"/></svg></span><b><span class="n">プロ監修による</span><wbr><span class="n">品質チェック体制の</span><wbr><span class="n">構築</span></b></li>
+      <li class="rv"><i>04</i><span class="ill"><svg class="art" viewBox="0 0 140 108"><rect x="100" y="0" width="18" height="52" rx="4" fill="#cfd3e6"/><rect x="100" y="8" width="18" height="8" fill="#e64e43"/><path d="M0 108V56l34-22v22l34-22v22l34-22v22h38v52z" fill="#2aa8f5"/><path d="M0 108V56l34-22v74z" fill="#6fd0ff"/><g fill="#fff6c8"><rect x="14" y="70" width="18" height="14" rx="3"/><rect x="46" y="70" width="18" height="14" rx="3"/><rect x="78" y="70" width="18" height="14" rx="3"/></g><rect x="108" y="74" width="20" height="34" rx="4" fill="#1b2a6b"/></svg></span><b><span class="n">納品後の<wbr>修正ルール・</span><wbr><span class="n">保守運用体制の</span><wbr><span class="n">明確化</span></b></li>
     </ul></div>
     <div class="rl rv">
       <div class="yu"><small>貴社</small><b><span class="n">営業と</span><wbr><span class="n">コア業務に集中</span></b><ul><li>営業</li><li>コア業務</li></ul><img src="img/ba-sales.webp" alt=""></div>
@@ -887,10 +915,10 @@ main,#fv{word-break:keep-all;overflow-wrap:anywhere}
     </div>
     <h3 class="h3 rv"><span>対象範囲</span></h3>
     <div class="sv">
-      <div class="rv"><svg viewBox="0 0 64 64" fill="none" stroke="#14102a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="16" y="4" width="32" height="56" rx="6" fill="#ffd23f"/><path d="M24 16h16M24 26h16M24 36h10"/><rect x="24" y="44" width="16" height="8" rx="4" fill="#ff8a2a"/></svg><b>LP制作</b><ul><li>FV動画対応</li></ul></div>
-      <div class="rv"><svg viewBox="0 0 64 64" fill="none" stroke="#14102a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="10" width="56" height="44" rx="7" fill="#2aa8f5"/><path d="M4 22h56" /><rect x="12" y="30" width="18" height="16" rx="3" fill="#fff"/><path d="M38 32h14M38 42h10"/></svg><b>HP制作</b><ul><li>コーポレートサイト</li><li>採用サイト</li></ul></div>
-      <div class="rv"><svg viewBox="0 0 64 64" fill="none" stroke="#14102a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="6" width="48" height="52" rx="7" fill="#35c93a"/><path d="M18 22l5 5 8-9M18 40l5 5 8-9M38 24h10M38 42h10" stroke="#fff"/></svg><b><span class="n">WordPress実装・</span><wbr><span class="n">本番反映</span></b><ul><li>本番サーバーへの<wbr>アップロード</li></ul></div>
-      <div class="rv"><svg viewBox="0 0 64 64" fill="none" stroke="#14102a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="12" width="56" height="40" rx="7" fill="#ee4fe0"/><path d="M27 23v18l15-9z" fill="#fff"/></svg><b>保守運用</b><ul><li>月額保守</li><li>納品後の<wbr>軽微な修正</li></ul></div>
+      <div class="rv"><svg class="mk" viewBox="0 0 110 72" fill="none" stroke="#14102a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="36" y="3" width="38" height="66" rx="7" fill="#fff"/><path d="M39 10h32v22H39z" fill="#2aa8f5" stroke="none"/><circle cx="62" cy="18" r="5" fill="#ffd23f" stroke="none"/><path d="M43 38h22M43 44h16"/><rect x="45" y="52" width="20" height="7" rx="3.5" fill="#ff8a2a"/></svg><b>LP制作</b><ul><li>FV動画対応</li></ul></div>
+      <div class="rv"><svg class="mk" viewBox="0 0 110 72" fill="none" stroke="#14102a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="10" y="4" width="90" height="64" rx="7" fill="#fff"/><path d="M10 16h90"/><circle cx="18" cy="10" r="1.6" fill="#14102a"/><circle cx="24" cy="10" r="1.6" fill="#14102a"/><path d="M16 22h88" stroke="none"/><rect x="16" y="22" width="78" height="20" rx="3" fill="#ffd23f"/><path d="M22 30h30M22 35h18"/><rect x="16" y="48" width="23" height="14" rx="2" fill="#6fd0ff"/><rect x="44" y="48" width="23" height="14" rx="2" fill="#ff9af2"/><rect x="72" y="48" width="22" height="14" rx="2" fill="#35c93a"/></svg><b>HP制作</b><ul><li>コーポレートサイト</li><li>採用サイト</li></ul></div>
+      <div class="rv"><svg class="mk" viewBox="0 0 110 72" fill="none" stroke="#14102a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="14" width="36" height="46" rx="4" fill="#fff"/><path d="M13 24h22M13 31h22M13 38h14"/><path d="M48 37h14" stroke="#ff8a2a" stroke-width="4"/><path d="M57 30l7 7-7 7" stroke="#ff8a2a" stroke-width="4"/><rect x="70" y="8" width="34" height="18" rx="3" fill="#1b2a6b"/><rect x="70" y="28" width="34" height="18" rx="3" fill="#1b2a6b"/><rect x="70" y="48" width="34" height="18" rx="3" fill="#1b2a6b"/><g fill="#35c93a" stroke="none"><circle cx="78" cy="17" r="2.6"/><circle cx="78" cy="37" r="2.6"/><circle cx="78" cy="57" r="2.6"/></g><path d="M86 17h12M86 37h12M86 57h12" stroke="#6fd0ff"/></svg><b><span class="n">WordPress実装・</span><wbr><span class="n">本番反映</span></b><ul><li>本番サーバーへの<wbr>アップロード</li></ul></div>
+      <div class="rv"><svg class="mk" viewBox="0 0 110 72" fill="none" stroke="#14102a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="8" width="72" height="54" rx="6" fill="#fff"/><path d="M6 19h72"/><rect x="13" y="25" width="58" height="14" rx="2" fill="#ffd23f"/><path d="M13 46h40M13 53h28"/><circle cx="84" cy="46" r="17" fill="#ee4fe0"/><path d="M76 46l6 6 10-11" stroke="#fff" stroke-width="4"/></svg><b>保守運用</b><ul><li>月額保守</li><li>納品後の<wbr>軽微な修正</li></ul></div>
     </div>
   </div></div>
 </section>
@@ -928,12 +956,11 @@ main,#fv{word-break:keep-all;overflow-wrap:anywhere}
     <h2 class="cst"><span class="n">制作・管理工数を</span><wbr><span class="n">半分以下に<wbr>削減し、</span><wbr><span class="n">受注拡大の<wbr>ボトルネックを<wbr>解消。</span><br><em><span class="n">月間80〜100件<wbr>（約2倍）の</span><wbr><span class="n">制作体制を<wbr>確立し、</span></em><wbr><span class="n">事業成長を<wbr>加速！</span></h2>
     <div class="csg">
       <div class="csl">
-        <div class="cic"><svg viewBox="0 0 120 90" fill="none" stroke="#14102a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="18" y="14" width="46" height="66" rx="4" fill="#fff"/><rect x="64" y="38" width="38" height="42" rx="4" fill="#ffd23f"/><path d="M30 28h8M46 28h8M30 42h8M46 42h8M30 56h8M46 56h8M76 52h14M76 64h14M6 80h108"/></svg></div>
+        <div class="cic"><img class="cir" src="img/rocket.webp" alt="" aria-hidden="true"><p class="cn"><small>月間制作規模</small><span class="b4"><em>導入前：</em>月40〜50件</span><span class="af4"><em>導入後：</em><strong>月80〜100件規模</strong></span><span class="x2">（約2倍の<wbr>体制へ）</span></p></div>
         <dl>
           <div><dt>企業名</dt><dd>採用支援・Webマーケティング企業 A社様</dd></div>
           <div><dt>事業内容</dt><dd>採用支援事業 / Web制作・運用支援</dd></div>
           <div><dt>導入メニュー</dt><dd>採用LP/採用HP/ コーポレートHP 制作<br>LP用ダイジェスト動画/企業紹介動画 製作</dd></div>
-          <div><dt>月間制作規模</dt><dd>導入前：<wbr>月40〜50件 →<br><b>導入後：<wbr>月80〜100件規模<wbr>（約2倍の<wbr>体制へ）</b></dd></div>
         </dl>
       </div>
       <div class="csr">
@@ -953,7 +980,7 @@ main,#fv{word-break:keep-all;overflow-wrap:anywhere}
 </div></section>
 
 <section class="xs fq" id="fq"><div class="in ctr">
-  <p class="kk rv"><b>06</b>FAQ</p>
+  <p class="kk rv"><b>06</b>ご質問</p>
   <h2 class="rv">よくあるご質問</h2>
   <div class="fqt rv" role="group" aria-label="質問の分類"><button type="button" aria-pressed="true" data-c="">すべて</button><button type="button" aria-pressed="false" data-c="p">料金・契約</button><button type="button" aria-pressed="false" data-c="s">納期・スピード</button><button type="button" aria-pressed="false" data-c="t">体制・進め方</button><button type="button" aria-pressed="false" data-c="d">制作物・データ</button></div>
   <div class="qa">
