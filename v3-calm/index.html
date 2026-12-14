@@ -923,12 +923,12 @@ h2 .ch{transform:translateY(.35em);transition:opacity .7s ease-out,transform .9s
 @media(max-width:759px){.b-2::after{left:36px;right:auto;top:-11px}}
 .ask{display:flex;justify-content:center;align-items:flex-end;gap:10px;font-size:clamp(30px,4.4vw,66px)}
 .ask::after{display:none}
-.ask .askr{width:clamp(70px,7vw,104px);aspect-ratio:454/617;flex:none;margin:0 14px -6px 0;background:url(img/astro-wave.webp) 0 0/200% 100% no-repeat;rotate:6deg}
+.ask .askr{width:clamp(78px,7.4vw,112px);height:auto;flex:none;margin:0 16px -14px 0;animation:kb 3.6s ease-in-out infinite}
 .ask span{background:#fff!important;border:4px solid #14102a;border-radius:1.2em;padding:.32em .8em .38em!important;box-shadow:6px 7px 0 #14102a;position:relative}
 .ask span::before,.ask span::after{content:""!important;position:absolute;border-radius:50%;background:#fff;border:3.5px solid #14102a;animation:none!important;display:block!important;font-size:0}
 .ask span::before{left:-26px;bottom:6px;top:auto;width:20px;height:20px}
 .ask span::after{left:-46px;bottom:-8px;top:auto;right:auto;width:12px;height:12px}
-@media(max-width:759px){.ask .askr{width:52px;margin-right:8px}.ask span{border-width:3px;box-shadow:4px 5px 0 #14102a}.ask span::before{left:-18px;width:13px;height:13px;border-width:2.5px}.ask span::after{left:-30px;width:8px;height:8px;border-width:2px}}
+@media(max-width:759px){.ask .askr{width:58px;margin-right:10px}.ask span{border-width:3px;box-shadow:4px 5px 0 #14102a}.ask span::before{left:-18px;width:13px;height:13px;border-width:2.5px}.ask span::after{left:-30px;width:8px;height:8px;border-width:2px}}
 /* だから：右のあしらい */
 .c2 .in{position:relative}
 .c2d{position:absolute;right:var(--pad);top:-20px;width:min(34vw,460px);height:min(30vw,400px);pointer-events:none}
@@ -967,7 +967,7 @@ h2 .ch{transform:translateY(.35em);transition:opacity .7s ease-out,transform .9s
 
 /* 制作実績ギャラリー */
 .wks{margin:64px calc(50% - 50vw) 0;overflow:hidden;position:relative}
-.wkh{text-align:center;font-weight:800;font-size:15px;letter-spacing:.12em;margin-bottom:22px}
+.wkh{text-align:center;font-weight:900;font-size:clamp(20px,2vw,28px);letter-spacing:.1em;margin-bottom:26px}
 .wkt{display:flex;gap:28px;width:max-content;padding:8px 0 18px;animation:wkm 46s linear infinite}
 .wks:hover .wkt{animation-play-state:paused}
 @keyframes wkm{to{transform:translateX(calc(-50% - 14px))}}
@@ -981,6 +981,9 @@ h2 .ch{transform:translateY(.35em);transition:opacity .7s ease-out,transform .9s
 .wk figcaption b{background:#14102a;color:#fff;font-size:12px;padding:3px 9px;border-radius:99px}
 @media(max-width:759px){.wks{margin-top:44px}.wk{width:240px;border-width:2.5px;box-shadow:4px 5px 0 #14102a}.wkt{gap:18px;animation-duration:36s}@keyframes wkm{to{transform:translateX(calc(-50% - 9px))}}}
 @media(prefers-reduced-motion:reduce){.wkt{animation:none}}
+/* 理由の本文を大きく */
+.bg p{font-size:21px;max-width:32em}
+@media(max-width:759px){.bg p{font-size:15px;line-height:1.75}}
 </style>
 </head>
 <body>
@@ -1017,18 +1020,17 @@ h2 .ch{transform:translateY(.35em);transition:opacity .7s ease-out,transform .9s
   <div class="bd c1"><div class="in ctr">
     <p class="kk rv"><b>01</b>課題</p>
     <h2 class="rv"><span class="n">案件はあるのに、</span><wbr><span class="n"><em class="acc">作る手</em>が</span><wbr><span class="n">成長を<wbr>止めていませんか？</span></h2>
-    <p class="ld ld2 rv">案件や<wbr>引き合いは<wbr>増えているのに、<wbr>社内の<wbr>制作キャパシティが<wbr>限界。<wbr>フリーランスや<wbr>外注先を<wbr>増やすほど<wbr>進行管理や<wbr>品質のばらつきが<wbr>膨らみ、<wbr>気づけば<wbr>管理コストが<wbr>利益を<wbr>圧迫している——そんな<wbr>「制作の<wbr>天井」を<wbr>抱える<wbr>企業が<wbr>増えています。</p>
+    <p class="ld ld2 rv">案件や<wbr>引き合いは<wbr>増えているのに、<wbr>社内の<wbr>制作キャパシティが<wbr>限界。<wbr>フリーランスや<wbr>外注先を<wbr>増やすほど<wbr>進行管理や<wbr>品質のばらつきが<wbr>膨らみ、<wbr>気づけば<wbr>管理コストが<wbr>利益を<wbr>圧迫している<br>——そんな<wbr>「制作の<wbr>天井」を<wbr>抱える<wbr>企業が<wbr>増えています。</p>
     <div class="wr">
       <div class="drw rv"><img class="dr" src="img/drag.webp" alt="" loading="lazy"></div>
       <p class="bb b-1 rv"><span class="n">案件は<wbr>取れるのに、</span><wbr><span class="n">制作キャパが<wbr>上限。</span></p>
       <p class="bb b-2 rv"><span class="n">外注を<wbr>増やすほど、</span><wbr><span class="n">管理・支払工数が<wbr>膨らむ。</span></p>
       <p class="bb b-3 rv"><span class="n">連絡が<wbr>途絶える</span><wbr><span class="n">リスクも<wbr>増える。</span></p>
     </div>
-    <p class="ask rv"><i class="askr" aria-hidden="true"></i><span>じゃあ、<wbr>どうする？</span></p>
+    <p class="ask rv"><img class="askr" src="img/astro-think.webp" alt="" aria-hidden="true" width="264" height="520"><span>じゃあ、<wbr>どうする？</span></p>
   </div></div>
   <div class="bd c2"><div class="in"><i class="pad" aria-hidden="true"></i>
     <p class="so rv"><small>だから</small><span class="n">力を<wbr>入れるのは、</span><wbr><span class="n"><em>営業</em>と<em>ディレクション</em></span><wbr><span class="n">だけでいい。</span></p>
-    <div class="c2d" aria-hidden="true"><i class="pl"></i><i class="co"></i><i class="cm1"></i><b class="s1"></b><b class="s2"></b><b class="s3"></b><b class="s4"></b></div>
     <div class="fr rv"><i class="ob"></i><img src="img/astro-jump.webp" alt="" width="900" height="779"><s></s><s></s><s></s></div>
   </div></div>
   <div class="bd c3"><div class="in ctr">
@@ -1134,7 +1136,7 @@ h2 .ch{transform:translateY(.35em);transition:opacity .7s ease-out,transform .9s
     <blockquote class="csq">「対応スピードだけでなく、<wbr>運用の<wbr>改善スピードも<wbr>速く臨機応変に<wbr>応えてもらえるので<wbr>助かっています。<wbr>エンドの<wbr>お客様からも<wbr>デザインを<wbr>含めお褒めの<wbr>言葉をいただいており、<wbr>社内の<wbr>別事業部でも<wbr>質が<wbr>良いと<wbr>評判です。」</blockquote>
   </div>
   <div class="wks rv"><p class="wkh">制作実績の一部</p><div class="wkt"><figure class="wk"><div class="wb"><i></i><i></i><i></i></div><img src="img/works/inspire-hp.webp" alt="福祉のコーポレートサイト" loading="lazy" width="960" height="600"><figcaption><b>コーポレートサイト</b>福祉</figcaption></figure><figure class="wk"><div class="wb"><i></i><i></i><i></i></div><img src="img/works/k1-hp.webp" alt="空調設備のコーポレートサイト" loading="lazy" width="960" height="600"><figcaption><b>コーポレートサイト</b>空調設備</figcaption></figure><figure class="wk"><div class="wb"><i></i><i></i><i></i></div><img src="img/works/k1-lp.webp" alt="空調設備の採用LP" loading="lazy" width="960" height="600"><figcaption><b>採用LP</b>空調設備</figcaption></figure><figure class="wk"><div class="wb"><i></i><i></i><i></i></div><img src="img/works/satsuki-lp.webp" alt="土木の採用LP" loading="lazy" width="960" height="600"><figcaption><b>採用LP</b>土木</figcaption></figure><figure class="wk"><div class="wb"><i></i><i></i><i></i></div><img src="img/works/iwaida-lp.webp" alt="足場・建設の採用LP" loading="lazy" width="960" height="600"><figcaption><b>採用LP</b>足場・建設</figcaption></figure><figure class="wk" aria-hidden="true"><div class="wb"><i></i><i></i><i></i></div><img src="img/works/inspire-hp.webp" alt="福祉のコーポレートサイト" loading="lazy" width="960" height="600"><figcaption><b>コーポレートサイト</b>福祉</figcaption></figure><figure class="wk" aria-hidden="true"><div class="wb"><i></i><i></i><i></i></div><img src="img/works/k1-hp.webp" alt="空調設備のコーポレートサイト" loading="lazy" width="960" height="600"><figcaption><b>コーポレートサイト</b>空調設備</figcaption></figure><figure class="wk" aria-hidden="true"><div class="wb"><i></i><i></i><i></i></div><img src="img/works/k1-lp.webp" alt="空調設備の採用LP" loading="lazy" width="960" height="600"><figcaption><b>採用LP</b>空調設備</figcaption></figure><figure class="wk" aria-hidden="true"><div class="wb"><i></i><i></i><i></i></div><img src="img/works/satsuki-lp.webp" alt="土木の採用LP" loading="lazy" width="960" height="600"><figcaption><b>採用LP</b>土木</figcaption></figure><figure class="wk" aria-hidden="true"><div class="wb"><i></i><i></i><i></i></div><img src="img/works/iwaida-lp.webp" alt="足場・建設の採用LP" loading="lazy" width="960" height="600"><figcaption><b>採用LP</b>足場・建設</figcaption></figure></div></div>
-  <p class="more rv"><a href="#cs">実際の<wbr>制作事例・サンプルを<wbr>見る<i>→</i></a><small>※公開用サンプルはどなたでも<wbr>ご覧いただけます。<wbr>詳細事例集<wbr>（限定公開）の<wbr>閲覧を<wbr>ご希望の<wbr>方は、<wbr>お問い合わせ<wbr>フォームよりご連絡ください。</small></p>
+  <p class="more rv"><a href="#cs">もっと<wbr>制作事例・サンプルを<wbr>見る<i>→</i></a><small>※公開用サンプルはどなたでも<wbr>ご覧いただけます。<wbr>詳細事例集<wbr>（限定公開）の<wbr>閲覧を<wbr>ご希望の<wbr>方は、<wbr>お問い合わせ<wbr>フォームよりご連絡ください。</small></p>
 </div></section>
 
 <section class="xs fq" id="fq"><div class="in ctr">
@@ -1179,7 +1181,7 @@ const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,sm=t=>{t
 const bkE=t=>back(t);const back=t=>{t=cl(t);if(t<=0)return 0;if(t>=1)return 1;const c=2.2;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
 let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
 const RK='<img src="img/rocket.webp" alt="">';
-const rkF=$('#rkF'),rkG=$('#rk'),rkS=$('#rkS');[rkF,rkG,rkS].forEach(e=>e.innerHTML=RK);rkF.insertAdjacentHTML('beforeend','<i class="wn"></i>');rkG.insertAdjacentHTML('beforeend','<i class="wn" style="opacity:0"></i>');const BRD=.03,TB0=2.5,TJ=3.5,TJD=1.5;let boarded=false;const hdS=p=>F.Smax*Math.pow(cl((p-BRD)/(LAUNCH-BRD)),1.55);
+const rkF=$('#rkF'),rkG=$('#rk'),rkS=$('#rkS');[rkF,rkG,rkS].forEach(e=>e.innerHTML=RK);rkF.insertAdjacentHTML('beforeend','<i class="wn"></i>');rkG.insertAdjacentHTML('beforeend','<i class="wn" style="opacity:0"></i>');const BRD=.15,TB0=2.5,TJ=3.5,TJD=1.5;let boarded=false;const hdS=p=>F.Smax*Math.pow(cl((p-BRD)/(LAUNCH-BRD)),1.55);
 const fv=$('#fv'),fl=$('#fl'),mn=$('#mn'),st=$('#st'),fvp=$('#fvp'),hci=$('.hci'),late=$('#late');
 let W,H,SP,RW,sec={},F={},M={},S={},time=0,vel=0,lastY=scrollY,warp=0,shake=0;
 
@@ -1274,11 +1276,11 @@ function fvFrame(p,dt,pp){
   drawVx(p);
   {const hk=Math.max(sm((time-TJ-.15)/.9),sm(p/.04));$('#hw').style.transform=hk<1?`translateY(${(F.hy*(1-hk)).toFixed(1)}px) scale(${lerp(F.hs,1,hk).toFixed(3)})`:''}
   const e=cl((p-BRD)/(LAUNCH-BRD)),head=hdS(p);
-  const fr=NOFLY?0:cl((head-F.S0)/F.C);for(const i of ['tp','tg'])$('#'+i).style.strokeDashoffset=1-fr;{const ta=$('#ta');ta.style.strokeDashoffset=NOFLY?1:1-cl(head/F.S0);ta.style.opacity=1-sm((head-F.S0)/(F.C*.5))}
-  {const o=NOFLY?1:1-cl((head-F.S0-F.sA)/(F.sB-F.sA));for(const i of ['tf','tf0','tf1'])$('#'+i).style.strokeDashoffset=o}
+  const fr=cl((head-F.S0)/F.C);for(const i of ['tp','tg'])$('#'+i).style.strokeDashoffset=1-fr;{const ta=$('#ta');ta.style.strokeDashoffset=1-cl(head/F.S0);ta.style.opacity=1-sm((head-F.S0)/(F.C*.5))}
+  {const o=1-cl((head-F.S0-F.sA)/(F.sB-F.sA));for(const i of ['tf','tf0','tf1'])$('#'+i).style.strokeDashoffset=o}
   /* ロケット */
   let x,y,a,s=1,thr,back=false;
-  if(NOFLY){const q=F.at(0);x=q.x;y=q.y+Math.sin(time*1.4)*4;a=q.a;thr=0}
+  if(p<BRD){const q=F.at(0);x=q.x;y=q.y+Math.sin(time*1.4)*4*(1-p/BRD);a=q.a;thr=0}
   else if(p<LAUNCH){const q=F.at(head);x=q.x;y=q.y;a=q.a;if(q.th!=null){const d=Math.sin(q.th);s=.84+.2*d;back=d<0}thr=p<BRD?0:.55+e*.6+cl(vel/1400)*.5}
   else{const q=(p-LAUNCH)/(1-LAUNCH),E=F.end,B=F.B,by=B.y+RW*.18;
     if(q<QB){const t=q/QB,tt=t*(.55+.45*t),dist=Math.hypot(B.x-E.x,by-E.y),c1=[E.x+Math.cos(E.a)*dist*.45,E.y+Math.sin(E.a)*dist*.45],c2=[B.x,by+dist*.55],u=1-tt;
@@ -1288,7 +1290,7 @@ function fvFrame(p,dt,pp){
       if(t<.4){const u=t/.4;x=lerp(B.x,ox,u*u);y=lerp(by,oy,u);a=Math.atan2(oy-by,(ox-B.x)*2*u+.001);s=1.04;thr=1.5}
       else{const u=sm((t-.4)/.6);x=F.lane.x;y=lerp(oy,F.lane.y,u);a=PI/2;s=lerp(1.04,1,u);thr=1.2-u*.6}}}
   rkF.style.zIndex=back?3:8;put(rkF,x,y,a,s,thr);show(rkF);
-  const overE=Math.hypot(x-F.ex,y-F.ey)<F.ed*.5;rkF.style.opacity=time<I0+1.85?0:1;if(!NOFLY&&time>I0+2&&!(back&&overE))flame(x,y,a,s,thr,dt);
+  const overE=Math.hypot(x-F.ex,y-F.ey)<F.ed*.5;rkF.style.opacity=time<I0+1.85?0:1;if(p>BRD&&time>I0+2&&!(back&&overE))flame(x,y,a,s,thr*.7,dt);
   if(!NOFLY&&pp<LAUNCH&&p>=LAUNCH&&p-pp<.2)boom(F.end.x,F.end.y,.6);
   /* 天井：近づくとひびが入り、突き破ると割れて落ちる */
   if(!NOFLY){const PB=LAUNCH+(1-LAUNCH)*QB,ck=$('#crk');
@@ -1305,8 +1307,8 @@ function fvFrame(p,dt,pp){
     e2.style.width=w.toFixed(1)+'px';e2.style.transform=`translate3d(${(ax-w/2).toFixed(1)}px,${(ay-w*.433).toFixed(1)}px,0) rotate(${(-360*u+Math.sin(time*2)*1.5*(1-u)).toFixed(1)}deg) scale(${(1+cr*.04).toFixed(3)},${(1-cr*.07).toFixed(3)})`;e2.style.opacity=time<TB0||t>=1?0:1-cl((u-.93)/.07);
     if(!boarded&&t>=1){boarded=true;emit(x,y,0,.7,30,'s',1.5);RG.push({x,y,l:0,m:.45,r:10})}wn.style.opacity=boarded?0:1}
   /* 文字 */
-  const o=1-sm((p-.7)/.1);hci.style.opacity=o;hci.style.transform=`translateX(${(o-1)*60}px)`;hci.style.pointerEvents=o<.3?'none':'';
-  {const k=cl((p-.3)/.36)*OT.length,f=1-sm((p-.8)/.06);OT.forEach((e,i)=>e.style.opacity=(cl(k-i)*f).toFixed(2));if(!SP)$('#fb').style.opacity=p>.26?0:1}$('#scr').style.opacity=p>.02?0:1;
+  const o=1-sm(p/.13);hci.style.opacity=o;hci.style.transform=`translateY(${((o-1)*40).toFixed(1)}px)`;hci.style.pointerEvents=o<.3?'none':'';
+  {const k=cl((p-.3)/.36)*OT.length,f=1-sm((p-.8)/.06);OT.forEach((e,i)=>e.style.opacity=(cl(k-i)*f).toFixed(2));$('#fb').style.opacity=1}$('#scr').style.opacity=p>.02?0:1;
 }
 
 /* ── 月 ── */
