@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>制作事例・サンプル｜Nova Stream</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Montserrat:wght@600;800;900&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070a13;--w:#f6f1e4;--ink:#14102a;--dim:#9aa0bb;--line:rgba(246,241,228,.2);--ac:#ff8a2a;--bl:#1f4fd6;--pad:min(5vw,72px);--en:Montserrat,sans-serif;--jp:"Noto Sans JP",sans-serif}
+*{box-sizing:border-box}
+img{display:block}a{color:inherit}
+.hd{position:fixed;left:50%;top:14px;transform:translateX(-50%);width:min(1180px,calc(100% - 28px));z-index:70;display:flex;justify-content:space-between;align-items:center;padding:7px 8px 7px 24px;background:#fff;border-radius:999px;box-shadow:0 5px 0 rgba(8,12,40,.18)}
+.lg img{height:22px;width:auto}
+.bt{display:inline-flex;align-items:center;background:var(--ac);color:var(--ink);font-weight:900;border-radius:999px;padding:9px 20px;font-size:13px;line-height:1.4;box-shadow:0 4px 0 #b9500c;text-decoration:none}
+.ft{padding:26px var(--pad) 34px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--dim);background:var(--bg)}
+.fl{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.fl img{height:20px;width:auto}
+.fn{display:flex;gap:10px;flex-wrap:wrap}
+.fn a{border:1px solid var(--line);border-radius:999px;padding:7px 18px;font-weight:700;font-size:12.5px;line-height:1.5;color:#e9e6dc;text-decoration:none}
+.fn a[aria-current]{background:rgba(255,255,255,.12)}
+body{margin:0;font-family:var(--jp);font-weight:500;color:#f2efe6;background:#0b0f2a;line-height:1.8;-webkit-text-size-adjust:100%;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(1.5px 1.5px at 12% 18%,#fff8,transparent),radial-gradient(1px 1px at 72% 34%,#fff7,transparent),radial-gradient(1.5px 1.5px at 44% 78%,#fff6,transparent),radial-gradient(1px 1px at 88% 66%,#fff8,transparent),radial-gradient(1px 1px at 28% 52%,#fff5,transparent),#0b0f2a}
+a{color:inherit;text-decoration:none}
+/* ヒーロー：作品を一面に流す */
+.hero{position:relative;height:min(100svh,900px);min-height:600px;overflow:hidden;display:grid;place-items:center}
+.cg{position:absolute;inset:-4% -2%;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;rotate:-6deg;scale:1.08;opacity:.55}
+.cl{overflow:hidden}
+.cl .tr{display:flex;flex-direction:column;gap:14px;animation:up 60s linear infinite}
+.cl.c1 .tr,.cl.c3 .tr{animation-name:dn;animation-duration:70s}
+@keyframes up{to{transform:translateY(-50%)}}@keyframes dn{from{transform:translateY(-50%)}to{transform:none}}
+.cl img{width:100%;height:auto;border-radius:10px;display:block}
+.cl img.p{aspect-ratio:16/10;object-fit:cover;object-position:top}
+.cl img.s{aspect-ratio:1/2;object-fit:cover;object-position:top;width:62%;margin:0 auto}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 46% 42% at 50% 50%,rgba(11,15,42,.96),rgba(11,15,42,.55) 70%,rgba(11,15,42,.3)),linear-gradient(#0b0f2a00 70%,#0b0f2a)}
+.hc{position:relative;z-index:2;text-align:center;padding:0 24px}
+.hc .en{font-family:var(--en);font-weight:800;letter-spacing:.3em;color:#ffd23f;font-size:14px}
+.hc h1{margin:0;font-size:clamp(58px,10vw,150px);line-height:1;color:#fff;white-space:nowrap}
+.hc h1 img{display:inline-block;height:.72em;width:auto;vertical-align:baseline}
+.hc h1 i{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:-.01em;margin-left:.16em}
+.hc .jp{margin:20px 0 0;font-weight:700;font-size:clamp(13px,1.3vw,16px);letter-spacing:.42em;color:#c9c6d8}
+.hc .rk{width:clamp(64px,7vw,96px);margin:0 auto 10px;rotate:-38deg;animation:kb 3.2s ease-in-out infinite}
+@keyframes kb{50%{translate:0 -6px}}
+.hc p.nt{margin:18px auto 0;max-width:36em;font-size:14px;color:#c9c6d8}
+.hc .ct{display:inline-block;margin-top:22px;font-family:var(--en);font-weight:800;font-size:13px;letter-spacing:.12em;color:#9aa0bb}
+.hc .ct b{font-size:26px;color:#fff;margin-right:6px}
+/* ピックアップ */
+.pk{width:min(1180px,calc(100% - 40px));margin:30px auto 0;display:grid;grid-template-columns:1.6fr 1fr;gap:56px;align-items:center;padding-bottom:70px;border-bottom:1px solid rgba(255,255,255,.12)}
+.pk .im{position:relative}
+.pk .im .p{width:100%;height:auto;border-radius:14px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.pk .im .s{position:absolute;right:-26px;bottom:-34px;width:26%;height:auto;border-radius:16px;border:5px solid #0b0f2a;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.pk .tx{text-align:center}
+.pk .lb{display:inline-block;font-family:var(--en);font-weight:800;font-size:13px;letter-spacing:.14em;color:#14102a;background:#ffd23f;padding:6px 18px;border-radius:6px;rotate:-3deg}
+.pl{display:inline-block;margin-top:16px;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 14px;font-size:12px;font-weight:700;color:#e9e6dc}
+.pk h2{margin:12px 0 0;font-weight:900;font-size:clamp(24px,2.4vw,34px);line-height:1.4}
+/* 一覧 */
+.gl{width:min(1180px,calc(100% - 40px));margin:0 auto;padding:0 0 150px;list-style:none;display:grid;grid-template-columns:repeat(3,1fr)}
+.cd{padding:48px 30px 40px;border-right:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);text-align:center}
+.cd:nth-child(3n){border-right:0}
+.cd.hide{display:none}
+.th{position:relative;display:block}
+.th .p{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:10px;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.th .s{position:absolute;right:-12px;bottom:-16px;width:24%;height:auto;aspect-ratio:1/2;object-fit:cover;object-position:top;border-radius:10px;border:3px solid #0b0f2a;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.th:hover .p{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.th:hover .s{transform:translateY(-12px) rotate(4deg)}
+.cd h3{margin:10px 0 0;font-size:17px;font-weight:900;line-height:1.5}
+/* 絞り込みバー */
+.fb{position:fixed;left:50%;bottom:22px;translate:-50% 0;z-index:60;display:flex;gap:4px;padding:8px;border-radius:999px;background:rgba(40,44,74,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.fb button{appearance:none;border:0;background:none;color:#e9e6dc;font:700 14px var(--jp);padding:10px 20px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.fb button[aria-pressed=true]{background:var(--ac);color:#14102a}
+/* 限定公開の案内 */
+.lim{width:min(860px,calc(100% - 40px));margin:0 auto 130px;text-align:center;border:1px solid rgba(255,255,255,.18);border-radius:24px;padding:44px 28px;background:rgba(255,255,255,.04)}
+.lim p{margin:0;font-size:14.5px;color:#d8d5e4}
+.lim .bt{margin-top:22px;font-size:15px;padding:13px 30px}
+.ft{background:#060814}
+h1,h2,h3,.lim p{word-break:keep-all;overflow-wrap:anywhere}
+@media (max-width:760px){
+  .lg img{height:18px}
+  .hero{height:auto;min-height:0;padding:150px 0 120px}
+  .cg{grid-template-columns:repeat(3,1fr);gap:10px;opacity:.45}
+  .cl.c3,.cl.c4{display:none}
+  .hc p.nt{font-size:12.5px}
+  .pk{grid-template-columns:1fr;gap:44px;margin-top:0;padding-bottom:56px}
+  .pk .im .s{right:-6px;bottom:-26px}
+  .gl{grid-template-columns:1fr;padding-bottom:120px}
+  .cd{border-right:0;padding:40px 6px 34px}
+  .fb{bottom:14px;padding:6px;gap:2px;max-width:calc(100% - 20px)}
+  .fb button{font-size:12px;padding:9px 12px}
+}
+@media (prefers-reduced-motion:reduce){.cl .tr{animation:none}}
+
+</style>
+</head>
+<body>
+<header class="hd"><a class="lg" href="../"><img src="../img/logo-mint.webp" alt="Nova Stream" width="936" height="120"></a><a class="bt" href="../#st">相談する</a></header>
+
+<section class="hero">
+  <div class="cg" aria-hidden="true"><div class="cl c0"><div class="tr"><img src="../img/works/inspire-hp.webp" alt="" class="p" loading="eager"><img src="../img/works/trust-hp.webp" alt="" class="p" loading="eager"><img src="../img/works/ustyle-hp-sp.webp" alt="" class="s" loading="eager"><img src="../img/works/groxi-lp.webp" alt="" class="p" loading="eager"><img src="../img/works/inspire-hp.webp" alt="" class="p" loading="eager"><img src="../img/works/trust-hp.webp" alt="" class="p" loading="eager"><img src="../img/works/ustyle-hp-sp.webp" alt="" class="s" loading="eager"><img src="../img/works/groxi-lp.webp" alt="" class="p" loading="eager"></div></div><div class="cl c1"><div class="tr"><img src="../img/works/satsuki-lp-sp.webp" alt="" class="s" loading="eager"><img src="../img/works/seiyu-hp.webp" alt="" class="p" loading="eager"><img src="../img/works/hokushin-lp.webp" alt="" class="p" loading="eager"><img src="../img/works/endo-lp-sp.webp" alt="" class="s" loading="eager"><img src="../img/works/satsuki-lp-sp.webp" alt="" class="s" loading="eager"><img src="../img/works/seiyu-hp.webp" alt="" class="p" loading="eager"><img src="../img/works/hokushin-lp.webp" alt="" class="p" loading="eager"><img src="../img/works/endo-lp-sp.webp" alt="" class="s" loading="eager"></div></div><div class="cl c2"><div class="tr"><img src="../img/works/iwaida-lp.webp" alt="" class="p" loading="eager"><img src="../img/works/kanemitsu-hp-sp.webp" alt="" class="s" loading="eager"><img src="../img/works/watari-lp.webp" alt="" class="p" loading="eager"><img src="../img/works/astep-lp.webp" alt="" class="p" loading="eager"><img src="../img/works/iwaida-lp.webp" alt="" class="p" loading="eager"><img src="../img/works/kanemitsu-hp-sp.webp" alt="" class="s" loading="eager"><img src="../img/works/watari-lp.webp" alt="" class="p" loading="eager"><img src="../img/works/astep-lp.webp" alt="" class="p" loading="eager"></div></div><div class="cl c3"><div class="tr"><img src="../img/works/iwaida-hp.webp" alt="" class="p" loading="eager"><img src="../img/works/tech-hp.webp" alt="" class="p" loading="eager"><img src="../img/works/sanko-lp-sp.webp" alt="" class="s" loading="eager"><img src="../img/works/iwaida-hp.webp" alt="" class="p" loading="eager"><img src="../img/works/tech-hp.webp" alt="" class="p" loading="eager"><img src="../img/works/sanko-lp-sp.webp" alt="" class="s" loading="eager"></div></div><div class="cl c4"><div class="tr"><img src="../img/works/kie-hp-sp.webp" alt="" class="s" loading="eager"><img src="../img/works/abso-hp.webp" alt="" class="p" loading="eager"><img src="../img/works/fukuru-lp.webp" alt="" class="p" loading="eager"><img src="../img/works/kie-hp-sp.webp" alt="" class="s" loading="eager"><img src="../img/works/abso-hp.webp" alt="" class="p" loading="eager"><img src="../img/works/fukuru-lp.webp" alt="" class="p" loading="eager"></div></div></div>
+  <div class="hc">
+    <img class="rk" src="../img/rocket.webp" alt="">
+    <h1><img src="../img/logo-nova-white.webp" alt="Nova" width="378" height="118"><i>Gallery</i></h1>
+  </div>
+</section>
+
+<section class="pk">
+  <div class="im"><img class="p" src="../img/works/trust-hp.webp" alt="電気工事のコーポレートサイト" width="960" height="600"><img class="s" src="../img/works/trust-hp-sp.webp" alt="" width="300" height="600"></div>
+  <div class="tx"><span class="lb">PICK UP</span><br><span class="pl">コーポレートサイト</span><h2>電気工事の<wbr>コーポレートサイト</h2></div>
+</section>
+
+<ul class="gl" id="gl"><li class="cd" data-c="コーポレートサイト"><div class="th"><img class="p" src="../img/works/inspire-hp.webp" alt="" width="960" height="600" loading="lazy"><img class="s" src="../img/works/inspire-hp-sp.webp" alt="" width="300" height="600" loading="lazy"></div><span class="pl">コーポレートサイト</span><h3>福祉の<wbr>コーポレートサイト</h3></li><li class="cd" data-c="採用LP"><div class="th"><img class="p" src="../img/works/satsuki-lp.webp" alt="" width="960" height="600" loading="lazy"><img class="s" src="../img/works/satsuki-lp-sp.webp" alt="" width="300" height="600" loading="lazy"></div><span class="pl">採用LP</span><h3>土木の<wbr>採用LP</h3></li><li class="cd" data-c="採用LP"><div class="th"><img class="p" src="../img/works/iwaida-lp.webp" alt="" width="960" height="600" loading="lazy"><img class="s" src="../img/works/iwaida-lp-sp.webp" alt="" width="300" height="600" loading="lazy"></div><span class="pl">採用LP</span><h3>足場・鳶の<wbr>採用LP</h3></li><li class="cd" data-c="コーポレートサイト"><div class="th"><img class="p" src="../img/works/iwaida-hp.webp" alt="" width="960" height="600" loading="lazy"><img class="s" src="../img/works/iwaida-hp-sp.webp" alt="" width="300" height="600" loading="lazy"></div><span class="pl">コーポレートサイト</span><h3>足場の<wbr>コーポレートサイト</h3></li><li class="cd" data-c="コーポレートサイト"><div class="th"><img class="p" src="../img/works/kie-hp.webp" alt="" width="960" height="600" loading="lazy"><img class="s" src="../img/works/kie-hp-sp.webp" alt="" width="300" height="600" loading="lazy"></div><span class="pl">コーポレートサイト</span><h3>建設の<wbr>コーポレートサイト</h3></li><li class="cd" data-c="コーポレートサイト"><div class="th"><img class="p" src="../img/works/trust-hp.webp" alt="" width="960" height="600" loading="lazy"><img class="s" src="../img/works/trust-hp-sp.webp" alt="" width="300" height="600" loading="lazy"></div><span class="pl">コーポレートサイト</span><h3>電気工事の<wbr>コーポレートサイト</h3></li><li class="cd" data-c="採用サイト"><div class="th"><img class="p" src="../img/works/seiyu-hp.webp" alt="" width="960" height="600" loading="lazy"><img class="s" src="../img/works/seiyu-hp-sp.webp" alt="" width="300" height="600" loading="lazy"></div><span class="pl">採用サイト</span><h3>土木建設の<wbr>採用サイト</h3></li><li class="cd" data-c="コーポレートサイト"><div class="th"><img class="p" src="../img/works/kanemitsu-hp.webp" alt="" width="960" height="600" loading="lazy"><img class="s" src="../img/works/kanemitsu-hp-sp.webp" alt="" width="300" height="600" loading="lazy"></div><span class="pl">コーポレートサイト</span><h3>給排水・空調設備の<wbr>コーポレートサイト</h3></li><li class="cd" data-c="コーポレートサイト"><div class="th"><img class="p" src="../img/works/tech-hp.webp" alt="" width="960" height="600" loading="lazy"><img class="s" src="../img/works/tech-hp-sp.webp" alt="" width="300" height="600" loading="lazy"></div><span class="pl">コーポレートサイト</span><h3>給排水設備の<wbr>コーポレートサイト</h3></li><li class="cd" data-c="採用サイト"><div class="th"><img class="p" src="../img/works/abso-hp.webp" alt="" width="960" height="600" loading="lazy"><img class="s" src="../img/works/abso-hp-sp.webp" alt="" width="300" height="600" loading="lazy"></div><span class="pl">採用サイト</span><h3>美容室の<wbr>採用サイト</h3></li><li class="cd" data-c="採用サイト"><div class="th"><img class="p" src="../img/works/ustyle-hp.webp" alt="" width="960" height="600" loading="lazy"><img class="s" src="../img/works/ustyle-hp-sp.webp" alt="" width="300" height="600" loading="lazy"></div><span class="pl">採用サイト</span><h3>整体の<wbr>採用サイト</h3></li><li class="cd" data-c="採用LP"><div class="th"><img class="p" src="../img/works/hokushin-lp.webp" alt="" width="960" height="600" loading="lazy"><img class="s" src="../img/works/hokushin-lp-sp.webp" alt="" width="300" height="600" loading="lazy"></div><span class="pl">採用LP</span><h3>ガス管工事の<wbr>採用LP</h3></li><li class="cd" data-c="採用LP"><div class="th"><img class="p" src="../img/works/watari-lp.webp" alt="" width="960" height="600" loading="lazy"><img class="s" src="../img/works/watari-lp-sp.webp" alt="" width="300" height="600" loading="lazy"></div><span class="pl">採用LP</span><h3>足場の<wbr>採用LP</h3></li><li class="cd" data-c="採用LP"><div class="th"><img class="p" src="../img/works/sanko-lp.webp" alt="" width="960" height="600" loading="lazy"><img class="s" src="../img/works/sanko-lp-sp.webp" alt="" width="300" height="600" loading="lazy"></div><span class="pl">採用LP</span><h3>電気工事の<wbr>採用LP</h3></li><li class="cd" data-c="採用LP"><div class="th"><img class="p" src="../img/works/fukuru-lp.webp" alt="" width="960" height="600" loading="lazy"><img class="s" src="../img/works/fukuru-lp-sp.webp" alt="" width="300" height="600" loading="lazy"></div><span class="pl">採用LP</span><h3>警備の<wbr>採用LP</h3></li><li class="cd" data-c="採用LP"><div class="th"><img class="p" src="../img/works/groxi-lp.webp" alt="" width="960" height="600" loading="lazy"><img class="s" src="../img/works/groxi-lp-sp.webp" alt="" width="300" height="600" loading="lazy"></div><span class="pl">採用LP</span><h3>ITエンジニアの<wbr>採用LP</h3></li><li class="cd" data-c="採用LP"><div class="th"><img class="p" src="../img/works/endo-lp.webp" alt="" width="960" height="600" loading="lazy"><img class="s" src="../img/works/endo-lp-sp.webp" alt="" width="300" height="600" loading="lazy"></div><span class="pl">採用LP</span><h3>歯科の<wbr>採用LP</h3></li><li class="cd" data-c="採用LP"><div class="th"><img class="p" src="../img/works/astep-lp.webp" alt="" width="960" height="600" loading="lazy"><img class="s" src="../img/works/astep-lp-sp.webp" alt="" width="300" height="600" loading="lazy"></div><span class="pl">採用LP</span><h3>放課後等デイサービスの<wbr>採用LP</h3></li></ul>
+
+<section class="lim">
+  <p>※公開用サンプルはどなたでも<wbr>ご覧いただけます。<br>詳細事例集<wbr>（限定公開）の<wbr>閲覧を<wbr>ご希望の<wbr>方は、<wbr>お問い合わせ<wbr>フォームよりご連絡ください。</p>
+  <a class="bt" href="../#st">相談する</a>
+</section>
+
+<nav class="fb" aria-label="種類で絞り込み"><button type="button" data-f="" aria-pressed="true">すべて</button><button type="button" data-f="コーポレートサイト">コーポレートサイト</button><button type="button" data-f="採用サイト">採用サイト</button><button type="button" data-f="採用LP">採用LP</button></nav>
+
+<footer class="ft"><span class="fl"><img src="../img/logo-white.webp" alt="Nova Stream" width="936" height="120"><small>運営：株式会社SPINOVA</small></span><nav class="fn"><a href="../privacy/">プライバシーポリシー</a><a href="../terms/">利用約款</a><a href="https://sp1nova.com/" target="_blank" rel="noopener">運営元（コーポレートサイト）</a></nav></footer>
+<script>
+const bs=[...document.querySelectorAll('.fb button')],cs=[...document.querySelectorAll('.cd')];
+bs.forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.f;bs.forEach(x=>x.setAttribute('aria-pressed',x===b));cs.forEach(c=>c.classList.toggle('hide',!!f&&c.dataset.c!==f));const g=document.getElementById('gl');if(g.getBoundingClientRect().top<0||g.getBoundingClientRect().top>innerHeight)scrollTo({top:g.offsetTop-100,behavior:'smooth'})}));
+</script>
+</body>
+</html>
