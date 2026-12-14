@@ -984,6 +984,23 @@ h2 .ch{transform:translateY(.35em);transition:opacity .7s ease-out,transform .9s
 /* 理由の本文を大きく */
 .bg p{font-size:21px;max-width:32em}
 @media(max-width:759px){.bg p{font-size:15px;line-height:1.75}}
+/* じゃあ、どうする？：飛行士が話す吹き出し */
+.ask{align-items:flex-start}
+.ask .askr{margin:0 26px 0 0}
+.ask span{margin-top:-.15em}
+.ask span::before{left:-15px!important;top:46%!important;bottom:auto!important;width:24px!important;height:24px!important;margin-top:-12px;border-radius:0!important;background:#fff!important;border:0!important;border-left:4px solid #14102a!important;border-bottom:4px solid #14102a!important;rotate:45deg;clip-path:polygon(0 0,0 100%,100% 100%)}
+.ask span::after{display:none!important}
+@media(max-width:759px){.ask .askr{margin-right:16px}.ask span::before{left:-10px!important;width:16px!important;height:16px!important;margin-top:-8px;border-left-width:3px!important;border-bottom-width:3px!important}}
+/* 飛行士を大きく */
+.ask .askr{width:clamp(120px,11vw,170px)}
+@media(max-width:759px){.ask .askr{width:84px}}
+/* だから：中央揃え・ロケットを大きく */
+.c2 .so{text-align:center}
+.c2 .so small{margin-left:auto;margin-right:auto}
+.c2 .pad{left:50%;right:auto;width:150px;height:18px;margin-left:-75px;top:-46px}
+.krk.k2{width:76px;height:152px;margin-left:-38px;bottom:8px}
+.krk.k2 img{width:152px;margin:-38px 0 0 -76px}
+@media(max-width:759px){.c2 .pad{width:96px;height:12px;margin-left:-48px;top:-34px}.krk.k2{width:48px;height:96px;margin-left:-24px}.krk.k2 img{width:96px;margin:-24px 0 0 -48px}}
 </style>
 </head>
 <body>
