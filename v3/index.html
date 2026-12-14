@@ -761,6 +761,44 @@ main,#fv{word-break:keep-all;overflow-wrap:anywhere}
 .rl .yu b{max-width:64%}
 @media(max-width:759px){.rl .yu img{width:28%;right:16px;bottom:-4px}.rl .yu b{max-width:66%}}
 @media(max-width:759px){.sv li{font-size:12px;padding:3px 9px;overflow-wrap:normal;white-space:nowrap}.cm .cmr{right:12px;top:-64px;width:54px}}
+
+/* ── 12/14 FV：ガラスの天井 ── */
+#ceil{position:absolute;left:0;right:0;top:76px;height:42px;z-index:5;pointer-events:none;display:flex;animation:fi .7s 1.2s backwards}
+#ceil i{flex:1;position:relative;background:linear-gradient(180deg,rgba(230,246,255,.55),rgba(150,210,255,.26));-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);border-top:2px solid rgba(240,250,255,.95);border-bottom:3px solid rgba(190,230,255,.95);border-right:1.5px solid rgba(225,244,255,.6);box-shadow:inset 0 0 16px rgba(160,220,255,.4),0 8px 26px rgba(90,180,255,.35);will-change:transform}
+#ceil i::after{content:"";position:absolute;left:14%;top:7px;width:36%;height:3px;border-radius:2px;background:rgba(255,255,255,.55)}
+#crk{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:0}
+.hc{top:min(134px,14.5vh)}
+@media(max-width:759px){#ceil{top:70px;height:28px}#ceil i::after{top:5px;height:2px}.hc{top:110px}}
+/* ── 12/14 CV：発射台 ── */
+.lp{position:relative;width:240px;height:190px;margin:-6px auto 4px}
+.lp .rkw{position:absolute;left:50%;bottom:40px;width:150px;margin-left:-75px;transition:translate .35s cubic-bezier(.3,1.6,.5,1)}
+.lp .rkw img{display:block;width:100%;height:auto;rotate:-90deg;animation:lift 4s ease-in-out infinite}
+.lp .rkw::after{content:"";position:absolute;left:50%;top:100%;width:34px;height:60px;margin:-14px 0 0 -17px;border-radius:50% 50% 50% 50%/30% 30% 70% 70%;background:radial-gradient(50% 60% at 50% 30%,#fff6c8,#ffb02e 45%,rgba(255,122,20,0) 75%);transform-origin:50% 0;animation:fire 4s ease-in-out infinite}
+.lp .pd{position:absolute;left:50%;bottom:16px;width:200px;height:24px;margin-left:-100px;background:#5a6aa8;border-radius:8px;border:3px solid #14102a}
+.lp .pd::before,.lp .pd::after{content:"";position:absolute;bottom:20px;width:10px;height:96px;background:#5a6aa8;border:3px solid #14102a;border-radius:4px}.lp .pd::before{left:16px}.lp .pd::after{right:16px}
+.cd3{display:flex;gap:16px;justify-content:center;margin:0 0 22px;font-family:var(--en);font-weight:900;font-size:28px;line-height:1;color:rgba(255,255,255,.28)}
+.cd3>*{display:inline-block;animation:4s step-end infinite}.cd3>:nth-child(1){animation-name:c3}.cd3>:nth-child(2){animation-name:c2}.cd3>:nth-child(3){animation-name:c1}
+@keyframes c3{0%{color:#ffd23f;scale:1.25}25%,100%{color:rgba(255,255,255,.28);scale:1}}
+@keyframes c2{0%,25%{color:rgba(255,255,255,.28);scale:1}25.01%{color:#ffd23f;scale:1.25}50%,100%{color:rgba(255,255,255,.28);scale:1}}
+@keyframes c1{0%,50%{color:rgba(255,255,255,.28);scale:1}50.01%{color:#ffd23f;scale:1.25}75%,100%{color:rgba(255,255,255,.28);scale:1}}
+@keyframes lift{0%,50%{translate:0 0}53%{translate:-1.5px 0}56%{translate:1.5px 0}59%{translate:-1.5px 0}62%{translate:1.5px 0}65%{translate:-1px 0}68%{translate:1px 0}75%{translate:0 0}85%{translate:0 -16px}100%{translate:0 0}}
+@keyframes fire{0%,50%{scale:.35 .3;opacity:.6}72%{scale:.7 .8;opacity:1}85%{scale:1 1.25;opacity:1}100%{scale:.35 .3;opacity:.6}}
+.cm:has(.cta2 .bt:first-child:hover) .rkw{translate:0 -12px}
+@media(max-width:759px){.lp{width:190px;height:150px}.lp .rkw{width:118px;margin-left:-59px;bottom:34px}.lp .pd{width:160px;margin-left:-80px;height:20px;bottom:14px}.lp .pd::before,.lp .pd::after{height:74px;bottom:16px}.cd3{font-size:22px;margin-bottom:18px}}
+@media(prefers-reduced-motion:reduce){.lp .rkw img,.lp .rkw::after,.cd3>*{animation:none}}
+/* ── 12/14 FAQ：分類タブ ── */
+.fqt{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:48px auto -24px;max-width:900px}
+.fqt button{font:inherit;font-weight:900;font-size:15px;line-height:1.4;cursor:pointer;border:3px solid #14102a;border-radius:999px;padding:8px 22px;background:#fff;color:#14102a;box-shadow:0 4px 0 #14102a;transition:translate .15s,box-shadow .15s}
+.fqt button:hover{translate:0 2px;box-shadow:0 2px 0 #14102a}
+.fqt button[aria-pressed="true"]{background:#ffd23f}
+.qa details.off{display:none}
+@media(max-width:759px){.fqt{gap:8px;margin:28px auto -16px}.fqt button{font-size:13px;padding:6px 14px;border-width:2.5px;box-shadow:0 3px 0 #14102a}}
+/* ── 12/14 07：次の星へ ── */
+.ns{position:absolute;z-index:5;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;background:radial-gradient(circle,#fff 0 18%,#ffe27a 30%,rgba(255,210,63,.35) 55%,rgba(255,210,63,0) 70%);pointer-events:none;transition:scale .4s}
+.ns::before{content:"";position:absolute;inset:-30px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 10%,rgba(255,210,63,.45) 12%,transparent 14% 35%,rgba(255,210,63,.45) 37%,transparent 39% 60%,rgba(255,210,63,.45) 62%,transparent 64% 85%,rgba(255,210,63,.45) 87%,transparent 89%);animation:spin 14s linear infinite}
+.ns b{position:absolute;left:50%;top:112%;translate:-50% 0;white-space:nowrap;font-family:var(--en);font-weight:800;font-size:12px;letter-spacing:.2em;color:#a05a14}
+#npth{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:4;pointer-events:none;opacity:0;transition:opacity .6s}
+@media(max-width:759px){.ns{width:64px;height:64px;margin:-32px 0 0 -32px}.ns::before{inset:-18px}.ns b{font-size:9.5px;letter-spacing:.14em}}
 </style>
 </head>
 <body>
@@ -773,6 +811,7 @@ main,#fv{word-break:keep-all;overflow-wrap:anywhere}
 <section id="fv"><div class="pin" id="fvp">
   <div id="fvs">
     <canvas id="vx"></canvas>
+    <div id="ceil" aria-hidden="true"></div>
     <svg id="trk"><path id="tg" fill="none" stroke="#2f8cf0" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path id="ta" fill="none" stroke="#ffd23f" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path id="tp" fill="none" stroke="#ff8a2a" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
     <img id="earth" src="img/earth.webp" alt="">
     <svg id="trf"><path id="tf0" fill="none" stroke="#2f8cf0" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path id="tf1" fill="none" stroke="#ffd23f" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path id="tf" fill="none" stroke="#ff8a2a" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path id="tx" fill="none"/><text id="ot" dominant-baseline="hanging"><textPath href="#tx" startOffset="50%" text-anchor="middle"><tspan>制</tspan><tspan>作</tspan><tspan>が</tspan><tspan>、</tspan><tspan>止</tspan><tspan>ま</tspan><tspan>ら</tspan><tspan>ず</tspan><tspan>に</tspan><tspan>回</tspan><tspan>り</tspan><tspan>続</tspan><tspan>け</tspan><tspan>る</tspan><tspan>。</tspan></textPath></text></svg>
@@ -827,8 +866,9 @@ main,#fv{word-break:keep-all;overflow-wrap:anywhere}
   </div></div>
   <div class="bd cm"><div class="in ctr">
     <p class="kk rv"><b>CONTACT</b>ご相談</p>
-    <i class="cmr" aria-hidden="true"><img src="img/rocket.webp" alt=""></i><i class="cms s1"></i><i class="cms s2"></i><i class="cms s3"></i>
+    <i class="cms s1"></i><i class="cms s2"></i><i class="cms s3"></i>
     <h2 class="rv"><span class="n">まずは<wbr>貴社の<wbr>制作課題を</span><wbr><span class="n">お聞かせください</span></h2>
+    <div class="lp rv" aria-hidden="true"><span class="rkw"><img src="img/rocket.webp" alt=""></span><i class="pd"></i></div><p class="cd3 rv" aria-hidden="true"><span>3</span><span>2</span><b>1</b></p>
     <div class="cta2 rv"><a class="bt" href="#st">無料相談する</a><a class="bt w" href="#st">サービス資料を<wbr>ダウンロード</a></div>
   </div></div>
   <div class="bd c4"><div class="in ctr">
@@ -917,20 +957,22 @@ main,#fv{word-break:keep-all;overflow-wrap:anywhere}
 <section class="xs fq" id="fq"><div class="in ctr">
   <p class="kk rv"><b>06</b>FAQ</p>
   <h2 class="rv">よくあるご質問</h2>
+  <div class="fqt rv" role="group" aria-label="質問の分類"><button type="button" aria-pressed="true" data-c="">すべて</button><button type="button" aria-pressed="false" data-c="p">料金・契約</button><button type="button" aria-pressed="false" data-c="s">納期・スピード</button><button type="button" aria-pressed="false" data-c="t">体制・進め方</button><button type="button" aria-pressed="false" data-c="d">制作物・データ</button></div>
   <div class="qa">
-    <details class="rv"><summary><span>どのくらいの<wbr>規模・発注本数から<wbr>依頼できますか？</span></summary><p>継続的な制作基盤として<wbr>効果を<wbr>最大化していただくため、<b>目安として<wbr>月間20本以上の<wbr>制作見込みがある<wbr>法人様</b>を<wbr>対象としております。<wbr>月間の<wbr>発注本数に<wbr>応じた<wbr>コストメリット<wbr>（ボリュームディスカウント）も<wbr>ご提案可能ですので、<wbr>現在の<wbr>制作状況を<wbr>お気軽に<wbr>ご相談ください。</p></details>
-    <details class="rv"><summary><span>本導入の<wbr>前に、<wbr>品質や<wbr>進行感を<wbr>試すことはできますか？</span></summary><p>はい、<wbr>本導入を<wbr>ご検討中の<wbr>法人様向けに<b>1〜3本の<wbr>無償トライアル</b>を<wbr>ご用意しております。<wbr>実際の<wbr>制作クオリティや<wbr>進行スピード、<wbr>コミュニケーションのしやすさを<wbr>事前に<wbr>ご体感いただいたうえで、<wbr>ご導入を<wbr>判断いただけます。<wbr>（※適用には<wbr>事前の<wbr>ヒアリング・審査がございます）</p></details>
-    <details class="rv"><summary><span>料金体系や<wbr>初期費用について<wbr>教えてください。</span></summary><p><b>初期費用・月額固定費は<wbr>不要</b>で、<wbr>制作本数に<wbr>応じた<wbr>成果ベースの<wbr>従量課金制となっております。<wbr>また、<wbr>月間の<wbr>見込み本数に<wbr>応じた<wbr>個別優遇単価<wbr>（ボリュームディスカウント）も<wbr>ご用意しております。<wbr>具体的な単価表は<wbr>サービス概要資料、<wbr>または<wbr>お打ち合わせの<wbr>場にてご案内いたします。</p></details>
-    <details class="rv"><summary><span>どのような<wbr>制作物に<wbr>対応していますか？</span></summary><p>LP制作<wbr>（ファーストビュー動画対応含む）を<wbr>中心に、<wbr>コーポレートサイトや<wbr>採用サイト等のHP制作、<wbr>WordPress実装・本番サーバーへの<wbr>アップロード、<wbr>納品後の<wbr>軽微な修正に<wbr>対応する<wbr>月額保守プランまで<wbr>一気通貫で<wbr>対応しております。<wbr>貴社の<wbr>案件内容に<wbr>合わせて<wbr>専用ラインを<wbr>設計いたします。</p></details>
-    <details class="rv"><summary><span>発注から<wbr>納品までの<wbr>スピード<wbr>（納期目安）はどのくらいですか？</span></summary><p>標準化された<wbr>独自スキームにより、<b>最短当日〜通常2〜3営業日</b>での<wbr>初稿提出を<wbr>標準としております。<wbr>月間数十〜100件規模の<wbr>大量案件であっても、<wbr>スピードと<wbr>品質を<wbr>落とさず<wbr>安定稼働できる<wbr>体制を<wbr>整えております。</p></details>
-    <details class="rv"><summary><span>契約から<wbr>運用開始まで、<wbr>どのくらいの<wbr>期間がかかりますか？</span></summary><p>貴社の<wbr>制作ルールや<wbr>進行フローを<wbr>丁寧に<wbr>ヒアリングのうえ、<wbr>専用アプリの<wbr>環境構築および<wbr>制作ラインの<wbr>設計を<wbr>行い、<b>お申し込みから<wbr>最短1週間程度<wbr>（通常2〜3週間目安）</b>で<wbr>稼働を<wbr>開始いただけます。<wbr>複雑なシステム導入は<wbr>不要で、<wbr>貴社の<wbr>運用に<wbr>無理なく<wbr>フィットする<wbr>体制を<wbr>立ち上げることが<wbr>可能です。</p></details>
-    <details class="rv"><summary><span>発注や<wbr>進行管理はどのように<wbr>行いますか？</span></summary><p>すべて<b>専用の<wbr>進行管理アプリ上</b>で<wbr>一元管理いたします。<wbr>貴社側の<wbr>アプリ利用料は<wbr>一切かかりません。<wbr>都度の<wbr>メール連絡や<wbr>見積調整の<wbr>手間をなくし、<wbr>ディレクター様の<wbr>管理工数を<wbr>大幅に<wbr>削減できる<wbr>運用フローを<wbr>構築します。</p></details>
-    <details class="rv"><summary><span>クライアント企業への<wbr>再販売<wbr>（代理店・OEM案件）や、<wbr>秘密保持契約<wbr>（NDA）に<wbr>対応していますか？</span></summary><p>はい、<wbr>対応しております。<wbr>制作会社様・広告代理店様・採用支援企業様などの<wbr>裏方<wbr>（BPOパートナー）として<wbr>多数の<wbr>稼働実績がございます。<wbr>秘密保持契約<wbr>（NDA）の<wbr>締結はもちろん、<wbr>制作実績の<wbr>非公開設定にも<wbr>柔軟に<wbr>対応いたします。</p></details>
-    <details class="rv"><summary><span>デザインデータの<wbr>提供可否や、<wbr>修正ルールはどうなっていますか？</span></summary><p>制作物の<wbr>権利関係、<wbr>デザインデータの<wbr>取り扱い、<wbr>修正・検収ルール、<wbr>納品後の<wbr>保守対応などの<wbr>詳細条件は<wbr>サービス利用約款に<wbr>定めております。<wbr>導入時の<wbr>ミスマッチを<wbr>防ぐため、<wbr>お打ち合わせの<wbr>場にて<wbr>貴社の<wbr>運用に<wbr>即して<wbr>丁寧に<wbr>ご説明いたします。</p></details>
+    <details class="rv" data-c="p"><summary><span>どのくらいの<wbr>規模・発注本数から<wbr>依頼できますか？</span></summary><p>継続的な制作基盤として<wbr>効果を<wbr>最大化していただくため、<b>目安として<wbr>月間20本以上の<wbr>制作見込みがある<wbr>法人様</b>を<wbr>対象としております。<wbr>月間の<wbr>発注本数に<wbr>応じた<wbr>コストメリット<wbr>（ボリュームディスカウント）も<wbr>ご提案可能ですので、<wbr>現在の<wbr>制作状況を<wbr>お気軽に<wbr>ご相談ください。</p></details>
+    <details class="rv" data-c="p"><summary><span>本導入の<wbr>前に、<wbr>品質や<wbr>進行感を<wbr>試すことはできますか？</span></summary><p>はい、<wbr>本導入を<wbr>ご検討中の<wbr>法人様向けに<b>1〜3本の<wbr>無償トライアル</b>を<wbr>ご用意しております。<wbr>実際の<wbr>制作クオリティや<wbr>進行スピード、<wbr>コミュニケーションのしやすさを<wbr>事前に<wbr>ご体感いただいたうえで、<wbr>ご導入を<wbr>判断いただけます。<wbr>（※適用には<wbr>事前の<wbr>ヒアリング・審査がございます）</p></details>
+    <details class="rv" data-c="p"><summary><span>料金体系や<wbr>初期費用について<wbr>教えてください。</span></summary><p><b>初期費用・月額固定費は<wbr>不要</b>で、<wbr>制作本数に<wbr>応じた<wbr>成果ベースの<wbr>従量課金制となっております。<wbr>また、<wbr>月間の<wbr>見込み本数に<wbr>応じた<wbr>個別優遇単価<wbr>（ボリュームディスカウント）も<wbr>ご用意しております。<wbr>具体的な単価表は<wbr>サービス概要資料、<wbr>または<wbr>お打ち合わせの<wbr>場にてご案内いたします。</p></details>
+    <details class="rv" data-c="d"><summary><span>どのような<wbr>制作物に<wbr>対応していますか？</span></summary><p>LP制作<wbr>（ファーストビュー動画対応含む）を<wbr>中心に、<wbr>コーポレートサイトや<wbr>採用サイト等のHP制作、<wbr>WordPress実装・本番サーバーへの<wbr>アップロード、<wbr>納品後の<wbr>軽微な修正に<wbr>対応する<wbr>月額保守プランまで<wbr>一気通貫で<wbr>対応しております。<wbr>貴社の<wbr>案件内容に<wbr>合わせて<wbr>専用ラインを<wbr>設計いたします。</p></details>
+    <details class="rv" data-c="s"><summary><span>発注から<wbr>納品までの<wbr>スピード<wbr>（納期目安）はどのくらいですか？</span></summary><p>標準化された<wbr>独自スキームにより、<b>最短当日〜通常2〜3営業日</b>での<wbr>初稿提出を<wbr>標準としております。<wbr>月間数十〜100件規模の<wbr>大量案件であっても、<wbr>スピードと<wbr>品質を<wbr>落とさず<wbr>安定稼働できる<wbr>体制を<wbr>整えております。</p></details>
+    <details class="rv" data-c="s"><summary><span>契約から<wbr>運用開始まで、<wbr>どのくらいの<wbr>期間がかかりますか？</span></summary><p>貴社の<wbr>制作ルールや<wbr>進行フローを<wbr>丁寧に<wbr>ヒアリングのうえ、<wbr>専用アプリの<wbr>環境構築および<wbr>制作ラインの<wbr>設計を<wbr>行い、<b>お申し込みから<wbr>最短1週間程度<wbr>（通常2〜3週間目安）</b>で<wbr>稼働を<wbr>開始いただけます。<wbr>複雑なシステム導入は<wbr>不要で、<wbr>貴社の<wbr>運用に<wbr>無理なく<wbr>フィットする<wbr>体制を<wbr>立ち上げることが<wbr>可能です。</p></details>
+    <details class="rv" data-c="t"><summary><span>発注や<wbr>進行管理はどのように<wbr>行いますか？</span></summary><p>すべて<b>専用の<wbr>進行管理アプリ上</b>で<wbr>一元管理いたします。<wbr>貴社側の<wbr>アプリ利用料は<wbr>一切かかりません。<wbr>都度の<wbr>メール連絡や<wbr>見積調整の<wbr>手間をなくし、<wbr>ディレクター様の<wbr>管理工数を<wbr>大幅に<wbr>削減できる<wbr>運用フローを<wbr>構築します。</p></details>
+    <details class="rv" data-c="t"><summary><span>クライアント企業への<wbr>再販売<wbr>（代理店・OEM案件）や、<wbr>秘密保持契約<wbr>（NDA）に<wbr>対応していますか？</span></summary><p>はい、<wbr>対応しております。<wbr>制作会社様・広告代理店様・採用支援企業様などの<wbr>裏方<wbr>（BPOパートナー）として<wbr>多数の<wbr>稼働実績がございます。<wbr>秘密保持契約<wbr>（NDA）の<wbr>締結はもちろん、<wbr>制作実績の<wbr>非公開設定にも<wbr>柔軟に<wbr>対応いたします。</p></details>
+    <details class="rv" data-c="d"><summary><span>デザインデータの<wbr>提供可否や、<wbr>修正ルールはどうなっていますか？</span></summary><p>制作物の<wbr>権利関係、<wbr>デザインデータの<wbr>取り扱い、<wbr>修正・検収ルール、<wbr>納品後の<wbr>保守対応などの<wbr>詳細条件は<wbr>サービス利用約款に<wbr>定めております。<wbr>導入時の<wbr>ミスマッチを<wbr>防ぐため、<wbr>お打ち合わせの<wbr>場にて<wbr>貴社の<wbr>運用に<wbr>即して<wbr>丁寧に<wbr>ご説明いたします。</p></details>
   </div>
 </div></section>
 
 <section id="st"><div class="pin" id="stp">
+  <svg id="npth"><path fill="none" stroke="#ff7a14" stroke-width="4" stroke-dasharray="4 12" stroke-linecap="round"/></svg><i class="ns" id="ns" aria-hidden="true"><b>NEXT PHASE</b></i>
   <div class="sat" id="sat"><svg id="sb"></svg><div class="rk" id="rkS"></div><svg id="spl"></svg><svg id="sf"></svg></div>
   <div class="stx" id="stx">
     <p class="kk"><b>07</b>ご相談</p>
@@ -1018,6 +1060,9 @@ function buildFV(){
   const aw=SP?Math.min(W*.4,160):Math.min(W*.2,H*.34);
   F={at,S0,C,Smax,sA,sB,L1:S0+C,cx,cy,ed,lane,end,yr,hy:F.hy,hs:F.hs,as:{w:aw,x:W-aw*.6}};
   buildVx(cx,cy,rx);
+  {const ce=$('#ceil');if(!ce.children.length){ce.innerHTML='<i></i>'.repeat(SP?6:12)+'<svg id="crk"></svg>'}const cr=ce.getBoundingClientRect(),bx=W*(SP?.74:.8),by=cr.bottom-pr.top;F.B={x:bx,y:by,top:cr.top-pr.top};
+    seed=7;let d='';for(let k=0;k<9;k++){const a=-PI*.86+k/8*PI*.72+(rnd()-.5)*.2;let x=bx,y=by-1,L=(SP?28:46)+rnd()*(SP?30:50);d+=`M${x.toFixed(1)} ${(y-cr.top+pr.top).toFixed(1)}`;for(let j=1;j<=3;j++){const aa=a+(rnd()-.5)*.6;x+=Math.cos(aa)*L/3;y+=Math.sin(aa)*L/3;d+=`L${x.toFixed(1)} ${Math.max(y-cr.top+pr.top,3).toFixed(1)}`}}
+    $('#crk').innerHTML=`<path d="${d}" fill="none" stroke="#fff" stroke-width="${SP?1.6:2.2}" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>`;CE.els=[...ce.querySelectorAll('i')];CE.t0=null;CE.done=false;CE.els.forEach(e=>{e.style.transform='';e.style.opacity=''})}
 }
 /* ── 画面いっぱいの渦（筆の跡） ── */
 const vx=$('#vx'),vc=vx.getContext('2d');let VX=[],VD=[];
@@ -1040,7 +1085,7 @@ function drawVx(p){
   vc.globalAlpha=1;
 }
 
-const LAUNCH=.82,OT=[...document.querySelectorAll('#ot tspan')];
+const QB=.4,CE={els:[],t0:null,v:[],done:false},LAUNCH=.82,OT=[...document.querySelectorAll('#ot tspan')];
 function fvFrame(p,dt,pp){
   drawVx(p);
   {const hk=Math.max(sm((time-TJ-.15)/.9),sm(p/.04));$('#hw').style.transform=hk<1?`translateY(${(F.hy*(1-hk)).toFixed(1)}px) scale(${lerp(F.hs,1,hk).toFixed(3)})`:''}
@@ -1050,11 +1095,24 @@ function fvFrame(p,dt,pp){
   /* ロケット */
   let x,y,a,s=1,thr,back=false;
   if(p<LAUNCH){const q=F.at(head);x=q.x;y=q.y;a=q.a;if(q.th!=null){const d=Math.sin(q.th);s=.84+.2*d;back=d<0}thr=p<BRD?0:.55+e*.6+cl(vel/1400)*.5}
-  else{const q=(p-LAUNCH)/(1-LAUNCH),t=sm(q),E=F.end,dx=Math.cos(E.a),dy=Math.sin(E.a),dist=Math.hypot(F.lane.x-E.x,F.lane.y-E.y),c=[E.x+dx*dist*.9,E.y+dy*dist*.9],u=1-t;
-    x=u*u*E.x+2*u*t*c[0]+t*t*F.lane.x;y=u*u*E.y+2*u*t*c[1]+t*t*F.lane.y;const tx=2*u*(c[0]-E.x)+2*t*(F.lane.x-c[0]),ty=2*u*(c[1]-E.y)+2*t*(F.lane.y-c[1]);a=t>.97?PI/2:Math.atan2(ty,tx);s=lerp(1.04,1,t);thr=1.1-q*.5}
+  else{const q=(p-LAUNCH)/(1-LAUNCH),E=F.end,B=F.B,by=B.y+RW*.18;
+    if(q<QB){const t=q/QB,tt=t*(.55+.45*t),dist=Math.hypot(B.x-E.x,by-E.y),c1=[E.x+Math.cos(E.a)*dist*.45,E.y+Math.sin(E.a)*dist*.45],c2=[B.x,by+dist*.55],u=1-tt;
+      x=u*u*u*E.x+3*u*u*tt*c1[0]+3*u*tt*tt*c2[0]+tt*tt*tt*B.x;y=u*u*u*E.y+3*u*u*tt*c1[1]+3*u*tt*tt*c2[1]+tt*tt*tt*by;
+      const dx=3*u*u*(c1[0]-E.x)+6*u*tt*(c2[0]-c1[0])+3*tt*tt*(B.x-c2[0]),dy=3*u*u*(c1[1]-E.y)+6*u*tt*(c2[1]-c1[1])+3*tt*tt*(by-c2[1]);a=Math.atan2(dy,dx);s=1.04;thr=.9+t*.6}
+    else{const t=(q-QB)/(1-QB),ox=lerp(B.x,F.lane.x,.6),oy=-RW*1.6;
+      if(t<.4){const u=t/.4;x=lerp(B.x,ox,u*u);y=lerp(by,oy,u);a=Math.atan2(oy-by,(ox-B.x)*2*u+.001);s=1.04;thr=1.5}
+      else{const u=sm((t-.4)/.6);x=F.lane.x;y=lerp(oy,F.lane.y,u);a=PI/2;s=lerp(1.04,1,u);thr=1.2-u*.6}}}
   rkF.style.zIndex=back?3:8;put(rkF,x,y,a,s,thr);show(rkF);
   const overE=Math.hypot(x-F.cx,y-F.cy)<F.ed*.5;rkF.style.opacity=time<I0+1.85?0:1;if(time>I0+2&&!(back&&overE))flame(x,y,a,s,thr,dt);
   if(pp<LAUNCH&&p>=LAUNCH&&p-pp<.2)boom(F.end.x,F.end.y,.6);
+  /* 天井：近づくとひびが入り、突き破ると割れて落ちる */
+  {const PB=LAUNCH+(1-LAUNCH)*QB,ck=$('#crk');
+    if(p<PB){if(CE.t0!=null){CE.t0=null;CE.done=false;CE.els.forEach(e=>{e.style.transform='';e.style.opacity=''})}const k=cl(((p-LAUNCH)/(1-LAUNCH)-QB*.5)/(QB*.5));ck.style.opacity=k>0?1:0;ck.firstChild.style.strokeDashoffset=1-k}
+    else{ck.style.opacity=0;
+      if(CE.t0==null){const fast=pp<PB&&p-pp<.2;CE.t0=fast?time:time-9;seed=Math.floor(time*97)%1000+1;
+        CE.v=CE.els.map(e=>{const r=e.getBoundingClientRect(),cx=r.left+r.width/2,dx=cx-F.B.x,n=Math.abs(dx)<r.width*1.6;return{d:n?0:Math.abs(dx)/W*.55,vx:Math.sign(dx||1)*(n?160+rnd()*260:30+rnd()*90),vy:n?-(260+rnd()*320):-(20+rnd()*80),vr:(rnd()-.5)*(n?720:260)}});
+        if(fast){boom(F.B.x,F.B.y,.75);emit(F.B.x,F.B.y,-PI/2,1.1,46,'s',1.7);emit(F.B.x,F.B.y,PI/2,.7,24,'s',1.3)}}
+      if(!CE.done){let all=true;CE.els.forEach((e,i)=>{const v=CE.v[i],t=time-CE.t0-v.d;if(t<=0){all=false;return}const o=cl(1-t/1.15);if(o>0)all=false;e.style.transform=`translate3d(${(v.vx*t).toFixed(1)}px,${(v.vy*t+700*t*t).toFixed(1)}px,0) rotate(${(v.vr*t).toFixed(1)}deg)`;e.style.opacity=o.toFixed(3)});if(all)CE.done=true}}}
   /* 宇宙飛行士：手前に出てきて、跳んでロケットへ乗り込む（時間で進む） */
   {const e2=$('#as2'),wn=rkF.lastChild,A=F.as,hh=A.w*.866,r=bkE(cl((time-TB0)/.55)),t=cl((time-TJ)/TJD),u=t*t*(3-2*t),v=1-u,cr=sm((time-TJ+.3)/.3)*(1-cl(t*6));
     const sx=A.x,sy=H-hh*.5+8+(1-r)*hh*1.2+cr*16,mx=lerp(sx,x,.45),my=Math.min(sy,y)-H*.34;
@@ -1142,6 +1200,9 @@ function buildSat(){
   $('#sf').outerHTML=`<svg id="sf" ${vb}><g transform="rotate(${tilt})">${bands(0)}</g></svg>`;
   $('#spl').outerHTML=`<svg id="spl" ${vb}><defs><clipPath id="pc"><circle r="${r}"/></clipPath></defs><circle r="${r}" fill="#ff4fa3"/><g clip-path="url(#pc)" transform="rotate(${tilt})"><rect x="${-r}" y="${-r*.62}" width="${2*r}" height="${r*.2}" fill="#ff86c4"/><rect x="${-r}" y="${-r*.22}" width="${2*r}" height="${r*.3}" fill="#d92b86"/><rect x="${-r}" y="${r*.3}" width="${2*r}" height="${r*.16}" fill="#ff86c4"/><rect x="${-r}" y="${r*.6}" width="${2*r}" height="${r*.5}" fill="#c01f76"/><ellipse cx="${-r*.36}" cy="${-r*.5}" rx="${r*.3}" ry="${r*.16}" fill="#fff" opacity=".35"/></g></svg>`;
   const t=tilt*PI/180;S={r,cx,cy,rx,ry,t,ct:Math.cos(t),st:Math.sin(t),lb:$('#sb .lit'),lf:$('#sf .lit')};
+  {const nx=SP?W-46:Math.min(W*.9,cx+rx*1.25),ny=SP?Math.max(100,cy-r*1.75):Math.max(170,cy-r*1.95),ns=$('#ns');ns.style.left=nx+'px';ns.style.top=ny+'px';S.nx=nx;S.ny=ny;
+    const sx=cx+rx*Math.cos(t)*.98,sy=cy+rx*Math.sin(t)*.98,tx=nx-(SP?58:105),ty=ny+(SP?2:6);S.tx=tx;S.ty=ty;
+    $('#npth path').setAttribute('d',`M${sx.toFixed(1)} ${sy.toFixed(1)}Q${(sx+(SP?10:40)).toFixed(1)} ${((sy+ty)/2-(SP?10:30)).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}`)}
 }
 function satPos(th){const x=S.rx*Math.cos(th),y=S.ry*Math.sin(th);return[x*S.ct-y*S.st,x*S.st+y*S.ct]}
 const SIN=.17;
@@ -1151,6 +1212,12 @@ function satFrame(sp,dt,oy){
   $('#stx').classList.toggle('on',sp>.2);
   const [px,py]=satPos(th),[p2x,p2y]=satPos(th+.02),a=Math.atan2(p2y-py,p2x-px),d=Math.sin(th),sc=(SP?.8:1)*(.86+.24*d);
   if(sp<SIN){const t=sm(sp/SIN),[ex,ey]=satPos(PI),sx=-RW,sy0=H*.12,x=lerp(sx,S.cx+ex,t),y=lerp(sy0,S.cy+ey,t)+Math.sin(t*PI)*H*.14,x2=lerp(sx,S.cx+ex,t+.01),y2=lerp(sy0,S.cy+ey,t+.01)+Math.sin((t+.01)*PI)*H*.14;const ang=lerp(Math.atan2(y2-y,x2-x),a,t*t*t);put(rkG,x,y+oy,ang,lerp(.95,sc,t),1);show(rkG);if(sp>-.2)flame(x,y+oy,ang,1,1,dt);return}
+  const gt=sm((sp-.74)/.2);$('#npth').style.opacity=sp>.55?1:0;$('#ns').style.scale=(1+.25*gt).toFixed(3);
+  if(gt>0){const tx=S.tx-S.cx,ty=S.ty-S.cy,cx2=(px+tx)/2+(SP?10:40),cy2=Math.min(py,ty)-(SP?30:80),u=1-gt,X=u*u*px+2*u*gt*cx2+gt*gt*tx,Y=u*u*py+2*u*gt*cy2+gt*gt*ty,dx=2*u*(cx2-px)+2*gt*(tx-cx2),dy=2*u*(cy2-py)+2*gt*(ty-cy2),aim=Math.atan2(S.ny-S.cy-Y,S.nx-S.cx-X),b=gt>=1?Math.sin(time*2.2)*4:0;
+    const A2=gt>.85?aL(Math.atan2(dy,dx),aim,(gt-.85)/.15):Math.atan2(dy,dx),sc2=lerp(sc,SP?.62:.78,gt),thr2=gt>=1?.45:1.1;
+    if(pv.g<1&&gt>=1&&sp-pv.s<.2){emit(S.nx,S.ny+oy,0,.6,26,'s',1.4);RG.push({x:S.nx,y:S.ny+oy,l:0,m:.6,r:20})}pv.g=gt;pv.s=sp;
+    rkS.style.zIndex=4;put(rkS,X,Y+b,A2,sc2,thr2);show(rkS);flame(S.cx+X,S.cy+Y+b+oy,A2,sc2,thr2*.8,dt);return}
+  pv.g=0;pv.s=sp;
   rkS.style.zIndex=d<0?1:4;const thr=.5+cl(vel/1200)*.6;put(rkS,px,py,a,sc,thr);show(rkS);
   const gx=S.cx+px,gy=S.cy+py+oy,hid=d<0&&Math.hypot(px,py)<S.r;
   if(!hid){flame(gx,gy,a,sc,thr*.8,dt);if(rnd()<dt*40)emit(gx-Math.cos(a)*RW*sc*.5,gy-Math.sin(a)*RW*sc*.5,a+PI,.25,1,'s',1)}
@@ -1185,11 +1252,13 @@ function layout(){
   const dpr=Math.min(devicePixelRatio||1,2);for(const c of [fx,sky]){c.width=W*dpr;c.height=H*dpr;c.getContext('2d').setTransform(dpr,0,0,dpr,0,0)}
   seed=3;STARS=[];for(let i=0;i<(SP?90:170);i++)STARS.push({x:rnd()*W,y:rnd()*H,d:.08+rnd()*.5,r:.6+rnd()*1.7,a:.4+rnd()*.6,tw:.5+rnd()*2,c:rnd()<.1?'#ffb35c':rnd()<.1?'#6fd0ff':'#f6f1e4'});
   buildFV();buildMoon();buildSat();
-  for(const [k,e] of [['fv',fv],['fl',fl],['mn',mn],['st',st]]){const r=e.getBoundingClientRect();sec[k]={top:r.top+scrollY,h:r.height}}
+  measure();
   $('#lane').style.right=(W-F.lane.x)+'px';
 }
+function measure(){for(const [k,e] of [['fv',fv],['fl',fl],['mn',mn],['st',st]]){const r=e.getBoundingClientRect();sec[k]={top:r.top+scrollY,h:r.height}}}
+if(window.ResizeObserver)new ResizeObserver(()=>{if(W)measure()}).observe(document.body);
 const pr=(k,sy)=>(sy-sec[k].top)/(sec[k].h-H);
-let pv={f:0,m:0},lt=performance.now();
+let pv={f:0,m:0,g:0,s:0},lt=performance.now();
 function frame(now){
   const dt=Math.min(.05,(now-lt)/1000);lt=now;time+=dt;const sy=scrollY;
   vel=lerp(vel,Math.abs(sy-lastY)/Math.max(dt,.001),.2);lastY=sy;warp*=Math.pow(.02,dt);
@@ -1207,6 +1276,7 @@ document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(layout,120)});
 layout();requestAnimationFrame(frame);
 (document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>setTimeout(layout,60));addEventListener('load',()=>setTimeout(layout,60));
+document.querySelectorAll('.fqt button').forEach(b=>b.addEventListener('click',()=>{const c=b.dataset.c;document.querySelectorAll('.fqt button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.qa details').forEach(d=>{const off=!!c&&d.dataset.c!==c;d.classList.toggle('off',off);if(off)d.open=false;else d.classList.add('on')})}));
 window.__err=0;addEventListener('error',()=>window.__err++);
 })();
 </script>
