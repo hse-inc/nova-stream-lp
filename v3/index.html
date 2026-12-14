@@ -740,6 +740,12 @@ h2.rv .n:nth-of-type(2){transition-delay:.12s}h2.rv .n:nth-of-type(3){transition
 }
 @media(prefers-reduced-motion:reduce){.trv,.ln li,.sv svg,.sb4 .bai,.sy,.rl .yu .gr b{animation:none}}
 main,#fv{word-break:keep-all;overflow-wrap:anywhere}
+/* FV サブコピー：箱をやめ、細い罫線ではさむ（12/14 りょうさん C 案） */
+#fb .sb{background:none;border:0;box-shadow:none;border-radius:0;padding:0;color:#fff;font-weight:700;text-shadow:0 1px 2px rgba(4,6,20,.9),0 0 14px rgba(4,6,20,.85)}
+#fb .sb::before,#fb .sb::after{display:none}
+#fb .sbh{background:none;padding:0;color:#fff}
+#fb .sbh::before,#fb .sbh::after{content:"";display:inline-block;vertical-align:middle;width:40px;height:1.5px;background:rgba(255,255,255,.7);margin:0 14px}
+@media(max-width:759px){#fb .sbh::before,#fb .sbh::after{width:16px;margin:0 8px}}
 @media(min-width:760px){.stx h2{font-size:clamp(28px,3.2vw,46px)}}
 @media(max-width:759px){
  #fb{gap:12px}
@@ -778,7 +784,7 @@ main,#fv{word-break:keep-all;overflow-wrap:anywhere}
     <p class="tgl"><span>制作会社・代理店向け</span><b>Web制作BPOサービス<wbr>「Nova Stream」</b></p>
     <h1 id="h1"><span class="va"><span class="l"><span>Web制作で、</span></span><span class="l"><span id="l2">売上の<span id="kd">天井</span>を<wbr>壊す。</span></span></span></h1></div>
     <div class="rail" id="rail"></div>
-    <div id="fb"><p class="sb"><strong class="sbh"><span class="n">外注管理も、</span><wbr><span class="n">採用の<wbr>手間もいらない。</span></strong><br><span class="n">貴社専用のWeb制作基盤を</span><wbr><span class="n">オーダーメイドで<wbr>構築し、</span><wbr><span class="n">営業と<wbr>コア業務に<wbr>集中できる</span><wbr><span class="n">体制を<wbr>提供します。</span></p>
+    <div id="fb"><p class="sb"><strong class="sbh"><span class="n">外注管理も、</span><wbr><span class="n">採用の<wbr>手間もいらない。</span></strong><br><span class="n">貴社専用のWeb制作基盤を</span><wbr><span class="n">オーダーメイドで<wbr>構築し、</span><br><span class="n">営業と<wbr>コア業務に<wbr>集中できる</span><wbr><span class="n">体制を<wbr>提供します。</span></p>
     <div class="cta2"><a class="bt" href="#st">まずは<wbr>相談する</a><a class="bt w" href="#st">サービス資料を<wbr>ダウンロード</a></div></div>
   </div></div>
   <p class="late" id="late"></p>
