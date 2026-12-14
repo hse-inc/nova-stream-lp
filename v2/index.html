@@ -965,22 +965,30 @@ h2 .ch{transform:translateY(.35em);transition:opacity .7s ease-out,transform .9s
 .b3 .tt i{position:relative}
 @keyframes leaf{to{opacity:1}}
 
-/* 制作実績ギャラリー */
+/* 制作実績ギャラリー：全部スマホで統一（サイトのイラストと同じ「描いた端末」） */
 .wks{margin:64px calc(50% - 50vw) 0;overflow:hidden;position:relative}
 .wkh{text-align:center;font-weight:900;font-size:clamp(20px,2vw,28px);letter-spacing:.1em;margin-bottom:26px}
-.wkt{display:flex;gap:28px;width:max-content;padding:8px 0 18px;animation:wkm 46s linear infinite}
+.wkt{display:flex;gap:44px;width:max-content;padding:26px 0 30px;animation:wkm 46s linear infinite}
 .wks:hover .wkt{animation-play-state:paused}
-@keyframes wkm{to{transform:translateX(calc(-50% - 14px))}}
-.wk{width:clamp(260px,26vw,380px);flex:none;margin:0;background:#fff;border:3px solid #14102a;border-radius:14px;overflow:hidden;box-shadow:6px 7px 0 #14102a;transition:transform .3s}
-.wk:nth-child(odd){rotate:-1.2deg}.wk:nth-child(even){rotate:1deg;margin-top:18px}
+@keyframes wkm{to{transform:translateX(calc(-50% - 22px))}}
+.wk{--ph:440px;--pc:var(--nv);position:relative;flex:none;margin:0;width:calc(var(--ph)*9/19.5 + 12px);transition:transform .3s}
+.wk:nth-child(odd){rotate:-2deg}.wk:nth-child(even){rotate:2deg}
 .wk:hover{transform:translateY(-6px)}
-.wb{display:flex;gap:6px;padding:8px 10px;border-bottom:3px solid #14102a;background:#f2eee4}
-.wb i{width:9px;height:9px;border-radius:50%;background:#ff7a14}.wb i+i{background:#ffd23f}.wb i+i+i{background:#35c93a}
-.wk img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
-.wk figcaption{display:flex;align-items:center;gap:10px;padding:10px 14px;font-size:14px;font-weight:700}
+.wph{position:relative;height:var(--ph);aspect-ratio:9/19.5;margin:0 auto;box-sizing:border-box;border:3px solid #14102a;border-radius:17%/7.9%;background:var(--pc);box-shadow:5px 6px 0 #14102a}
+.wph>video,.wph>.wsc{position:absolute;inset:1.6% 2.6%;overflow:hidden;box-sizing:border-box;border:2.5px solid #14102a;border-radius:15%/7%;background:#000}
+.wph>video{width:94.8%;height:96.8%;object-fit:cover}
+.wsc img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;animation:hscr 40s ease-in-out infinite}
+.wk:hover .wsc img{animation-play-state:paused}
+@keyframes hscr{0%,8%{object-position:50% 0}46%,56%{object-position:50% 100%}94%,100%{object-position:50% 0}}
+.wph::after{content:"";position:absolute;z-index:2;left:50%;top:3.6%;width:26%;height:3.2%;translate:-50% 0;border-radius:99px;background:#14102a}
+.wbn{position:absolute;right:-8px;top:21%;width:5px;height:11%;box-sizing:border-box;border:2px solid #14102a;border-left:0;border-radius:0 4px 4px 0;background:var(--ac)}
+.wbn+.wbn{right:auto;left:-8px;top:17%;height:7%;border:2px solid #14102a;border-right:0;border-radius:4px 0 0 4px;background:var(--sk)}
+.wk:nth-child(3n+1) .wph::before,.wk:nth-child(3n+2) .wph::before{content:"✦";position:absolute;z-index:3;font-size:20px;line-height:1;color:#ffd23f;-webkit-text-stroke:1.5px #14102a;top:-14px;left:-16px}
+.wk:nth-child(3n+2) .wph::before{top:auto;bottom:16%;left:auto;right:-22px;font-size:15px;color:#f6f1e4}
+.wk figcaption{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;font-size:14px;font-weight:700;white-space:nowrap}
 .wk figcaption b{background:#14102a;color:#fff;font-size:12px;padding:3px 9px;border-radius:99px}
-@media(max-width:759px){.wks{margin-top:44px}.wk{width:240px;border-width:2.5px;box-shadow:4px 5px 0 #14102a}.wkt{gap:18px;animation-duration:36s}@keyframes wkm{to{transform:translateX(calc(-50% - 9px))}}}
-@media(prefers-reduced-motion:reduce){.wkt{animation:none}}
+@media(max-width:759px){.wks{margin-top:44px}.wk{--ph:300px}.wph{border-width:2.5px;box-shadow:4px 5px 0 #14102a}.wkt{gap:26px;animation-duration:36s}@keyframes wkm{to{transform:translateX(calc(-50% - 13px))}}.wk figcaption{font-size:12.5px;gap:6px}.wk figcaption b{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.wkt,.wsc img{animation:none}}
 /* 理由の本文を大きく */
 .bg p{font-size:21px;max-width:32em}
 @media(max-width:759px){.bg p{font-size:15px;line-height:1.75}}
@@ -1160,7 +1168,7 @@ h2 .ch{transform:translateY(.35em);transition:opacity .7s ease-out,transform .9s
     </div>
     <blockquote class="csq">「対応スピードだけでなく、<wbr>運用の<wbr>改善スピードも<wbr>速く臨機応変に<wbr>応えてもらえるので<wbr>助かっています。<wbr>エンドの<wbr>お客様からも<wbr>デザインを<wbr>含めお褒めの<wbr>言葉をいただいており、<wbr>社内の<wbr>別事業部でも<wbr>質が<wbr>良いと<wbr>評判です。」</blockquote>
   </div>
-  <div class="wks rv"><p class="wkh">制作実績の一部</p><div class="wkt"><figure class="wk"><div class="wb"><i></i><i></i><i></i></div><img src="img/works/inspire-hp.webp" alt="福祉のコーポレートサイト" loading="lazy" width="960" height="600"><figcaption><b>コーポレートサイト</b>福祉</figcaption></figure><figure class="wk"><div class="wb"><i></i><i></i><i></i></div><img src="img/works/trust-hp.webp" alt="電気工事のコーポレートサイト" loading="lazy" width="960" height="600"><figcaption><b>コーポレートサイト</b>電気工事</figcaption></figure><figure class="wk"><div class="wb"><i></i><i></i><i></i></div><img src="img/works/hokushin-lp.webp" alt="ガス管工事の採用LP" loading="lazy" width="960" height="600"><figcaption><b>採用LP</b>ガス管工事</figcaption></figure><figure class="wk"><div class="wb"><i></i><i></i><i></i></div><img src="img/works/satsuki-lp.webp" alt="土木の採用LP" loading="lazy" width="960" height="600"><figcaption><b>採用LP</b>土木</figcaption></figure><figure class="wk"><div class="wb"><i></i><i></i><i></i></div><img src="img/works/iwaida-lp.webp" alt="足場・建設の採用LP" loading="lazy" width="960" height="600"><figcaption><b>採用LP</b>足場・建設</figcaption></figure><figure class="wk" aria-hidden="true"><div class="wb"><i></i><i></i><i></i></div><img src="img/works/inspire-hp.webp" alt="福祉のコーポレートサイト" loading="lazy" width="960" height="600"><figcaption><b>コーポレートサイト</b>福祉</figcaption></figure><figure class="wk" aria-hidden="true"><div class="wb"><i></i><i></i><i></i></div><img src="img/works/trust-hp.webp" alt="電気工事のコーポレートサイト" loading="lazy" width="960" height="600"><figcaption><b>コーポレートサイト</b>電気工事</figcaption></figure><figure class="wk" aria-hidden="true"><div class="wb"><i></i><i></i><i></i></div><img src="img/works/hokushin-lp.webp" alt="ガス管工事の採用LP" loading="lazy" width="960" height="600"><figcaption><b>採用LP</b>ガス管工事</figcaption></figure><figure class="wk" aria-hidden="true"><div class="wb"><i></i><i></i><i></i></div><img src="img/works/satsuki-lp.webp" alt="土木の採用LP" loading="lazy" width="960" height="600"><figcaption><b>採用LP</b>土木</figcaption></figure><figure class="wk" aria-hidden="true"><div class="wb"><i></i><i></i><i></i></div><img src="img/works/iwaida-lp.webp" alt="足場・建設の採用LP" loading="lazy" width="960" height="600"><figcaption><b>採用LP</b>足場・建設</figcaption></figure></div></div>
+  <div class="wks rv"><p class="wkh">制作実績の一部</p><div class="wkt"><figure class="wk"><div class="wph"><div class="wsc"><img src="img/works/full/inspire-hp-sp.webp" alt="福祉のコーポレートサイト" loading="lazy" width="540" height="8938"></div><i class="wbn"></i><i class="wbn"></i></div><figcaption><b>コーポレートサイト</b>福祉</figcaption></figure><figure class="wk"><div class="wph"><video src="img/works/video/hokushin-lp.mp4?v=1215" poster="img/works/video/hokushin-lp.webp?v=1215" muted loop playsinline preload="none" aria-label="ガス管工事の採用LPのFV動画"></video><i class="wbn"></i><i class="wbn"></i></div><figcaption><b>採用LP</b>ガス管工事</figcaption></figure><figure class="wk"><div class="wph"><video src="img/works/video/satsuki-lp.mp4?v=1215" poster="img/works/video/satsuki-lp.webp?v=1215" muted loop playsinline preload="none" aria-label="土木の採用LPのFV動画"></video><i class="wbn"></i><i class="wbn"></i></div><figcaption><b>採用LP</b>土木</figcaption></figure><figure class="wk"><div class="wph"><div class="wsc"><img src="img/works/full/trust-hp-sp.webp" alt="電気工事のコーポレートサイト" loading="lazy" width="540" height="8328"></div><i class="wbn"></i><i class="wbn"></i></div><figcaption><b>コーポレートサイト</b>電気工事</figcaption></figure><figure class="wk"><div class="wph"><video src="img/works/video/iwaida-lp.mp4" poster="img/works/video/iwaida-lp.webp" muted loop playsinline preload="none" aria-label="足場・建設の採用LPのFV動画"></video><i class="wbn"></i><i class="wbn"></i></div><figcaption><b>採用LP</b>足場・建設</figcaption></figure><figure class="wk" aria-hidden="true"><div class="wph"><div class="wsc"><img src="img/works/full/inspire-hp-sp.webp" alt="福祉のコーポレートサイト" loading="lazy" width="540" height="8938"></div><i class="wbn"></i><i class="wbn"></i></div><figcaption><b>コーポレートサイト</b>福祉</figcaption></figure><figure class="wk" aria-hidden="true"><div class="wph"><video src="img/works/video/hokushin-lp.mp4?v=1215" poster="img/works/video/hokushin-lp.webp?v=1215" muted loop playsinline preload="none" aria-label="ガス管工事の採用LPのFV動画"></video><i class="wbn"></i><i class="wbn"></i></div><figcaption><b>採用LP</b>ガス管工事</figcaption></figure><figure class="wk" aria-hidden="true"><div class="wph"><video src="img/works/video/satsuki-lp.mp4?v=1215" poster="img/works/video/satsuki-lp.webp?v=1215" muted loop playsinline preload="none" aria-label="土木の採用LPのFV動画"></video><i class="wbn"></i><i class="wbn"></i></div><figcaption><b>採用LP</b>土木</figcaption></figure><figure class="wk" aria-hidden="true"><div class="wph"><div class="wsc"><img src="img/works/full/trust-hp-sp.webp" alt="電気工事のコーポレートサイト" loading="lazy" width="540" height="8328"></div><i class="wbn"></i><i class="wbn"></i></div><figcaption><b>コーポレートサイト</b>電気工事</figcaption></figure><figure class="wk" aria-hidden="true"><div class="wph"><video src="img/works/video/iwaida-lp.mp4" poster="img/works/video/iwaida-lp.webp" muted loop playsinline preload="none" aria-label="足場・建設の採用LPのFV動画"></video><i class="wbn"></i><i class="wbn"></i></div><figcaption><b>採用LP</b>足場・建設</figcaption></figure></div></div>
   <p class="more rv"><a href="cases/">もっと<wbr>制作事例・サンプルを<wbr>見る<i>→</i></a><small>※公開用サンプルはどなたでも<wbr>ご覧いただけます。<wbr>詳細事例集<wbr>（限定公開）の<wbr>閲覧を<wbr>ご希望の<wbr>方は、<wbr>お問い合わせ<wbr>フォームよりご連絡ください。</small></p>
 </div></section>
 
@@ -1501,6 +1509,7 @@ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(layout,120)
 layout();requestAnimationFrame(frame);
 (document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>setTimeout(layout,60));addEventListener('load',()=>setTimeout(layout,60));
 document.querySelectorAll('.fqt button').forEach(b=>b.addEventListener('click',()=>{const c=b.dataset.c;document.querySelectorAll('.fqt button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.qa details').forEach(d=>{const off=!!c&&d.dataset.c!==c;d.classList.toggle('off',off);if(off)d.open=false;else d.classList.add('on')})}));
+{const vs=[...document.querySelectorAll('.wk video')];if(vs.length&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.15});vs.forEach(v=>{v.muted=true;vo.observe(v)})}}
 window.__err=0;addEventListener('error',()=>window.__err++);
 })();
 </script>
