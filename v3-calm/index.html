@@ -1363,7 +1363,7 @@ const ITEMS=[
 ];
 let items=[];document.querySelectorAll('.bg .tt').forEach(t=>{t.innerHTML=[...t.textContent].map((c,i)=>`<i style="--i:${i};--x:${[-90,60,-40,110,-70,80][i%6]}px;--y:${[-150,-190,-120,-170,-210,-140][i%6]}px;--r:${[-40,30,-20,45,-30,25][i%6]}deg">${c}</i>`).join('')});
 function buildMoon(){
-  const R=SP?340:cl(W*.47,520,780),top=SP?Math.max(H*.66,476):H*.56,mx=SP?W/2:W*.67,my=top+R,k=SP?.64:cl(W/1180,.85,1.25);
+  const R=SP?340:cl(W*.47,520,780),top=SP?Math.max(H*.56,430):H*.56,mx=SP?W/2:W*.67,my=top+R,k=SP?.64:cl(W/1180,.85,1.25);
   seed=11;let cr='',cg='';for(let i=0;i<26;i++){const a=(rnd()-.5)*1.9,d=R-(26+rnd()*R*.42),x=Math.sin(a)*d,y=-Math.cos(a)*d,r=8+rnd()*30;cr+=`<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${r.toFixed(0)}" ry="${(r*.82).toFixed(0)}" transform="rotate(${(a*57.3).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})"/>`}
   let gc='';for(let i=0;i<7;i++){const a=(i-3)*.24;gc+=`<circle class="gc" data-m="${(.8+rnd()*.5).toFixed(2)}" cx="${(Math.sin(a)*R).toFixed(0)}" cy="${(-Math.cos(a)*R).toFixed(0)}" r="0"/>`}
   const mr=$('#mrot');mr.style.left=mx+'px';mr.style.top=my+'px';
