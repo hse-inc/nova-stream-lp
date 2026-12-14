@@ -1103,8 +1103,8 @@ const cards=[];
 
 /* ── 粒（炎・砂・きらめき） ── */
 const fx=$('#fx'),fc=fx.getContext('2d'),sky=$('#sky'),sc=sky.getContext('2d');let PT=[],RG=[],STARS=[];
-function emit(x,y,a,pw,n,ty='f',sz=1){for(let i=0;i<n&&PT.length<900;i++){const d=a+(rnd()-.5)*(ty=='f'?.55:ty=='b'?T2:1.6),v=(ty=='b'?150+rnd()*950:160+rnd()*380)*pw;PT.push({x:x+(rnd()-.5)*8*sz,y:y+(rnd()-.5)*8*sz,vx:Math.cos(d)*v,vy:Math.sin(d)*v,l:0,m:(ty=='b'?.5+rnd()*.9:ty=='d'?.6+rnd()*.7:ty=='s'?.7+rnd()*.9:.3+rnd()*.5),s:(ty=='s'?2+rnd()*3:7+rnd()*13)*sz,t:ty})}}
-function boom(x,y,pw=1){emit(x,y,0,pw*.6,Math.round(70*pw),'b',1.1*pw);RG.push({x,y,l:0,m:1.1,r:40*pw});warp=.35*pw;shake=.25*pw;const f=$('#flash');f.style.setProperty('--fx',x+'px');f.style.setProperty('--fy',y+'px');f.animate([{opacity:.3*pw},{opacity:0}],{duration:1100,easing:'ease-out'})}
+function emit(x,y,a,pw,n,ty='f',sz=1){n=Math.round(n*(ty=='f'?.7:.5));for(let i=0;i<n&&PT.length<900;i++){const d=a+(rnd()-.5)*(ty=='f'?.55:ty=='b'?T2:1.6),v=(ty=='b'?150+rnd()*950:160+rnd()*380)*pw;PT.push({x:x+(rnd()-.5)*8*sz,y:y+(rnd()-.5)*8*sz,vx:Math.cos(d)*v,vy:Math.sin(d)*v,l:0,m:(ty=='b'?.5+rnd()*.9:ty=='d'?.6+rnd()*.7:ty=='s'?.7+rnd()*.9:.3+rnd()*.5),s:(ty=='s'?2+rnd()*3:7+rnd()*13)*sz,t:ty})}}
+function boom(x,y,pw=1){emit(x,y,0,pw*.6,Math.round(70*pw),'b',1.1*pw);RG.push({x,y,l:0,m:.8,r:22*pw});warp=.14*pw;shake=.07*pw;const f=$('#flash');f.style.setProperty('--fx',x+'px');f.style.setProperty('--fy',y+'px');f.animate([{opacity:.1*pw},{opacity:0}],{duration:1100,easing:'ease-out'})}
 function drawFx(dt){fc.clearRect(0,0,W,H);fc.globalCompositeOperation='source-over';
   for(let i=PT.length-1;i>=0;i--){const p=PT[i];p.l+=dt;if(p.l>=p.m){PT.splice(i,1);continue}const k=p.l/p.m;p.x+=p.vx*dt;p.y+=p.vy*dt;const dg=Math.pow(p.t=='b'?.04:.12,dt);p.vx*=dg;p.vy*=dg;
     if(p.t=='d'){fc.globalCompositeOperation='source-over';fc.fillStyle=`rgba(214,218,232,${.5*(1-k)})`;fc.beginPath();fc.arc(p.x,p.y,p.s*(.6+k*1.6),0,T2);fc.fill();fc.globalCompositeOperation='source-over';continue}
@@ -1118,7 +1118,7 @@ function drawSky(sy){sc.clearRect(0,0,W,H);const sl=cl(vel/2600)*46+warp*150;for
 /* ── ロケットを置く ── */
 function put(el,x,y,a,s,thr){el.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${a.toFixed(3)}rad) scale(${s.toFixed(3)})`}
 function show(el){[rkF,rkG,rkS].forEach(e=>e.style.visibility=e===el?'visible':'hidden')}
-function flame(x,y,a,s,thr,dt){if(thr<=.03)return;const n=thr*dt*150;let c=Math.floor(n)+(rnd()<n%1?1:0);emit(x-Math.cos(a)*RW*.5*s,y-Math.sin(a)*RW*.5*s,a+PI,.7+thr*.6,c,'f',s*(.7+thr*.4))}
+function flame(x,y,a,s,thr,dt){if(thr<=.03)return;const n=thr*dt*150;let c=Math.floor(n)+(rnd()<n%1?1:0);emit(x-Math.cos(a)*RW*.5*s,y-Math.sin(a)*RW*.5*s,a+PI,.55+thr*.4,c,'f',s*(.55+thr*.25))}
 
 /* ── FV の軌道 ── */
 function buildFV(){
