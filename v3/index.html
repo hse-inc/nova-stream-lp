@@ -825,6 +825,7 @@ main,#fv{word-break:keep-all;overflow-wrap:anywhere}
 .bf li::before,.af li::before{content:""!important;top:.78em;width:14px;height:3px;border-radius:2px;background:#ff5a4f}
 .af li::before{background:#e0711a}
 @media(max-width:759px){.ln .ill{width:64px;height:56px;flex:none;margin:0}.ln .ill svg{height:44px;margin-bottom:5px}.ln li i{font-size:18px}.sv .mk{width:84px;height:55px;margin-bottom:8px}.cic{padding:20px 18px 22px}.cic .cir{width:70px}.kk>b{font-size:14px}.bf li,.af li{padding-left:22px}}
+@media(min-width:760px){#fb{margin-top:34px}}
 </style>
 </head>
 <body>
@@ -1053,12 +1054,12 @@ function flame(x,y,a,s,thr,dt){if(thr<=.03)return;const n=thr*dt*150;let c=Math.
 /* ── FV の軌道 ── */
 function buildFV(){
   hci.style.transform='';hci.style.opacity=1;const hw=$('#hw'),fb=$('#fb');hw.style.transform='';fb.style.transform='';
+  {const hc=$('.hc');hc.style.top='';if(!SP){const h=hci.getBoundingClientRect().height;hc.style.top=Math.max(96,(innerHeight-h)/2+50)+'px'}}
   const pr=fvp.getBoundingClientRect(),k=$('#kd').getBoundingClientRect(),r=$('#rail').getBoundingClientRect(),l2=$('#l2').getBoundingClientRect();
   const h1r=$('#h1').getBoundingClientRect();
-  const ed=SP?Math.min(W*.36,140,H*.2):Math.min(W*.21,H*.3),cx=W/2,cy=SP?Math.min(H-ed*.42,fb.getBoundingClientRect().bottom-pr.top+ed*.85):H*.63;
-  const rx=SP?W*.43:W*.225,ry=rx*.36,ph=-16*PI/180,th0=.5,cp=Math.cos(ph),sp=Math.sin(ph);
-  const ph0=(SP?55:52)*PI/180,nx=Math.sin(ph0),ny=-Math.cos(ph0),rr=ed*.455+RW*.42,x0=cx+nx*rr,yr=cy+ny*rr,x1=x0+nx*RW*.5,y1=yr+ny*RW*.5;
-  if(!SP){const fr=fb.getBoundingClientRect();fb.style.transform=`translateY(${(H-40-(fr.bottom-pr.top)).toFixed(1)}px)`}
+  const ed=SP?Math.min(W*.36,140,H*.2):Math.min(W*.25,H*.46),cx=W/2,cy=SP?Math.min(H-ed*.42,fb.getBoundingClientRect().bottom-pr.top+ed*.85):H*.63;
+  const ex=SP?cx:Math.max(ed*.42,W*.1),ey=SP?cy:H-ed*.1,rx=SP?W*.43:W*.25,ry=rx*.36,ph=-16*PI/180,th0=.5,cp=Math.cos(ph),sp=Math.sin(ph);
+  const ph0=(SP?55:52)*PI/180,nx=Math.sin(ph0),ny=-Math.cos(ph0),rr=ed*.455+RW*.42,x0=ex+nx*rr,yr=ey+ny*rr,x1=x0+nx*RW*.5,y1=yr+ny*RW*.5;
   F.hy=H*(SP?.42:.47)-((h1r.top+h1r.bottom)/2-pr.top);F.hs=1;
   const ell=t=>[cx+rx*Math.cos(t)*cp-ry*Math.sin(t)*sp,cy+rx*Math.cos(t)*sp+ry*Math.sin(t)*cp];
   const E=ell(th0),e2=ell(th0+.01),tl=Math.hypot(e2[0]-E[0],e2[1]-E[1]),T=[(e2[0]-E[0])/tl,(e2[1]-E[1])/tl];
@@ -1077,13 +1078,13 @@ function buildFV(){
   const mk=a=>a.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1)).join(''),d=mk(P.slice(nC-1));
   for(const i of ['tp','tg'])$('#'+i).setAttribute('d',d);$('#ta').setAttribute('d',mk(P.slice(0,nC)));
   let fd='';for(let i=0;i<=40;i++){const [x,y]=ell(PI*i/40);fd+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}for(const i of ['tf','tf0','tf1'])$('#'+i).setAttribute('d',fd);{let td='';const o=SP?16:26;for(let i=0;i<=40;i++){const [x,y]=ell(PI*(1-i/40));td+=(i?'L':'M')+x.toFixed(1)+' '+(y+o).toFixed(1)}$('#tx').setAttribute('d',td)}
-  const ea=$('#earth');ea.style.width=ea.style.height=ed+'px';ea.style.left=(cx-ed/2)+'px';ea.style.top=(cy-ed/2)+'px';
+  const ea=$('#earth');ea.style.width=ea.style.height=ed+'px';ea.style.left=(ex-ed/2)+'px';ea.style.top=(ey-ed/2)+'px';
   late.style.left=cx+'px';late.style.top=(SP?Math.min(cy+ry+64,H-46):H-92)+'px';
   const lane={x:W-(SP?38:Math.max(96,Math.min(W*.085,150))),y:H*(SP?.44:.32)};
   document.documentElement.style.setProperty('--lx',(W-lane.x)+'px');
   const end=at(Smax);
   const aw=SP?Math.min(W*.4,160):Math.min(W*.2,H*.34);
-  F={at,S0,C,Smax,sA,sB,L1:S0+C,cx,cy,ed,lane,end,yr,hy:F.hy,hs:F.hs,as:{w:aw,x:W-aw*.6}};
+  F={at,S0,C,Smax,sA,sB,L1:S0+C,cx,cy,ex,ey,ed,lane,end,yr,hy:F.hy,hs:F.hs,as:{w:aw,x:SP?W-aw*.6:ex+ed*.72}};
   buildVx(cx,cy,rx);
   {const ce=$('#ceil');seed=7;if(!ce.children.length){let h='';for(let k=0;k<18;k++){const w=8+rnd()*22,hh=8+rnd()*20,pts=[0,1,2].map(j=>`${(rnd()*100).toFixed(0)}% ${(j==0?rnd()*30:j==1?40+rnd()*60:70+rnd()*30).toFixed(0)}%`);h+=`<i style="width:${w.toFixed(0)}px;height:${hh.toFixed(0)}px;clip-path:polygon(${pts.join(',')})"></i>`}ce.innerHTML=h+'<svg id="crk"></svg>'}
     const cr=ce.getBoundingClientRect(),bx=W*(SP?.74:.8),by=cr.top-pr.top;F.B={x:bx,y:by};
@@ -1129,7 +1130,7 @@ function fvFrame(p,dt,pp){
       if(t<.4){const u=t/.4;x=lerp(B.x,ox,u*u);y=lerp(by,oy,u);a=Math.atan2(oy-by,(ox-B.x)*2*u+.001);s=1.04;thr=1.5}
       else{const u=sm((t-.4)/.6);x=F.lane.x;y=lerp(oy,F.lane.y,u);a=PI/2;s=lerp(1.04,1,u);thr=1.2-u*.6}}}
   rkF.style.zIndex=back?3:8;put(rkF,x,y,a,s,thr);show(rkF);
-  const overE=Math.hypot(x-F.cx,y-F.cy)<F.ed*.5;rkF.style.opacity=time<I0+1.85?0:1;if(time>I0+2&&!(back&&overE))flame(x,y,a,s,thr,dt);
+  const overE=Math.hypot(x-F.ex,y-F.ey)<F.ed*.5;rkF.style.opacity=time<I0+1.85?0:1;if(time>I0+2&&!(back&&overE))flame(x,y,a,s,thr,dt);
   if(pp<LAUNCH&&p>=LAUNCH&&p-pp<.2)boom(F.end.x,F.end.y,.6);
   /* 天井：近づくとひびが入り、突き破ると割れて落ちる */
   {const PB=LAUNCH+(1-LAUNCH)*QB,ck=$('#crk');
