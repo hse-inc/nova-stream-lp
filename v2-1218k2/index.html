@@ -1811,6 +1811,24 @@ html{scroll-padding-top:96px;overflow-x:clip}
 }
 @media(max-width:359px){.cm .in.cmb{width:calc(100% - 28px);padding:26px 14px 22px!important}.cm .cmbt .bt{font-size:13.5px;gap:8px;letter-spacing:0}.cm .cmbt .bt.w{padding-left:16px}.cm .cmbt .bt::after{width:32px;height:32px}.cm .cmt h2{font-size:20px}}
 /* ===== v14 END ===== */
+/* ===== v14b 中間 CTA の幅・絵を箱の中へ・ボタン（Octa 12/19） ===== */
+.cm .in.cmb{overflow:hidden;isolation:isolate}
+.cm .in.cmb::after{left:-24px;bottom:-14px;z-index:0}
+.cm .cmf,.cm .cmt,.cm .cmbt{z-index:1}
+.cm .cmbt{gap:14px}
+.cm .cmbt .bt{position:relative;justify-content:center;text-align:center;min-width:0}
+.cm .cmbt .bt:not(.w){color:#fff;padding:15px 64px!important;font-size:16px;letter-spacing:.06em}
+.cm .cmbt .bt:not(.w)::after{position:absolute;right:7px;top:50%;translate:0 -50%;width:38px;height:38px}
+.cm .cmbt .bt.w{background:transparent!important;border:0!important;box-shadow:inset 0 0 0 2px #14102a!important;color:#14102a;padding:15px 28px!important;font-size:15px;letter-spacing:.04em;gap:10px}
+.cm .cmbt .bt.w::after{position:static;width:18px;height:18px;border-radius:0;background-color:transparent;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314102a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7 10l5 5 5-5M5 20h14'/%3E%3C/svg%3E");background-size:contain}
+.cm .cmbt .bt.w:hover{background:#14102a!important;color:#fff}
+.cm .cmbt .bt.w:hover::after{filter:invert(1)}
+@media(min-width:1000px){.cm .in.cmb{grid-template-columns:auto minmax(0,1fr) auto;width:calc(100% - 2*var(--pad));max-width:1120px;column-gap:clamp(32px,3.2vw,48px);padding-left:clamp(36px,3.4vw,52px)!important}.cm .cmbt{width:300px}.cm .cmf{width:clamp(96px,8vw,116px)}}
+@media(max-width:999px){.cm .in.cmb::after{top:40px;bottom:auto;left:-44px;width:150px}}
+@media(max-width:759px){.cm .cmbt .bt:not(.w){padding:14px 56px!important;font-size:15px}.cm .cmbt .bt:not(.w)::after{width:34px;height:34px;right:6px}.cm .cmbt .bt.w{padding:13px 20px!important;font-size:14.5px}.cm .in.cmb::after{top:40px;bottom:auto;left:-44px;width:140px}}
+@media(max-width:359px){.cm .cmbt .bt:not(.w){padding:13px 48px!important;font-size:14px}.cm .cmbt .bt.w{font-size:13.5px;padding:12px 14px!important}}
+/* ===== v14b END ===== */
+
 </style>
 </head>
 <body>
