@@ -5,7 +5,9 @@
 <link rel="preload" as="image" href="img/logo-white.webp">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Nova Stream｜Web 制作の BPO サービス（v3 たたき台）</title>
+<title>Nova Stream｜WEB制作の BPO サービス</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
@@ -38,7 +40,7 @@ main{position:relative;z-index:1}
 #rk{position:fixed;z-index:50;visibility:hidden}
 
 /* ───── FV ───── */
-#fv{height:300vh;position:relative}
+#fv{height:200vh;position:relative}
 .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #fvs{position:absolute;inset:0}
 #fvs svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -151,7 +153,7 @@ h2{font-weight:900;font-size:clamp(32px,4.2vw,62px);line-height:1.28;margin:16px
 .c3 .nt{color:#cdd9ff}
 
 /* ───── 月 ───── */
-#mn{height:640vh;position:relative;z-index:2;margin-top:-48px}
+#mn{height:720vh;position:relative;z-index:2;margin-top:-48px}
 #mnp{border-radius:48px 48px 0 0;background:linear-gradient(#0a1552 0,#173aa8 100%)}
 .msky{position:absolute;inset:0;background:linear-gradient(#1746d8 0,#3f8df2 55%,#ffb37e 100%);opacity:0}
 .mst{position:absolute;inset:0}
@@ -917,6 +919,7 @@ h2 .ch{transform:translateY(.35em);transition:opacity .7s ease-out,transform .9s
 .trv .fm{display:none}
 .rl .yu img{animation-duration:3.4s}
 #ot{display:none}
+#trk,#trf{display:none}/* v4 F7：グルグルの軌道を出さない */
 
 /* ── 12/14 夜 修正 ── */
 .b-2::after{left:44px;top:-14px;bottom:auto;transform:rotate(-135deg)}
@@ -1017,13 +1020,826 @@ h2 .ch{transform:translateY(.35em);transition:opacity .7s ease-out,transform .9s
 /* CV ボタンを大きく（12/14） */
 @media(min-width:760px){.cm .cta2 .bt,.stx .cta2 .bt{font-size:clamp(18px,1.45vw,22px);padding:20px 48px}}
 @media(max-width:759px){.cm .cta2 .bt,.stx .cta2 .bt{font-size:16px;padding:16px 32px}}
+
+/* ===== v4 12/16 吉田さん Figma「ノバスト修正」の反映（F番号＝Figma のメモ） ===== */
+/* F1 ヘッダー：左上ロゴ・右上に2ボタン・追従 */
+.hd{top:0;width:100%;border-radius:0;padding:10px clamp(16px,3vw,40px);background:#fff;box-shadow:0 1px 0 rgba(20,16,42,.12)}
+.hdb{display:flex;gap:10px;align-items:center}
+.hd .bt.s{padding:9px 22px;font-size:14px;box-shadow:none;border:2px solid var(--ac)}
+.hd .bt.s:hover{transform:none;box-shadow:none;opacity:.85}
+.hd .bt.s.w{background:#fff;border-color:#14102a;color:#14102a}
+@media(max-width:759px){.hd{padding:8px 10px 8px 14px}.hdb{gap:6px}.hd .bt.s{padding:6px 10px;font-size:11.5px;border-width:1.5px}.lg img{height:15px}}
+/* F3 FV のタグ：白地にオレンジの文字 */
+.tgl b{color:var(--ac)}
+.tgl b::after{background:#fff}
+.tgl b::before{background:var(--ac);border-color:#fff}
+/* F5 FV の説明文：背景に負けないよう紺の面に載せる */
+#fb .sb{background:#0b0f2a;border-radius:18px;padding:14px 24px 16px;text-shadow:none;box-shadow:0 0 0 2px rgba(255,255,255,.14)}
+@media(max-width:759px){#fb .sb{padding:10px 14px 12px;border-radius:14px}}
+/* F6・F7 FV のコピー：入れ替えは JS（ロケットと連動） */
+.va,.vb{animation:none!important;opacity:0;transition:opacity .7s ease-in,transform .9s cubic-bezier(.5,0,.75,0)}
+.va.hv-on,.vb.hv-on,.va.hv-in,.vb.hv-in{opacity:1;transform:none;transition:none}
+.hv-out{opacity:0!important;transform:translateY(-.7em)}
+.hv-in .hc1{animation:hcin .55s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(var(--i)*55ms)}
+@keyframes hcin{from{opacity:0;filter:blur(8px)}}
+@media(prefers-reduced-motion:reduce){.va{opacity:1}}
+/* F9 セクションタイトルを大きく */
+.kk{font-size:18px}.kk b{font-size:21px;padding:3px 16px}
+@media(max-width:759px){.kk{font-size:15px}.kk>b,.kk b{font-size:17px;padding:2px 13px}}
+/* F10 課題の絵を小さく */
+.wr .drw{padding:44px 0 34px}.wr .dr{width:min(440px,46%)}
+@media(max-width:759px){.wr .drw{padding:16px 0 10px}.wr .dr{width:62%}}
+/* F11 「だから…」の前後の余白を詰める */
+.c2{padding:clamp(110px,13vh,150px) 0 clamp(120px,14vh,170px)}
+@media(max-width:759px){.c2{padding:80px 0 92px}}
+/* F16 「スピード・品質・単価の改善が〜」：横幅 70〜80% を使い、上下の空きをそろえる */
+.so2{max-width:80%;margin:120px auto 0;font-size:clamp(30px,4.1vw,60px)}
+.c3{padding-bottom:120px}
+@media(max-width:759px){.so2{max-width:none;margin-top:72px;font-size:min(7.6vw,31px)}.c3{padding-bottom:72px}}
+/* F18 サービス概要のリード：1文目の長さを最大幅にして、2文目からは自動の改行 */
+@media(min-width:760px){.ld4{width:min-content;max-width:100%;margin-left:auto;margin-right:auto}.ld4 .s1{display:inline-block;white-space:nowrap}.ld4 .s1 wbr{display:none}}
+/* F23 対象範囲の注釈 */
+.svn{font-size:13.5px;line-height:1.7;color:#6b6577;margin:-18px auto 30px;font-weight:700}
+@media(max-width:759px){.svn{font-size:12px;margin:-10px auto 20px;text-align:left}}
+/* F24 選ばれる理由 01〜03：少し小さくして下に余白 */
+.bg .tt{font-size:clamp(30px,3.4vw,52px)}.bg p{font-size:17px}
+@media(max-width:759px){.bg .tt{font-size:22px}.bg p{font-size:13.5px;line-height:1.7}}
+/* F26 03 にもあしらい（01 の白い札に合わせ、緑の影） */
+.b3 .tt{background:#fff;border-radius:.42em;padding:.08em .42em .14em;box-shadow:.05em .07em 0 #1e9a25}
+/* F29 導入事例の右カラム：ラベルを1行目、見出しを2行目に */
+.sth{display:block}.sth b{display:inline-block;margin-bottom:6px}.sth strong{display:block;min-width:0}
+/* F30 月間制作規模：導入前 → ↓ → 導入後 の縦並び */
+dd.mvs{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+/* F25 「進行の管理」の札は塔の左側へ出す（右端で切れないように） */
+.iw.lbl-l .sg{transform:translateX(-88%)}
+dd.mvs i{font-style:normal;font-weight:900;color:#e0660a;line-height:1.2;padding-left:2.6em}
+/* ===== v5 START ===== */
+/* ===== v5 12/18 見直し：吉田さんの「スタイリッシュに・リッチに・AI 感を抜く」を SPINOVA コーポレートの語彙（角に付くタブ・丸い矢印のボタン・筆の帯・星）へ寄せる ===== */
+/* ── ボタン（F2・F17・F33）：立体の影をやめ、丸い矢印を持つピルに ── */
+.bt{padding:9px 9px 9px 30px;gap:18px;box-shadow:none!important;justify-content:space-between;transition:background .25s,color .25s}
+.bt::after{content:"";flex:none;width:2.7em;height:2.7em;border-radius:50%;background:#14102a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E") center/42% no-repeat;transition:transform .35s cubic-bezier(.2,1.5,.4,1)}
+.bt:hover{transform:none}
+.bt:hover::after{transform:rotate(-45deg) scale(1.08)}
+.bt.w{background:#fff;color:#14102a;box-shadow:inset 0 0 0 2px #14102a!important}
+.bt.w::after{background-color:var(--ac)}
+.bt.dl::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v12M6 11l6 6 6-6M5 21h14'/%3E%3C/svg%3E")}
+.bt.dl:hover::after{transform:translateY(3px) scale(1.08)}
+@media(min-width:760px){.cm .cta2 .bt,.stx .cta2 .bt{padding:11px 11px 11px 40px;gap:26px}}
+@media(max-width:759px){.bt{padding:8px 8px 8px 22px;gap:12px}.cm .cta2 .bt,.stx .cta2 .bt{padding:9px 9px 9px 26px}}
+/* ── ヘッダー（F1）：帯をやめ、左上にロゴのタブ・右上に2ボタンの箱を角に付ける ── */
+.hd{left:0;top:0;transform:none;width:100%;padding:0;background:none;box-shadow:none;border-radius:0;align-items:flex-start;pointer-events:none}
+.hd .lg{background:#fff;padding:17px 30px 17px 28px;border-radius:0 0 26px 0;line-height:1;box-shadow:0 0 0 1px rgba(20,16,42,.06)}
+.hd .lg img{height:22px;width:auto}
+.hdb{background:#14102a;padding:10px 12px 10px 14px;border-radius:0 0 0 26px;gap:8px;pointer-events:auto}
+.hd .bt.s{border:0;padding:6px 6px 6px 20px;font-size:14px;gap:12px}
+.hd .bt.s.w{box-shadow:none!important;background:#fff}
+.hd .bt.s:hover{opacity:1}
+@media(max-width:759px){.hd .lg{padding:12px 16px 12px 14px;border-radius:0 0 18px 0}.hd .lg img{height:15px}.hdb{padding:7px 8px 7px 9px;border-radius:0 0 0 18px;gap:5px}.hd .bt.s{padding:7px 11px;font-size:11.5px}.hd .bt.s::after{display:none}}
+/* ── FV（F4・F5）：対象の語を読める札に／説明の箱は軽く ── */
+.tgl span{background:rgba(11,15,42,.9);border-radius:999px;padding:5px 16px;text-shadow:none;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+#fb .sb{background:rgba(11,15,42,.86);box-shadow:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+/* FV のコピー：上へ抜けて消える（F7） */
+.va,.vb{transition:opacity .42s ease-in,transform .5s cubic-bezier(.5,0,.9,.4)}
+.hv-out{transform:translateY(-.55em)}
+/* ── セクションの札（F9）：番号を大きな数字に、札を見出し級に ── */
+.kk{font-family:var(--jp);font-weight:900;font-size:clamp(20px,1.75vw,27px);letter-spacing:.14em;gap:18px}
+.kk b,.kk>b{font-family:var(--en);font-weight:900;font-size:clamp(54px,5.2vw,88px);line-height:.9;letter-spacing:0;padding:0;background:none!important;color:var(--ac)}
+.c3 .kk b{color:#ffd23f}
+@media(max-width:759px){.kk{font-size:17px;gap:12px}.kk b,.kk>b{font-size:46px;padding:0}}
+/* ── 背景のあしらい（F8・F11）：FV の渦と同じ「回る帯」を各面の端に、星を少し ── */
+.dcw{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;z-index:0}
+.bd>.in,.xs>.in{z-index:1}
+.dc{position:absolute;width:var(--s,640px);height:var(--s,640px);margin:calc(var(--s,640px)/-2);animation:dcr 90s linear infinite}
+.dc.r{animation-direction:reverse;animation-duration:120s}
+@keyframes dcr{to{transform:rotate(360deg)}}
+.dc.tr{left:100%;top:90px}.dc.tl{left:0;top:110px}.dc.bl{left:0;top:calc(100% - 150px)}.dc.br{left:100%;top:calc(100% - 130px)}.dc.ml{left:-30px;top:38%}.dc.mr{left:calc(100% + 30px);top:60%}
+.sp4{position:absolute;width:var(--z);height:var(--z);background:var(--c);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:tw 2.4s ease-in-out infinite}
+@media(max-width:759px){.dc{--s:300px}.dc.tr{top:40px}.dc.tl{top:50px}.dc.bl{top:calc(100% - 60px)}.dc.br{top:calc(100% - 50px)}.dc.ml,.dc.mr{display:none}.sp4{scale:.7}}
+@media(prefers-reduced-motion:reduce){.dc,.sp4{animation:none}}
+/* ── 課題（F10）：PC は左に課題・右に「じゃあ、どうする？」 ── */
+@media(min-width:1000px){
+  .c1g{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center;max-width:1180px;margin:64px auto 0}
+  .c1g .wr{margin:0;max-width:none}.c1g .wr .dr{width:min(480px,58%)}.c1g .wr .drw{padding:56px 0 44px}
+  .c1g .bb{font-size:clamp(15px,1.3vw,19px);padding:12px 20px 13px}
+  .c1g .ask{margin:0;font-size:clamp(28px,3vw,46px);display:flex;flex-direction:column;align-items:center;gap:34px}
+  .c1g .ask .askr{margin:0;order:2;width:clamp(120px,11vw,160px)}
+  .c1g .ask::after{display:none}
+  .c1g .ask span::before{left:50%!important;top:100%!important;margin:0 0 0 -15px!important;border-width:26px 15px 0 15px!important;border-color:#14102a transparent transparent transparent!important}
+  .c1g .ask span::after{left:50%!important;top:100%!important;margin:-5px 0 0 -9.5px!important;border-width:19px 9.5px 0 9.5px!important;border-color:#fff transparent transparent transparent!important}
+}
+/* ── だから（F11）：空きを詰め、宇宙飛行士を見出しの横へ ── */
+.c2{padding:clamp(96px,11vh,128px) 0 clamp(104px,12vh,140px)}
+.so .n:last-of-type{background:linear-gradient(transparent 84%,#fff 84% 95%,transparent 95%)}
+@media(min-width:1000px){.c2 .fr{position:absolute;right:max(1%,calc(50% - 590px));bottom:-34px;margin:0;width:min(15vw,200px)}}
+@media(max-width:759px){.c2{padding:76px 0 84px}}
+/* ── 解決（F12・F15）：見出しは2行／As-Is・To-Be は枠と影をやめ、面と余白で分ける ── */
+@media(min-width:760px){.c3 h2{font-size:clamp(28px,3.9vw,58px);white-space:nowrap}}
+.bf,.af{background:none;box-shadow:none;padding:0;border-radius:0;color:#fff}
+.bl{margin-bottom:18px;font-size:clamp(18px,1.7vw,25px)}
+.bl b{font-size:14px;padding:7px 20px}
+.af .bl b{background:#ffd23f}
+.ba .sc{border-radius:32px}
+.bf .sc{opacity:.94}
+.af .sc{box-shadow:0 0 0 6px #ffd23f,0 26px 60px -18px rgba(8,12,40,.55)}
+.bf ul,.af ul{margin-top:22px;gap:0}
+.bf li,.af li{padding:13px 0 13px 36px;border-bottom:1.5px dashed rgba(255,255,255,.28)}
+.bf li::before,.af li::before{top:calc(13px + .18em)}
+.bf li{opacity:.82}
+.af li::before{background:#ffd23f;color:#14102a}
+/* ── 流れ 01〜04（F19・F20）：枠と影をやめ、番号のタブ・文に合う絵・太字にマーカー ── */
+.ln li{border:0;box-shadow:none;border-radius:26px;padding:16px 16px 24px;align-items:stretch;text-align:center;gap:16px;background:#fff!important}
+.ln li i{right:auto;left:0;top:0;z-index:2;background:#14102a;color:#fff;font-size:17px;line-height:1;padding:11px 16px 10px 15px;border-radius:26px 0 18px 0;letter-spacing:.02em}
+.ln .ill{display:block;width:auto;height:auto;background:#f3ecdb;border-radius:16px;padding:16px 8px 12px;margin:0}
+.ln .ill svg.art2{width:100%;height:auto;max-height:132px;margin:0 auto}
+.ln b{font-size:clamp(14.5px,1.22vw,17px);line-height:1.7}
+.ln mark{background:linear-gradient(transparent 58%,#ffd23f 58% 94%,transparent 94%);color:inherit;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .1em}
+@media(max-width:759px){.ln li{flex-direction:row;align-items:center;text-align:left;padding:12px 14px 12px 12px;gap:14px;border-radius:20px}.ln li i{position:absolute;order:0;font-size:12px;padding:6px 10px 6px 9px;border-radius:20px 0 12px 0;min-width:0}.ln .ill{flex:none;width:112px;padding:10px 4px 6px;border-radius:12px}.ln b{font-size:14px;line-height:1.65}}
+/* ── 貴社＋Nova Stream（F21）：タグは塗りの札・「＋」は切り抜き ── */
+.rl li{border:0;background:rgba(255,255,255,.16);padding:6px 16px;font-size:14.5px;white-space:nowrap}
+.rl .nv li{background:rgba(20,16,42,.12)}
+.rl ul{max-width:74%}
+.rl .pl{border:0;box-shadow:0 0 0 12px #f6f1e4;background:#14102a;color:#fff}
+/* ── 対象範囲：枠と影をやめる ── */
+.sv>div{border:0;box-shadow:none}
+.svn{color:#4a4458}
+/* ── リードの折り返し ── */
+.ld4{text-wrap:balance}
+/* ── 制作実績の一部（F31）：PC は3件を止めて並べる ── */
+.wsc img.st1{width:100%;height:100%;object-fit:cover;object-position:top;animation:none!important}
+@media(min-width:760px){.wkt{animation:none;width:auto;justify-content:center;gap:clamp(36px,5vw,72px)}.wk.dup{display:none}.wk:nth-child(2){--ph:500px}}
+/* ── 事例集へ誘う帯（F32） ── */
+.more{margin-top:64px;gap:18px}
+.more a.mrb{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:0;width:min(1040px,100%);padding:0;background:#14102a;color:#fff;border-radius:40px;box-shadow:none;overflow:hidden;text-align:left;transition:none;min-height:236px}
+.more a.mrb:hover{transform:none}
+.mrl{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:38px 0 40px 48px}
+.mrl img{height:30px;width:auto}
+.mrl small{font-size:12.5px;font-weight:800;letter-spacing:.14em;opacity:.7;max-width:none}
+.mrl b{font-weight:900;font-size:clamp(21px,2.2vw,31px);line-height:1.45;margin-top:14px}
+.mrp{position:relative;align-self:stretch}
+.mrp img{position:absolute;width:62%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:12px;box-shadow:0 14px 30px rgba(0,0,0,.45);transition:transform .5s cubic-bezier(.2,1,.3,1)}
+.mrp img:nth-child(1){left:-4%;top:34%;rotate:-7deg}
+.mrp img:nth-child(2){left:22%;top:14%;rotate:3deg;z-index:1}
+.mrp img:nth-child(3){left:50%;top:44%;rotate:9deg}
+.mrb:hover .mrp img:nth-child(1){transform:translate(-8px,-10px)}.mrb:hover .mrp img:nth-child(2){transform:translateY(-14px)}.mrb:hover .mrp img:nth-child(3){transform:translate(8px,-10px)}
+.more a.mrb>i{position:absolute;right:26px;bottom:24px;z-index:2;width:68px;height:68px;border-radius:50%;background:var(--ac) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314102a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E") center/40% no-repeat;transition:transform .35s cubic-bezier(.2,1.5,.4,1)}
+.mrb:hover>i{transform:rotate(-45deg) scale(1.08)}
+@media(max-width:759px){.more{margin-top:44px}.more a.mrb{grid-template-columns:1fr;border-radius:28px;min-height:0}.mrp{height:150px;order:-1}.mrp img{width:54%}.mrp img:nth-child(1){left:-6%;top:26%}.mrp img:nth-child(2){left:23%;top:12%}.mrp img:nth-child(3){left:52%;top:30%}.mrl{padding:14px 84px 26px 24px}.mrl img{height:22px}.mrl b{font-size:18px;margin-top:8px}.more a.mrb>i{width:52px;height:52px;right:18px;bottom:22px}}
+/* 調整 */
+@media(min-width:1000px){.c2 .fr{right:max(0%,calc(50% - 650px))}}
+.rl li{font-size:13.5px;padding:5px 13px}
+@media(min-width:760px){.more a.mrb{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+.mrl{min-width:0}.mrl b{white-space:normal;word-break:keep-all}
+@media(min-width:760px){.mrp img:nth-child(1){left:6%}.mrp img:nth-child(2){left:30%}.mrp img:nth-child(3){left:56%}}
+
+@media(max-width:759px){.dc{--s:210px}.dc.tr,.dc.tl{top:0}.mrl small{letter-spacing:.08em;font-size:11px}.ln b{word-break:normal;overflow-wrap:anywhere}}
+/* ── 12/18 2回目：メモを読み直して合わせる ── */
+/* F7 コピーは左から順に消える */
+.va,.vb{transition:none}
+.hv-out{opacity:1!important;transform:none!important}
+.hv-out .hc1{animation:hcout .36s ease-in forwards;animation-delay:calc(var(--i)*36ms)}
+@keyframes hcout{to{opacity:0;filter:blur(6px);translate:0 -.22em}}
+/* F13・F14 課題3つ・改善3つに、それぞれ絵 */
+.iv{display:grid;gap:14px;margin:0;padding:0}
+.bf .iv li,.af .iv li{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);align-items:center;gap:clamp(14px,1.6vw,24px);padding:0;border:0;opacity:1;font-weight:900;font-size:clamp(15px,1.35vw,19px);line-height:1.6}
+.bf .iv li::before,.af .iv li::before{display:none}
+.ivi{position:relative;display:block;border-radius:22px;background:#dfe5f7;overflow:hidden}
+.af .ivi{background:#fff;box-shadow:0 0 0 4px #ffd23f}
+.iis{display:block;width:100%;height:auto;font-family:var(--jp)}
+.ivt{position:relative;display:block;padding-left:34px;text-align:left}
+.ivt::before{position:absolute;left:0;top:.18em;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:14px;line-height:1;font-weight:900}
+.bf .ivt::before{content:"×";background:#ff5a4f;color:#fff}
+.af .ivt::before{content:"✓";background:#ffd23f;color:#14102a}
+.bf .ivt{opacity:.9}
+@media(max-width:759px){.bf .iv li,.af .iv li{grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:12px;font-size:14px}.ivi{border-radius:16px}.ivt{padding-left:26px}.ivt::before{width:19px;height:19px;font-size:11px}.iv{gap:10px}}
+.bf ul.iv,.af ul.iv{gap:18px;margin-top:22px}
+.c3 .dc.mr{translate:52% 0}
+@media(max-width:759px){.bf ul.iv,.af ul.iv{gap:10px;margin-top:14px}}
+/* ── 12/18 3回目：りょうさんの指摘 ── */
+/* FV：止めずに、文字もロケットも一緒に次へ流れる */
+#fv{height:100vh;height:100svh}
+/* ヘッダー：FV はロゴだけ。スクロールすると白ベタの帯＋2ボタン */
+.hd{align-items:center;transition:background-color .3s,box-shadow .3s}
+.hd .lg{box-shadow:none}
+.hdb{background:none;border-radius:0;padding:10px 20px 10px 0;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .3s,transform .3s,visibility .3s}
+.hd.hon{background:#fff;box-shadow:0 1px 0 rgba(20,16,42,.1);pointer-events:auto}
+.hd.hon .lg{border-radius:0}
+.hd.hon .hdb{opacity:1;visibility:visible;transform:none}
+.hd .bt.s.w{box-shadow:inset 0 0 0 1.5px #14102a!important}
+@media(max-width:759px){.hdb{padding:7px 10px 7px 0}}
+/* FV のタグ：文字と札の傾きをそろえ、字間を広げて細めに */
+.tgl b{filter:none;font-weight:700;letter-spacing:.09em;line-height:1.3;padding:9px 24px 9px 36px!important;display:inline-flex;align-items:center}
+.tgl b::after{box-shadow:none}
+.tgl b::before{margin-top:-4px}
+@media(max-width:759px){.tgl b{padding:6px 16px 6px 26px!important;letter-spacing:.06em}.tgl b::before{margin-top:-3px}}
+/* F21 タグ：白地にオレンジの文字 */
+.rl li,.rl .nv li{background:#fff;color:#e8620a;font-weight:900}
+/* F31 制作実績：スクロールさせず、枠に収める */
+.wsc img{width:100%!important;height:100%!important;object-fit:cover;object-position:top;animation:none!important;transform:none!important}
+/* As-Is / To-Be：課題ごとに線でつなぐ・文字は絵の下 */
+.pq{max-width:780px;margin:56px auto 0;display:grid;gap:clamp(22px,3vw,38px);color:#fff}
+.pqh,.pqr{display:grid;grid-template-columns:minmax(0,1fr) clamp(34px,9vw,96px) minmax(0,1fr);align-items:center;gap:clamp(6px,1.2vw,14px)}
+.pqh .bl{margin:0;justify-content:center;text-align:center}
+.pqh .bl.tb b{background:#ffd23f}
+.pqc{display:grid;gap:14px;align-content:start;height:100%}
+.pqc .ivi{border-radius:22px}
+.pqc.b .ivi{background:#fff;box-shadow:0 0 0 4px #ffd23f}
+.pqc .ivt{margin:0;padding:0;text-align:center;font-weight:900;font-size:clamp(14px,1.3vw,18px);line-height:1.6}
+.pqc .ivt::before{position:static;display:inline-grid;vertical-align:-.28em;margin-right:8px}
+.pqc.a .ivt::before{content:"×";background:#ff5a4f;color:#fff}
+.pqc.b .ivt::before{content:"✓";background:#ffd23f;color:#14102a}
+.pqc.a .ivt{opacity:.92}
+.pqa{align-self:start;padding-top:calc((100% / 90 * 28) * 0 + clamp(34px,9vw,96px) * 0);display:grid;place-items:center;aspect-ratio:auto}
+.pqa svg{width:100%;height:auto;overflow:visible}
+.pqa .l{animation:pqd 1s linear infinite}
+@keyframes pqd{to{stroke-dashoffset:-13}}
+.pqr{align-items:start}
+@media(max-width:759px){.pq{margin-top:34px;gap:22px}.pqc{gap:9px}.pqc .ivi{border-radius:14px}.pqc.b .ivi{box-shadow:0 0 0 3px #ffd23f}.pqc .ivt{font-size:12.5px;line-height:1.55}.pqc .ivt::before{display:grid;margin:0 auto 4px}.pqh .bl{font-size:14px;flex-direction:column;gap:6px}}
+@media(prefers-reduced-motion:reduce){.pqa .l{animation:none}}
+.pqh .bl.as b{background:#ff5a4f;color:#fff}
+.pqc .ivt{text-wrap:balance}
+/* F10 課題→「じゃあ、どうする？」へ視線を運ぶ矢印（PC） */
+.zar{display:none}
+@media(min-width:1000px){.c1g{position:relative}.zar{display:block;position:absolute;left:58%;top:6%;width:clamp(120px,12vw,180px);height:auto;overflow:visible;pointer-events:none;z-index:3}
+.zar .l{stroke-dasharray:3 13;animation:zard 1s linear infinite}.zar g{transform-box:fill-box;transform-origin:center;animation:zarb 1.4s ease-in-out infinite}}
+@keyframes zard{to{stroke-dashoffset:-16}}@keyframes zarb{50%{translate:8px -3px}}
+@media(prefers-reduced-motion:reduce){.zar .l,.zar g{animation:none}}
+/* ── 12/18 4回目：案の反映（基準は SPINOVA コーポレート） ── */
+/* ① FV のリード：箱をやめ、文字の後ろだけ自然に暗くする */
+#fb .sb{background:radial-gradient(closest-side,rgba(5,8,26,.92) 58%,rgba(5,8,26,0));border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:26px clamp(40px,7vw,96px) 30px}
+@media(max-width:759px){#fb .sb{padding:18px 22px 22px}}
+/* ② 見出し：大きな英字＋小さな日本語ラベル／飾りは筆の線 */
+.kk{display:flex;flex-direction:column;align-items:center;gap:6px;letter-spacing:.1em;font-size:clamp(14px,1.15vw,17px)}
+.kk .ken{font-family:var(--en);font-weight:900;font-size:clamp(44px,6.4vw,104px);line-height:1;letter-spacing:.01em;color:inherit}
+.kk .kjp{display:inline-flex;align-items:center;gap:10px}
+.kk .kjp::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ac)}
+.kk b,.kk>b,.kk .kjp b{font-size:1.15em!important;line-height:1;color:var(--ac)}
+.c3 .kk .kjp b{color:#ffd23f}.c3 .kk .kjp::before{background:#ffd23f}
+.stx .kk,.mtx .kk{align-items:flex-start}
+.sp4{display:none!important}
+.dcw .bs{position:absolute;width:clamp(170px,23vw,360px);height:auto;overflow:visible}
+.dcw .bs.a{left:-3%;top:clamp(70px,9vh,120px);rotate:-18deg}
+.dcw .bs.b{right:-4%;bottom:clamp(50px,8vh,110px);rotate:162deg}
+.dcw.stw{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.dcw.stw .bs.a{left:auto;right:2%;top:6%;rotate:-24deg;width:clamp(150px,18vw,280px)}
+.dcw.stw .bs.b{right:auto;left:-3%;bottom:4%;rotate:170deg;width:clamp(150px,18vw,280px)}
+.dcw.stw .sta{position:absolute;left:38%;bottom:7%;width:clamp(70px,7vw,110px);height:auto}
+@media(max-width:759px){.dcw .bs{width:150px}.dcw .bs.a{top:54px;left:-12%}.dcw .bs.b{right:-12%;bottom:30px}.dcw.stw .sta{display:none}.kk .ken{font-size:44px}}
+/* ④ 中間 CTA：見出し＋2枚のカード＋絵3点 */
+.cm .cpl,.cm .cms,.cm .shs,.cm .lp{display:none!important}
+.cm{padding:clamp(96px,12vh,140px) 0 clamp(110px,14vh,160px)}
+.cm .cta2{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:min(760px,100%);margin:0 auto}
+.cm .cta2 .bt{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;border-radius:22px;padding:26px 28px 30px!important;min-height:clamp(150px,15vw,190px);font-size:clamp(19px,1.9vw,26px);line-height:1.4;gap:8px!important;white-space:normal}
+.cm .cta2 .bt::before{content:"CONTACT";font-family:var(--en);font-weight:900;font-size:12.5px;letter-spacing:.18em;opacity:.75}
+.cm .cta2 .bt.dl::before{content:"DOWNLOAD"}
+.cm .cta2 .bt::after{position:absolute;right:20px;bottom:20px;width:52px;height:52px}
+.cm .cfa.a1{left:max(2%,calc(50% - 620px));bottom:9%;top:auto;right:auto;width:clamp(96px,11vw,170px)}
+.cm .cfa.a2{right:max(2%,calc(50% - 630px));top:12%;bottom:auto;left:auto;width:clamp(90px,10vw,150px)}
+.cm .cfa.a3{right:max(4%,calc(50% - 560px));bottom:8%;width:clamp(80px,9vw,140px);rotate:-28deg}
+@media(max-width:759px){.cm{padding:70px 0 96px}.cm .cta2{grid-template-columns:1fr;gap:12px}.cm .cta2 .bt{min-height:0;padding:20px 76px 22px 22px!important;font-size:18px}.cm .cta2 .bt::after{width:44px;height:44px;right:16px;bottom:50%;translate:0 50%}.cm .cfa.a1{width:76px;left:2%;bottom:1%}.cm .cfa.a2{width:70px;right:3%;top:3%}.cm .cfa.a3{width:70px;right:6%;bottom:2%}}
+/* 見出し横のロケットは英字に重ねない */
+.krk.k1{right:auto;left:calc(50% + clamp(120px,17vw,270px));bottom:auto;top:10px}
+@media(max-width:759px){.krk.k1{left:auto;right:6px;top:0}}
+/* 最後の CTA：英字は折らず、飾りは文字の列の外へ */
+.stx .kk .ken,.mtx .kk .ken{font-size:clamp(38px,4.4vw,70px);white-space:nowrap}
+.dcw.stw{overflow:visible}
+.dcw.stw .bs.a{right:auto;left:104%;top:-16%;rotate:-20deg}
+.dcw.stw .bs.b{left:70%;right:auto;bottom:-26%;rotate:168deg}
+.dcw.stw .sta{left:108%;bottom:-20%}
+@media(max-width:759px){.dcw.stw .bs.a{left:62%;top:-30px;width:130px}.dcw.stw .bs.b{display:none}}
+.krk.k1{left:calc(50% + 16.5vw);top:6px}
+@media(max-width:759px){.krk.k1{left:calc(50% + 108px);right:auto;top:2px}}
+.c1 .krk.k1,.c1 .kk .pad,.c1 .kk+.pad{display:none!important}
+.c1 .kk::after,.c1 .kk::before{display:none!important}
+#fl .kk::after{display:none!important}
+/* 選ばれる理由：選ばれていない項目も読める濃さに（採点 5） */
+.ms li{opacity:.66}.ms li.dn{opacity:.8}.ms li.on{opacity:1}
+/* FV：高さの低い PC 画面でもボタンまで収める（採点 7） */
+@media(min-width:760px) and (max-height:740px){.hci{zoom:.84}}
+@media(min-width:760px) and (max-height:660px){.hci{zoom:.74}}
+@media(min-width:760px) and (max-height:590px){.hci{zoom:.64}}
+
+/* ===== v5 END ===== */
+/* ===== v6 提案4件 START ===== */
+/* 12/18 りょうさん承認の提案4件（見出しの位置・As-Is/To-Be の強弱・角丸と白い輪・ボタンの主従）。この層を消せば v5 の見た目に戻る */
+/* ── 1. 見出しの位置：課題・サービス概要は左、中間の相談は PC で左右に分ける、導入事例は右。解決・FAQ は中央のまま ── */
+#fl .c1 .ctr .kk,#fl .c4 .ctr .kk{margin-left:0;margin-right:auto;align-items:flex-start}
+.c1 .ctr h2,.c4 .ctr h2{text-align:left}
+.c1 .ctr .ld,.c4 .ctr .ld{margin-left:0;margin-right:auto;text-align:left}
+.c4 .ld4{text-wrap:pretty}
+.c1 .dcw .bs.a,.c4 .dcw .bs.a{left:auto;right:-3%;scale:-1 1}
+@media(max-width:759px){.c1 .dcw .bs.a,.c4 .dcw .bs.a{right:-16%;top:6px;width:130px}}
+#cs .ctr>.kk{margin-left:auto;margin-right:0;align-items:flex-end;text-align:right}
+@media(min-width:1000px){
+  .cm .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);column-gap:clamp(40px,5vw,88px);align-items:center;max-width:1240px}
+  #fl .cm .ctr .kk{grid-column:1;grid-row:1;margin:0;align-items:flex-start;align-self:end}
+  .cm .ctr h2{grid-column:1;grid-row:2;text-align:left;margin:18px 0 0;align-self:start}
+  .cm .cta2{grid-column:2;grid-row:1/3;width:100%;margin:0}
+  .cm .ctr .kk{text-align:left}
+  .cm .kk .ken{font-size:clamp(48px,5.4vw,86px);white-space:nowrap}
+  .cm{padding-bottom:clamp(170px,20vh,210px)}
+  .cm .cfa.a1{left:calc(50% + 40px);right:auto;top:calc(100% + 28px);bottom:auto;width:clamp(80px,7vw,112px)}
+  .cm .cfa.a2{top:-8%}
+  .cm .cfa.a3{right:max(3%,calc(50% - 600px));top:calc(100% + 18px);bottom:auto}
+}
+/* ── 2. As-Is・To-Be の3行：To-Be を主（広く・大きく・濃く）、As-Is を従（狭く・小さく・彩度を落とす） ── */
+.pq{max-width:860px}
+.pqh,.pqr{grid-template-columns:minmax(0,.78fr) clamp(30px,7vw,80px) minmax(0,1.22fr)}
+.pqh .bl.as{font-size:clamp(13px,1.15vw,16px);opacity:.78}
+.pqh .bl.as b{font-size:11.5px;padding:5px 14px}
+.pqh .bl.tb{font-size:clamp(17px,1.5vw,22px)}@media(min-width:760px){.pqh .bl.tb{white-space:nowrap}}
+.pqh .bl.tb b{font-size:15px;padding:8px 22px}
+.pqc.a .ivi{filter:saturate(.3);opacity:.8}
+.pqc.a .ivt{font-size:clamp(12.5px,1.05vw,15px);font-weight:700;opacity:.8}
+.pqc.b .ivt{font-size:clamp(15.5px,1.55vw,21px)}
+@media(max-width:759px){.pqh .bl.as{font-size:12px}.pqh .bl.as b{font-size:10.5px;padding:4px 10px}.pqh .bl.tb{font-size:15px}.pqh .bl.tb b{font-size:12px;padding:5px 14px}.pqc.a .ivt{font-size:11.5px}.pqc.b .ivt{font-size:13.5px}}
+/* ── 3. 角丸と白い輪を減らす：セクションの上端は角なし、カード・札・画像は小さな角丸。白・生成りの輪は外す ── */
+.bd,.xs,#mnp,#st,#st .pin{border-radius:0}
+.hd .lg{border-radius:0 0 10px 0}
+.tgl span{box-shadow:none}
+.wr .drw{border-radius:10px}
+.bb{border-radius:8px}
+.ask span{border-radius:14px}
+.pqc .ivi{border-radius:6px}
+.pqc.b .ivi{box-shadow:0 0 0 3px #ffd23f}
+.ln li{border-radius:8px}
+.ln li i{border-radius:8px 0 8px 0}
+.ln .ill{border-radius:4px}
+.rl>div{border-radius:10px}
+.rl .pl{box-shadow:none}
+.sv>div{border-radius:8px}
+.chip{border-radius:6px}
+.csc{border-radius:12px}
+.cic,.stp,.csq{border-radius:6px}
+.more a.mrb{border-radius:12px}
+.mrp img{border-radius:4px}
+.qa details{border-radius:8px}
+@media(max-width:759px){.hd .lg{border-radius:0 0 8px 0}.pqc.b .ivi{box-shadow:0 0 0 2.5px #ffd23f}.csc{border-radius:10px}.more a.mrb{border-radius:10px}}
+/* ── 4. ボタンの主従：主＝オレンジのピル（そのまま）、従＝面と輪を外した下線つきの文字＋小さな丸（ヘッダー・FV・最後の CTA）。中間の CTA は従のカードを薄い面に ── */
+.cta2 .bt.w,.hd .hdb .bt.s.w{background:none;box-shadow:none!important;border:0;padding-left:4px;padding-right:4px;gap:10px;font-weight:700;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.32em}
+.cta2 .bt.w::after{width:2em;height:2em}
+#fb .cta2 .bt.w,.stx .cta2 .bt.w{flex-direction:row-reverse;justify-content:flex-end;text-align:left}
+#fb .cta2 .bt.w{color:#fff;text-shadow:0 1px 2px rgba(4,6,20,.9)}
+.stx .cta2 .bt.w{color:#14102a;padding-left:4px;padding-right:4px}
+.hd .hdb .bt.s.w{color:#14102a;padding-right:6px}
+.hd .hdb .bt.s.w::after{display:none}
+.cta2 .bt.w:hover{text-decoration-thickness:2.5px}
+.cm .cta2 .bt.w{background:#1f2c69;color:#fff;text-decoration:none;font-weight:900;border-radius:10px;font-size:clamp(16px,1.45vw,20px);padding-left:28px!important}
+.cm .cta2 .bt.w::before{opacity:.6}
+.cm .cta2 .bt.w::after{width:42px;height:42px}
+.cm .cta2 .bt:not(.w){border-radius:10px}
+@media(min-width:1000px){.cm .cta2{grid-template-columns:1.25fr 1fr}}
+@media(max-width:759px){.cta2 .bt.w{padding-left:2px;padding-right:2px}#fb .cta2 .bt:not(.w){white-space:nowrap;flex:none}.cm .cta2 .bt.w{font-size:15.5px;padding-left:22px!important}.cm .cta2 .bt.w::after{width:36px;height:36px}}
+/* ===== v6 END ===== */
+/* ===== v7 採点の直し START ===== */
+/* 12/18 hallmark audit・impeccable polish・ui-ux-pro-max の指摘のうち、りょうさんが選んだ項目（A 読みやすさ・B 操作・C 片付け・D 構成）。この層を消せば v6 の見た目に戻る
+ * Hallmark · scope: refinement（redesign はしない。宇宙の世界観・v6 の4件は保持） · pre-emit critique: P4 H4 E4 S5 R3 V4
+ * contrast: pass (40–41、直した組み合わせ) · mobile: 34 pass / 49 は FAQ の質問文・FV の従ボタンを例外として報告 */
+:root{--ac-ink:#b24f0a;--ac-lg:#d65f12;--rd-ink:#d6382f;--ink:#14102a;--muted-ink:#6b6450;--focus:#ffd23f;--ms-dim:#c3c9e4;--ms-num:#ffb066}
+/* ── A-1 クリーム地のオレンジ文字：大きな英字は 3:1、ラベル・チップ・成果の文字は 4.5:1 ── */
+.c1 .kk .ken,.c4 .kk .ken,#st .kk .ken{color:var(--ac-lg)}
+.c1 .kk .kjp,.c4 .kk .kjp,#st .kk .kjp{color:var(--ac-ink)}
+.c1 .kk .kjp::before,.c4 .kk .kjp::before,#st .kk .kjp::before{background:var(--ac-ink)}
+.acc,.lnh em{color:var(--ac-lg)}
+.rl li,.rl .nv li{color:var(--ac-ink)}
+.cst em,.csl dd b,dd.mvs i,.s3 .sth strong{color:var(--ac-ink)}
+.s3 .sth b{color:var(--ac-ink)!important}
+.csl dt{color:var(--muted-ink)}
+/* ── A-2 As-Is・To-Be の札：To-Be は濃い文字、As-Is は赤を濃く。札は 12px 以上（To-Be を主にする v6 の強弱は保つ） ── */
+.pqh .bl.as b{background:var(--rd-ink);color:#fff;font-size:12px}
+.pqh .bl.tb b{color:var(--ink)}
+@media(max-width:759px){
+  .pqh .bl.as b{font-size:12px;padding:4px 10px}
+  .pqh .bl.tb b{font-size:13.5px}
+  .pqc.a .ivt{font-size:13px}
+  .pqc.b .ivt{font-size:14.5px}
+}
+/* ── A-3 選ばれる理由の一覧：半透明をやめ、色で状態を分ける（未選択も AA） ── */
+.ms li,.ms li.dn,.ms li.on{opacity:1}
+.ms h3{color:var(--ms-dim);text-shadow:0 1px 3px rgba(6,12,50,.55)}
+.ms li.dn h3{color:#e4e7f4}
+.ms li.on h3{color:#fff}
+.ms h3 b{color:var(--ms-num)}
+/* ── A-4 スマホの FV 見出し：文字の後ろだけ放射状に暗く（FV リードと同じ手法） ── */
+@media(max-width:759px){
+  #h1::before{content:"";position:absolute;z-index:-1;inset:-58% -10% -52%;background:radial-gradient(closest-side,rgba(5,8,26,.86) 56%,rgba(5,8,26,0));pointer-events:none}
+}
+/* ── A-5 12px 未満の文字をなくす ── */
+.scr{font-size:12px}
+.chip b{font-size:12px}
+.rb i{font-size:max(.26em,12px)}
+@media(max-width:759px){
+  .hd .bt.s{font-size:12px}
+  .chip{font-size:12px}
+  .sg{font-size:12px}
+  .bg .no{font-size:12px}
+  .ms h3 b{font-size:12px}
+  .more small,.mrb small,.wk small{font-size:12px}
+  .iis text[font-size="13"]{font-size:16px}
+  .wk figcaption b{font-size:12px}
+}
+/* ── B-1 キーボードの輪郭：暗い地は黄、明るい地・オレンジ地は濃紺（どちらも 3:1 以上）。出方は即時 ── */
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px;transition:none}
+.hd a:focus-visible,.c1 a:focus-visible,.c2 a:focus-visible,.c4 a:focus-visible,#cs a:focus-visible,#st a:focus-visible{outline-color:var(--ink)}
+summary:focus-visible{outline-offset:-3px;outline-color:var(--ink)}
+.fqt button:focus-visible{outline-offset:4px}
+::selection{background:var(--focus);color:var(--ink)}
+.bt:active,.fqt button:active{translate:0 1px}
+/* ── B-2 スマホの押せる範囲を 44px に（見た目は変えず、当たり判定だけ広げる） ── */
+@media(max-width:759px){
+  .hd .bt.s,.hd .lg,.fqt button,.fn a{position:relative}
+  .hd .bt.s::before,.hd .lg::after,.fqt button::before,.fn a::before{content:"";position:absolute;left:0;right:0;top:50%;height:44px;min-height:100%;transform:translateY(-50%)}
+  .hd .lg::after{left:0;right:0}
+  .fqt{row-gap:12px}
+  .fn{row-gap:12px}
+}
+/* ── B-3 固定ヘッダーの下にリンク先が隠れないように ── */
+html{scroll-padding-top:96px;overflow-x:clip}
+@media(max-width:759px){html{scroll-padding-top:72px}}
+/* ── C 画像に実寸の比（width/height 属性）を付けたので、高さは CSS の指定がない限り比から出す（読み込み前の場所取りだけ効かせる） ── */
+:where(img[width][height]){height:auto}
+/* ── D-1 見出しの番号（01〜07）だけ外す。英字の大見出し・日本語ラベル・点は残す ── */
+.kk .kjp b,.kk>b{display:none}
+/* ── D-2 選ばれる理由：高さの低い PC 画面で、月の上の絵・札が見出しと一覧に被らないよう絵を小さく ── */
+@media(min-width:760px){#mrot,#big,#beam,#chM{translate:4vw 0}}
+@media(min-width:760px) and (max-height:700px){
+  .mrot .iw{zoom:.68}
+  .mtx h2{font-size:clamp(34px,min(4.8vw,7vh),70px)}
+  #mrot,#big,#beam,#chM{translate:8vw 1.5vh}
+}
+@media(min-width:760px) and (max-height:620px){.mrot .iw{zoom:.6}}
+/* ── 動きを減らす設定の利用者には、残っている動きもまとめて止める（hallmark gate 27） ── */
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* ===== v7 END ===== */
+/* ===== 急ぎ FV 下端 START（りょうさん 12/18） ===== */
+#fl,#fl>.bd.c1{margin-top:0}
+#scr,.scr{display:none!important}
+/* ===== 急ぎ FV 下端 END ===== */
+/* ===== v8 hallmark redesign START ===== */
+/* 12/18 h 版（/v2-1218h/ 予定）。hallmark audit → redesign の手順で、吉田さんの F1〜F33 の範囲内で見せ方を変える。この層を消せば v7（g＋採点の直し）に戻る
+ * Hallmark · scope: single-page redesign（refine 寄り） · genre: playful（宇宙の世界観・SPINOVA コーポレート基準） · pre-emit critique: P4 H4 E4 S5 R4 V4
+ * contrast: pass (40–41) · mobile: pass (34, 49 は FAQ の質問文のみ例外) · 守ったもの：F1 ヘッダー・F3 タグ・F6/F7 FV・F9 見出しを目立たせる・F10 課題の左右・F16 の幅・F18 リード・F20 見出し */
+/* ── 1. 見出しを一段〜二段小さく（本文との比率を整える。F9 のため英字の大見出しは残す） ── */
+.kk .ken,.stx .kk .ken,.mtx .kk .ken{font-size:clamp(40px,4.4vw,66px)}
+@media(min-width:1000px){.cm .kk .ken{font-size:clamp(40px,4.4vw,66px)}}
+@media(min-width:760px){
+  h2{font-size:clamp(26px,3.2vw,48px)}
+  .ctr h2{font-size:clamp(28px,3.3vw,50px);margin:16px 0 20px}
+  .mtx h2{font-size:clamp(28px,3.3vw,50px)}
+}
+.kk{gap:8px}
+@media(max-width:759px){.kk .ken{font-size:38px}}
+/* ── 2. 左寄せの面の右の空きをなくす（PC） ── */
+/* 課題：見出しを左、リードを右に置く2列（見出しと札は同じ列＝ gate 54 準拠）。下端をそろえる */
+@media(min-width:1000px){
+  .c1 .in.ctr{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);column-gap:clamp(40px,5vw,80px);align-items:end}
+  .c1 .in.ctr>.kk{grid-column:1;grid-row:1}
+  .c1 .in.ctr>h2{grid-column:1;grid-row:2;margin-bottom:0}
+  .c1 .in.ctr>.ld{grid-column:2;grid-row:1/3;align-self:end;margin:0;max-width:none;padding-bottom:.35em}
+  .c1 .in.ctr>.c1g{grid-column:1/-1}
+  .c1 .dcw .bs.a{display:none}
+}
+/* サービス概要：リードは F18 のとおり全幅のまま。見出しの右に既存の絵（波に乗る宇宙飛行士＝制作ラインに乗る）を置き、浮いた筆の線をやめる */
+@media(min-width:1000px){
+  .c4 .in.ctr{position:relative}
+  .c4 .in.ctr::after{content:"";position:absolute;right:var(--pad);top:clamp(0px,1vw,16px);width:clamp(210px,20vw,300px);aspect-ratio:900/825;background:url(img/astro.webp) center/contain no-repeat;pointer-events:none}
+  .c4 .dcw .bs.a{display:none}
+  .c4 .in.ctr>h2{max-width:calc(100% - clamp(210px,20vw,300px) - 32px)}
+}
+/* ── 3. 課題の点線の矢印（.zar）をやめる：後から乗せた感が強いため。流れは左の枠→右の「じゃあ、どうする？」の並びで作る ── */
+.zar{display:none!important}
+/* ── 4. 全部が下から浮き上がる動き（universal fade-up）をやめ、内容は最初からそこにある。見出しの文字の出方と FV・月の演出だけを動きの山にする ── */
+.rv:not(h2):not(.on){opacity:1;transform:none}
+/* ── 5. 面の上の空き：導入事例・FAQ の上端の余白を詰める（どの面も同じ余白、を崩す） ── */
+@media(min-width:760px){.xs{padding-top:clamp(96px,11vh,140px)}}
+/* ── 6. スマホ FV の従ボタンを2行に折らない（gate 49）：主ボタンの下に1行で置く ── */
+@media(max-width:759px){#fb .cta2{flex-wrap:wrap;row-gap:12px}#fb .cta2 .bt.w{white-space:nowrap}}
+/* ── 7. 従ボタン（サービス資料DL／サービス資料をダウンロード）を下線の文字から「枠のボタン」に戻す（F1・りょうさん決定）。主＝オレンジの面、従＝線の枠で主従を保つ ── */
+.hd .hdb .bt.s.w{background:transparent;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:900;padding:9px 22px;align-self:stretch;display:inline-flex;align-items:center}
+.hd .hdb .bt.s.w:hover{background:rgba(20,16,42,.06);opacity:1}
+#fb .cta2 .bt.w,.stx .cta2 .bt.w{background:transparent;border:2px solid currentColor;text-decoration:none;font-weight:900;flex-direction:row;justify-content:space-between;gap:18px;padding:7px 7px 7px 28px;text-align:left}
+#fb .cta2 .bt.w{color:#fff;text-shadow:none;background:rgba(5,8,26,.35)}
+.stx .cta2 .bt.w{color:var(--ink)}
+#fb .cta2 .bt.w::after,.stx .cta2 .bt.w::after{width:2.7em;height:2.7em}
+#fb .cta2 .bt.w:hover{background:rgba(255,255,255,.14)}
+.stx .cta2 .bt.w:hover{background:rgba(20,16,42,.06)}
+@media(max-width:759px){
+  .hd .hdb .bt.s.w{padding:5px 8px;border-width:1.5px}
+  .hd .hdb .bt.s{white-space:nowrap}
+  .hd .hdb{gap:6px}
+  #fb .cta2 .bt.w,.stx .cta2 .bt.w{padding:6px 6px 6px 20px;gap:14px}
+}
+/* ── 8. サービス概要の後の3つのまとまりを面で分ける：①制作ラインの流れ＋②貴社と Nova Stream の2枚＝白い面、③対象範囲＝薄い紺の面（F20〜F23 の文言・要素はそのまま） ── */
+.c4{padding-bottom:0}
+.c4 .sbx{position:relative;padding:clamp(64px,7vw,104px) 0 clamp(72px,8vw,112px)}
+.c4 .sbx::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);z-index:-1}
+.c4 .sbx1{margin-top:clamp(64px,7vw,104px)}
+.c4 .sbx1::before{background:#fffdf8;border-top:3px solid var(--ink)}
+.c4 .sbx2::before{background:#e8ebf7;border-top:3px solid var(--ink)}
+.c4 .sbx>.lnh,.c4 .sbx>.h3{margin-top:0}
+.c4 .sbx2 .sv li{background:#fff4e6}
+@media(max-width:759px){.c4 .sbx{padding:48px 0 56px}.c4 .sbx1{margin-top:48px}}
+/* 対象範囲のカード：アイコンを左右中央・同じ高さに（各絵の viewBox を絵の範囲に合わせた） */
+.sv svg.mk{display:block;width:auto;height:64px;margin:0 auto 18px}
+@media(max-width:759px){.sv svg.mk{height:48px;margin-bottom:12px}}
+/* FV の従ボタンは中を不透明に（背景の線が文字に掛からないように）。最後の CTA の従ボタンも地の色で塗る */
+#fb .cta2 .bt.w{background:rgba(11,14,28,.94);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#fb .cta2 .bt.w:hover{background:#1a1f3a}
+.stx .cta2 .bt.w{background:rgba(246,241,228,.96)}
+.stx .cta2 .bt.w:hover{background:#ece5d3}
+/* ── 9. F8「課題以降の背景がのっぺり」→ 案 D 星と軌道の線（りょうさん決定・Octa の試作を出発点に）。面ごとに軌道の中心と星の並びを変え、星は縦に繰り返して面の高さに合わせる。線は細く薄く、文字の読みを妨げない ── */
+.bd.c1{background-image:radial-gradient(circle at 12% 14%,rgba(20,16,42,.32) 1.5px,transparent 2.5px),radial-gradient(circle at 78% 6%,rgba(255,138,42,.6) 2px,transparent 3px),radial-gradient(circle at 91% 42%,rgba(31,79,214,.42) 2px,transparent 3px),radial-gradient(circle at 34% 58%,rgba(20,16,42,.32) 1.5px,transparent 2.5px),radial-gradient(circle at 6% 74%,rgba(255,138,42,.6) 1.5px,transparent 2.5px),radial-gradient(circle at 63% 88%,rgba(31,79,214,.42) 2px,transparent 3px),repeating-radial-gradient(circle at 106% -8%,transparent 0 139px,rgba(20,16,42,.07) 140px 141.5px,transparent 142.5px 279px);background-size:100% 620px,100% 620px,100% 620px,100% 620px,100% 620px,100% 620px,100% 100%;background-position:0 0px,0 0px,0 0px,0 0px,0 0px,0 0px,0 0;background-repeat:repeat-y,repeat-y,repeat-y,repeat-y,repeat-y,repeat-y,no-repeat}
+.bd.c4{background-image:radial-gradient(circle at 88% 10%,rgba(20,16,42,.32) 1.5px,transparent 2.5px),radial-gradient(circle at 22% 24%,rgba(255,138,42,.6) 2px,transparent 3px),radial-gradient(circle at 70% 47%,rgba(31,79,214,.42) 1.5px,transparent 2.5px),radial-gradient(circle at 9% 60%,rgba(20,16,42,.32) 2px,transparent 3px),radial-gradient(circle at 52% 79%,rgba(255,138,42,.6) 1.5px,transparent 2.5px),radial-gradient(circle at 95% 90%,rgba(31,79,214,.42) 2px,transparent 3px),repeating-radial-gradient(circle at -8% 22%,transparent 0 139px,rgba(20,16,42,.07) 140px 141.5px,transparent 142.5px 279px);background-size:100% 700px,100% 700px,100% 700px,100% 700px,100% 700px,100% 700px,100% 100%;background-position:0 40px,0 40px,0 40px,0 40px,0 40px,0 40px,0 0;background-repeat:repeat-y,repeat-y,repeat-y,repeat-y,repeat-y,repeat-y,no-repeat}
+#st{background-image:radial-gradient(circle at 12% 14%,rgba(20,16,42,.32) 1.5px,transparent 2.5px),radial-gradient(circle at 78% 6%,rgba(255,138,42,.6) 2px,transparent 3px),radial-gradient(circle at 91% 42%,rgba(31,79,214,.42) 2px,transparent 3px),radial-gradient(circle at 34% 58%,rgba(20,16,42,.32) 1.5px,transparent 2.5px),radial-gradient(circle at 6% 74%,rgba(255,138,42,.6) 1.5px,transparent 2.5px),radial-gradient(circle at 63% 88%,rgba(31,79,214,.42) 2px,transparent 3px),repeating-radial-gradient(circle at -6% 106%,transparent 0 139px,rgba(20,16,42,.07) 140px 141.5px,transparent 142.5px 279px);background-size:100% 660px,100% 660px,100% 660px,100% 660px,100% 660px,100% 660px,100% 100%;background-position:0 120px,0 120px,0 120px,0 120px,0 120px,0 120px,0 0;background-repeat:repeat-y,repeat-y,repeat-y,repeat-y,repeat-y,repeat-y,no-repeat}
+.bd.c2{background-image:radial-gradient(circle at 88% 10%,rgba(255,255,255,.7) 1.5px,transparent 2.5px),radial-gradient(circle at 22% 24%,rgba(255,210,63,.8) 2px,transparent 3px),radial-gradient(circle at 70% 47%,rgba(255,255,255,.5) 1.5px,transparent 2.5px),radial-gradient(circle at 9% 60%,rgba(255,255,255,.7) 2px,transparent 3px),radial-gradient(circle at 52% 79%,rgba(255,210,63,.8) 1.5px,transparent 2.5px),radial-gradient(circle at 95% 90%,rgba(255,255,255,.5) 2px,transparent 3px),repeating-radial-gradient(circle at -6% 108%,transparent 0 139px,rgba(255,255,255,.09) 140px 141.5px,transparent 142.5px 279px);background-size:100% 600px,100% 600px,100% 600px,100% 600px,100% 600px,100% 600px,100% 100%;background-position:0 0px,0 0px,0 0px,0 0px,0 0px,0 0px,0 0;background-repeat:repeat-y,repeat-y,repeat-y,repeat-y,repeat-y,repeat-y,no-repeat}
+.bd.c3{background-image:radial-gradient(circle at 12% 14%,rgba(255,255,255,.7) 1.5px,transparent 2.5px),radial-gradient(circle at 78% 6%,rgba(255,210,63,.8) 2px,transparent 3px),radial-gradient(circle at 91% 42%,rgba(255,255,255,.5) 2px,transparent 3px),radial-gradient(circle at 34% 58%,rgba(255,255,255,.7) 1.5px,transparent 2.5px),radial-gradient(circle at 6% 74%,rgba(255,210,63,.8) 1.5px,transparent 2.5px),radial-gradient(circle at 63% 88%,rgba(255,255,255,.5) 2px,transparent 3px),repeating-radial-gradient(circle at 108% 18%,transparent 0 139px,rgba(255,255,255,.09) 140px 141.5px,transparent 142.5px 279px);background-size:100% 640px,100% 640px,100% 640px,100% 640px,100% 640px,100% 640px,100% 100%;background-position:0 60px,0 60px,0 60px,0 60px,0 60px,0 60px,0 0;background-repeat:repeat-y,repeat-y,repeat-y,repeat-y,repeat-y,repeat-y,no-repeat}
+.bd.cm{background-image:radial-gradient(circle at 88% 10%,rgba(255,255,255,.7) 1.5px,transparent 2.5px),radial-gradient(circle at 22% 24%,rgba(255,210,63,.8) 2px,transparent 3px),radial-gradient(circle at 70% 47%,rgba(255,255,255,.5) 1.5px,transparent 2.5px),radial-gradient(circle at 9% 60%,rgba(255,255,255,.7) 2px,transparent 3px),radial-gradient(circle at 52% 79%,rgba(255,210,63,.8) 1.5px,transparent 2.5px),radial-gradient(circle at 95% 90%,rgba(255,255,255,.5) 2px,transparent 3px),repeating-radial-gradient(circle at 50% -40%,transparent 0 139px,rgba(255,255,255,.09) 140px 141.5px,transparent 142.5px 279px);background-size:100% 600px,100% 600px,100% 600px,100% 600px,100% 600px,100% 600px,100% 100%;background-position:0 30px,0 30px,0 30px,0 30px,0 30px,0 30px,0 0;background-repeat:repeat-y,repeat-y,repeat-y,repeat-y,repeat-y,repeat-y,no-repeat}
+#cs{background-image:radial-gradient(circle at 12% 14%,rgba(255,255,255,.7) 1.5px,transparent 2.5px),radial-gradient(circle at 78% 6%,rgba(255,210,63,.8) 2px,transparent 3px),radial-gradient(circle at 91% 42%,rgba(255,255,255,.5) 2px,transparent 3px),radial-gradient(circle at 34% 58%,rgba(255,255,255,.7) 1.5px,transparent 2.5px),radial-gradient(circle at 6% 74%,rgba(255,210,63,.8) 1.5px,transparent 2.5px),radial-gradient(circle at 63% 88%,rgba(255,255,255,.5) 2px,transparent 3px),repeating-radial-gradient(circle at 108% 104%,transparent 0 139px,rgba(255,255,255,.09) 140px 141.5px,transparent 142.5px 279px);background-size:100% 700px,100% 700px,100% 700px,100% 700px,100% 700px,100% 700px,100% 100%;background-position:0 90px,0 90px,0 90px,0 90px,0 90px,0 90px,0 0;background-repeat:repeat-y,repeat-y,repeat-y,repeat-y,repeat-y,repeat-y,no-repeat}
+#fq{background-image:radial-gradient(circle at 88% 10%,rgba(255,255,255,.7) 1.5px,transparent 2.5px),radial-gradient(circle at 22% 24%,rgba(255,210,63,.8) 2px,transparent 3px),radial-gradient(circle at 70% 47%,rgba(255,255,255,.5) 1.5px,transparent 2.5px),radial-gradient(circle at 9% 60%,rgba(255,255,255,.7) 2px,transparent 3px),radial-gradient(circle at 52% 79%,rgba(255,210,63,.8) 1.5px,transparent 2.5px),radial-gradient(circle at 95% 90%,rgba(255,255,255,.5) 2px,transparent 3px),repeating-radial-gradient(circle at -10% -10%,transparent 0 139px,rgba(255,255,255,.09) 140px 141.5px,transparent 142.5px 279px);background-size:100% 640px,100% 640px,100% 640px,100% 640px,100% 640px,100% 640px,100% 100%;background-position:0 0px,0 0px,0 0px,0 0px,0 0px,0 0px,0 0;background-repeat:repeat-y,repeat-y,repeat-y,repeat-y,repeat-y,repeat-y,no-repeat}
+/* ===== v8 END ===== */
+/* ===== v9 モバイル START ===== */
+/* 12/18 h の続き：PC サービス概要の絵とリードの重なり、スマホ（320〜414）の整え。この層を消せば v8 の状態に戻る */
+/* ── PC サービス概要：絵を見出しの段だけに置く（グリッドの右列）。リードは F18 のとおり全幅の次の段へ ── */
+@media(min-width:1000px){
+  .c4 .in.ctr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(24px,3vw,48px)}
+  .c4 .in.ctr>*{grid-column:1/-1}
+  .c4 .in.ctr>.kk{grid-column:1;grid-row:1}
+  .c4 .in.ctr>h2{grid-column:1;grid-row:2;max-width:none}
+  .c4 .in.ctr>.ld{grid-row:3}
+  .c4 .in.ctr::after{position:static;grid-column:2;grid-row:1/3;align-self:end;width:clamp(180px,15vw,250px);margin-bottom:10px}
+}
+/* ── スマホ 月の場面：絵を小さくして EARTH の札と「デザイン」「進行の管理」の札が重ならないように。背の低い画面は札を置く場所がないので EARTH の札を出さない ── */
+@media(max-width:759px){.mrot .iw{zoom:.78}}
+@media(max-width:759px) and (max-height:700px){#chE{display:none!important}}
+/* ── スマホ 狭い幅（〜389px）のヘッダー：ロゴと2つのボタンを1行に収める（F1 の2ボタンは保つ） ── */
+@media(max-width:389px){
+  .hd .lg{padding:12px 10px}.hd .lg img{height:13px}
+  .hdb,.hd.hon .hdb{padding-right:6px;gap:4px}
+  .hd .hdb .bt.s{padding:5px 7px;letter-spacing:0}
+  .hd .hdb .bt.s.w{padding:4px 6px}
+}
+@media(max-width:339px){
+  .hd .lg{padding:12px 8px}.hd .lg img{height:11.5px}
+  .hd .hdb .bt.s{padding:5px 6px}
+  .hd .hdb .bt.s.w{padding:4px 5px}
+}
+/* ── スマホ：文節で折る・はみ出しをなくす ── */
+.ask span{word-break:keep-all;overflow-wrap:normal}
+@media(max-width:759px){
+  .xs{padding-top:64px}
+  .stx .cta2 .bt.w{white-space:nowrap}
+}
+@media(max-width:359px){
+  .sv{grid-template-columns:minmax(0,1fr)}
+  .stx h2{font-size:26px}
+  .bg{width:300px;margin-left:-150px}
+  .stx .cta2 .bt.w,#fb .cta2 .bt.w{padding-left:16px;gap:10px}
+}
+/* ===== v9 END ===== */
+/* ===== v9b 320px の FV（Octa） ===== */
+@media(max-width:359px){.tgl b{white-space:nowrap;font-size:10.5px;letter-spacing:.01em}.sbh .n{display:inline-block}.sbh::before,.sbh::after{display:none}}
+/* ===== v9b END ===== */
+/* ===== v10 START ===== */
+/* 2. 導入事例の見出しを左に（カードの左端にそろえる）。左の飾りの線は右へ */
+#cs .ctr>.kk,#cs .kk{margin-left:0;margin-right:auto;align-items:flex-start;text-align:left}
+#cs .dcw .bs.a{left:auto;right:-3%;scale:-1 1}
+@media(max-width:759px){#cs .dcw .bs.a{right:-16%;top:6px;width:130px}}
+/* 3. 英字の大見出しは 課題（PROBLEM）・サービス概要（SERVICE）・最後の相談（CONTACT）だけに。ほかは日本語の見出しラベルを大きくして面の始まりを示す（F9） */
+.c3 .kk .ken,.cm .kk .ken,#mn .kk .ken,#cs .kk .ken,#fq .kk .ken{display:none}
+.c3 .kk .kjp,.cm .kk .kjp,#mn .kk .kjp,#cs .kk .kjp,#fq .kk .kjp{font-size:clamp(20px,1.8vw,26px);font-weight:900;letter-spacing:.14em;gap:12px}
+.c3 .kk .kjp::before,.cm .kk .kjp::before,#mn .kk .kjp::before,#cs .kk .kjp::before,#fq .kk .kjp::before{width:12px;height:12px}
+.c3 .kk .kjp::after,.cm .kk .kjp::after,#mn .kk .kjp::after,#cs .kk .kjp::after,#fq .kk .kjp::after{content:"";width:40px;height:2px;background:currentColor;opacity:.6}
+@media(max-width:759px){.c3 .kk .kjp,.cm .kk .kjp,#mn .kk .kjp,#cs .kk .kjp,#fq .kk .kjp{font-size:19px}}
+#cs .kk .kjp::before{background:#14102a}
+/* ===== v10 END ===== */
+/* ===== v10b 折れの直し（Octa） ===== */
+.ld2 .n{white-space:nowrap}
+@media(max-width:359px){.pqh .bl.as{font-size:10.5px;letter-spacing:0;white-space:nowrap}}
+/* ===== v10b END ===== */
+/* ===== v11 START ===== */
+/* 12/19 りょうさんの指摘（j 版）。この層を消せば i（v10b まで）の見た目に戻る */
+/* 1. FV のタグ：2つを同じ高さ・同じ字の大きさの「札」の組に。右は白地・オレンジ文字（F3）のまま、斜めの帯をやめて角丸の札＋点の印に */
+.tgl{rotate:0deg;gap:10px;font-size:clamp(13px,1.05vw,15.5px);align-items:center;margin-bottom:clamp(20px,2.4vh,30px)}
+.tgl span,.tgl b{line-height:1.3;border-radius:999px;letter-spacing:.06em}
+.tgl span{font-weight:700;padding:7px 16px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+.tgl b{font-weight:800;letter-spacing:.06em;padding:7px 16px 7px 30px!important}
+.tgl b::after{clip-path:none!important;border-radius:999px!important;background:#fff;box-shadow:0 2px 0 rgba(11,15,42,.35)}
+.tgl b::before{left:14px;width:7px;height:7px;margin-top:-3.5px!important;border:0!important;background:var(--ac)}
+@media(max-width:759px){.tgl{font-size:11.5px;gap:6px}.tgl span{padding:5px 12px}.tgl b{padding:5px 12px 5px 24px!important;letter-spacing:.04em}.tgl b::before{left:11px;width:6px;height:6px;margin-top:-3px!important}}
+/* 2. ヘッダーのロゴの白い札を画面の上端に付ける（PC・スマホ） */
+.hd .lg{align-self:flex-start;margin-top:0}
+/* 3. 課題を Z 型に：1段目＝左に見出し・右にリード（リードの上端を見出し1行目にそろえる）、2段目＝左に紺の枠・右下に「じゃあ、どうする？」。枠から吹き出しへ線の矢印でつなぐ（JS で縁から縁へ引く） */
+@media(min-width:1000px){
+  .c1 .in.ctr{align-items:start}
+  .c1 .in.ctr>.ld{grid-row:2;align-self:start;padding-bottom:0;margin-top:calc(16px + .18em)}
+  .c1g{grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(110px,11vw,170px);align-items:start;max-width:none}
+  .c1g .ask{align-self:start;margin-top:clamp(150px,15vw,210px)}
+}
+.c1g{position:relative}
+.c1g .ask{font-size:clamp(23px,7.2vw,27px);flex-direction:column;align-items:center;gap:30px;display:flex}
+.c1g .ask span{white-space:nowrap}
+.c1g .ask .askr{order:2;margin:0}
+.c1g .ask span::before{left:50%!important;top:100%!important;margin:0 0 0 -13px!important;border-width:22px 13px 0 13px!important;border-color:#14102a transparent transparent transparent!important}
+.c1g .ask span::after{left:50%!important;top:100%!important;margin:-5px 0 0 -8px!important;border-width:16px 8px 0 8px!important;border-color:#fff transparent transparent transparent!important}
+@media(min-width:760px){.c1g .ask{font-size:clamp(28px,2.5vw,36px)}}
+@media(max-width:999px){.c1g .ask{margin-top:84px}.c1g .ask .askr{width:96px}}
+.zar2{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}
+.zar2 path{fill:none;stroke:#14102a;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.zar2 .l{stroke-dasharray:2 10}
+@media(max-width:759px){.zar2 path{stroke-width:3}}
+/* 4. As-Is の絵は普通の明るさで。差は大きさ・白い破線の枠・× の印で付け、To-Be の黄色の輪と白地で主を保つ（v6） */
+.pqc.a .ivi{filter:none!important;opacity:1!important;background:#eef1fb;outline:2px dashed rgba(255,255,255,.75);outline-offset:5px}
+.pqc.a .ivt{opacity:1}
+@media(max-width:759px){.pqc.a .ivi{outline-offset:3px;outline-width:1.5px}}
+/* 5. 中間 CTA はバナーの箱に：左右に余白を取った角丸の紺の箱。外の地は前（解決＝青）と後（サービス概要＝クリーム）を上下で受ける。星と軌道の線はここだけ外す */
+.bd.cm{background:linear-gradient(#1f4fd6 0 50%,#f6f1e4 50%)!important;border-radius:0;padding:clamp(56px,6vw,96px) 0 calc(48px + clamp(56px,6vw,96px))!important;overflow:visible}
+.cm .in{background:#0d1c5c;border-radius:28px;width:calc(100% - 2*var(--pad));max-width:1240px;margin:0 auto;padding:clamp(56px,6vw,88px) clamp(48px,6vw,96px)!important;overflow:hidden;box-sizing:border-box}
+@media(max-width:759px){.bd.cm{padding:40px 0 calc(28px + 40px)!important}.cm .in{width:calc(100% - 32px);border-radius:20px;padding:48px 22px 52px!important}}
+/* 6. 面の区切りの濃紺の線をやめる（地の色と余白で区切る） */
+.c4 .sbx1::before,.c4 .sbx2::before{border-top:0}
+/* 7. サービス概要の上部：星と軌道の線をやめ、波に乗る宇宙飛行士の足元から右へ流れる筆の帯（FV の筆の言語）を面の構図にする */
+.bd.c4{background-image:none!important}
+@media(min-width:1000px){
+  .c4 .in.ctr::before{content:"";position:absolute;z-index:-1;right:calc((100% - 100vw)/2);top:var(--wk,170px);width:calc((100vw - 100%)/2 + var(--pad) + clamp(180px,15vw,250px)*.72);aspect-ratio:640/200;max-height:200px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 200'%3E%3Cpath d='M0 120C150 70 380 52 640 78C400 74 170 96 0 120Z' fill='%233fb4dc'/%3E%3Cpath d='M30 150C190 108 420 100 640 122C420 118 200 132 30 150Z' fill='%232db52d'/%3E%3Cpath d='M70 176C230 144 450 140 640 160C450 158 240 166 70 176Z' fill='%23d94fd0'/%3E%3Cpath d='M120 96C270 52 460 30 640 40C470 40 290 64 120 96Z' fill='%23ffd23f'/%3E%3Ccircle cx='250' cy='40' r='7' fill='%23f0983a'/%3E%3Ccircle cx='330' cy='186' r='5' fill='%233fb4dc'/%3E%3Ccircle cx='520' cy='16' r='5' fill='%23d94fd0'/%3E%3Cpath d='M180 186l8-14 8 14z' fill='%23ffd23f'/%3E%3C/svg%3E") right center/100% 100% no-repeat;pointer-events:none}
+}
+/* 8. 制作ラインの流れの面：方眼の点と色の図形（工程・仕組みの柄）を左上と右下に */
+.c4 .sbx1::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220'%3E%3Ccircle cx='40' cy='40' r='16' fill='none' stroke='%233fb4dc' stroke-width='6'/%3E%3Cpath d='M150 30l22 38h-44z' fill='%23ffd23f'/%3E%3Crect x='70' y='130' width='30' height='30' rx='6' transform='rotate(18 85 145)' fill='%23ee4fe0'/%3E%3Cpath d='M180 140v36M162 158h36' stroke='%232db52d' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E") left 4% top 36px/clamp(130px,13vw,200px) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220'%3E%3Ccircle cx='40' cy='40' r='16' fill='none' stroke='%233fb4dc' stroke-width='6'/%3E%3Cpath d='M150 30l22 38h-44z' fill='%23ffd23f'/%3E%3Crect x='70' y='130' width='30' height='30' rx='6' transform='rotate(18 85 145)' fill='%23ee4fe0'/%3E%3Cpath d='M180 140v36M162 158h36' stroke='%232db52d' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E") right 3% bottom 40px/clamp(110px,11vw,170px) no-repeat,radial-gradient(rgba(20,16,42,.16) 1.6px,transparent 2.2px) 0 0/22px 22px #fffdf8;-webkit-mask:none}
+/* 9. 対象範囲の面：色の紙吹雪（短い線と粒）を左右の余白に。カードの中は中央揃え */
+.c4 .sbx2::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Cg stroke-width='8' stroke-linecap='round'%3E%3Cpath d='M30 40l26-12' stroke='%23ff8a2a'/%3E%3Cpath d='M150 30l14 24' stroke='%233fb4dc'/%3E%3Cpath d='M80 120l28 6' stroke='%23d94fd0'/%3E%3Cpath d='M190 110l-10 26' stroke='%23ffd23f'/%3E%3Cpath d='M40 200l20-20' stroke='%232db52d'/%3E%3Cpath d='M150 196l28-4' stroke='%23ff8a2a'/%3E%3C/g%3E%3Ccircle cx='120' cy='60' r='5' fill='%2314102a' opacity='.25'/%3E%3Ccircle cx='110' cy='180' r='6' fill='%23ffd23f'/%3E%3C/svg%3E") left 3% top 30px/clamp(150px,14vw,220px) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Cg stroke-width='8' stroke-linecap='round'%3E%3Cpath d='M30 40l26-12' stroke='%23ff8a2a'/%3E%3Cpath d='M150 30l14 24' stroke='%233fb4dc'/%3E%3Cpath d='M80 120l28 6' stroke='%23d94fd0'/%3E%3Cpath d='M190 110l-10 26' stroke='%23ffd23f'/%3E%3Cpath d='M40 200l20-20' stroke='%232db52d'/%3E%3Cpath d='M150 196l28-4' stroke='%23ff8a2a'/%3E%3C/g%3E%3Ccircle cx='120' cy='60' r='5' fill='%2314102a' opacity='.25'/%3E%3Ccircle cx='110' cy='180' r='6' fill='%23ffd23f'/%3E%3C/svg%3E") right 3% bottom 30px/clamp(150px,14vw,220px) no-repeat,#e8ebf7}
+.c4 .sv>div{text-align:center;display:flex;flex-direction:column;align-items:center}
+.c4 .sv>div ul,.c4 .sv>div .tg,.c4 .sv>div p{justify-content:center;margin-left:auto;margin-right:auto}
+@media(max-width:759px){.c4 .sbx1::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220'%3E%3Ccircle cx='40' cy='40' r='16' fill='none' stroke='%233fb4dc' stroke-width='6'/%3E%3Cpath d='M150 30l22 38h-44z' fill='%23ffd23f'/%3E%3Crect x='70' y='130' width='30' height='30' rx='6' transform='rotate(18 85 145)' fill='%23ee4fe0'/%3E%3Cpath d='M180 140v36M162 158h36' stroke='%232db52d' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E") right -20px top 10px/110px no-repeat,radial-gradient(rgba(20,16,42,.16) 1.6px,transparent 2.2px) 0 0/20px 20px #fffdf8}.c4 .sbx2::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Cg stroke-width='8' stroke-linecap='round'%3E%3Cpath d='M30 40l26-12' stroke='%23ff8a2a'/%3E%3Cpath d='M150 30l14 24' stroke='%233fb4dc'/%3E%3Cpath d='M80 120l28 6' stroke='%23d94fd0'/%3E%3Cpath d='M190 110l-10 26' stroke='%23ffd23f'/%3E%3Cpath d='M40 200l20-20' stroke='%232db52d'/%3E%3Cpath d='M150 196l28-4' stroke='%23ff8a2a'/%3E%3C/g%3E%3Ccircle cx='120' cy='60' r='5' fill='%2314102a' opacity='.25'/%3E%3Ccircle cx='110' cy='180' r='6' fill='%23ffd23f'/%3E%3C/svg%3E") right -24px top 6px/130px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Cg stroke-width='8' stroke-linecap='round'%3E%3Cpath d='M30 40l26-12' stroke='%23ff8a2a'/%3E%3Cpath d='M150 30l14 24' stroke='%233fb4dc'/%3E%3Cpath d='M80 120l28 6' stroke='%23d94fd0'/%3E%3Cpath d='M190 110l-10 26' stroke='%23ffd23f'/%3E%3Cpath d='M40 200l20-20' stroke='%232db52d'/%3E%3Cpath d='M150 196l28-4' stroke='%23ff8a2a'/%3E%3C/g%3E%3Ccircle cx='120' cy='60' r='5' fill='%2314102a' opacity='.25'/%3E%3Ccircle cx='110' cy='180' r='6' fill='%23ffd23f'/%3E%3C/svg%3E") left -30px bottom 10px/130px no-repeat,#e8ebf7}}
+/* 10. 面の上下の余白を広げる（段階：行間＜段落＜本文とボタン＜見出しと本文＜まとまりの間 を保ったまま、まとまりの間だけを広げる） */
+@media(min-width:760px){
+  .bd.c1{padding-top:clamp(170px,14vw,210px);padding-bottom:clamp(220px,18vw,260px)}
+  .bd.c2{padding-top:clamp(120px,10vw,150px);padding-bottom:clamp(130px,11vw,160px)}
+  .bd.c3{padding-top:clamp(170px,14vw,210px);padding-bottom:clamp(150px,12vw,180px)}
+  .bd.c4{padding-top:clamp(170px,14vw,210px)}
+  .c4 .sbx{padding:clamp(96px,9vw,136px) 0 clamp(110px,10vw,150px)}
+  .c4 .sbx1{margin-top:clamp(96px,9vw,136px)}
+  #cs,#fq{padding-top:clamp(130px,11vw,160px);padding-bottom:clamp(220px,17vw,250px)}
+  .c1g{margin-top:clamp(80px,7vw,104px)}
+}
+@media(max-width:759px){
+  .bd.c1{padding-top:112px;padding-bottom:140px}
+  .bd.c2{padding-top:96px;padding-bottom:104px}
+  .bd.c3{padding-top:112px;padding-bottom:96px}
+  .bd.c4{padding-top:112px}
+  .c4 .sbx{padding:72px 0 80px}.c4 .sbx1{margin-top:64px}
+  #cs,#fq{padding-top:88px;padding-bottom:140px}
+}
+/* 11. 最後の相談の、筆の線に乗る宇宙飛行士：土星の右下の空きへ移して大きく（文字・ボタン・土星に掛けない） */
+@media(min-width:760px){
+  .dcw.stw .bs.b{left:200%;bottom:-32%;width:clamp(180px,17vw,260px)}
+  .dcw.stw .sta{left:222%;bottom:-22%;width:clamp(130px,11vw,170px)}
+}
+/* 5 の続き：中間 CTA の絵は箱の縁から少しのぞかせる（箱で切らない）。PC は右上の1体だけ、スマホは右上と右下 */
+.cm .in{overflow:visible}
+@media(min-width:760px){.cm .cfa.a1,.cm .cfa.a3{display:none}.cm .cfa.a2{top:-14%;right:3%}}
+@media(max-width:759px){.cm .cfa.a1{display:none}}
+/* 12. 貴社＋Nova Stream の「＋」：丸のまわりに面の地の色の縁を付け、左右（スマホは上下）の箱の端を丸に沿ってえぐって見せる（以前の版の box-shadow の縁を流用、地の色は今の面に合わせる） */
+.rl .pl{box-shadow:0 0 0 11px #fffdf8!important}
+@media(max-width:759px){.rl .pl{box-shadow:0 0 0 8px #fffdf8!important}}
+/* ===== v11 END ===== */
+/* ===== v11b 流れの折れ（Octa） ===== */
+.ln b{overflow-wrap:normal}
+@media(max-width:759px){.ln b{word-break:keep-all;overflow-wrap:normal}}
+@media(min-width:760px){.pqc .ivt::before{font-size:inherit;vertical-align:top;margin-top:calc((1.6em - 24px)/2);content:"";background-repeat:no-repeat;background-position:center;background-size:12px}.pqc.b .ivt::before{background-repeat:no-repeat;background-position:center;background-size:12px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.4l2.6 2.6L10 3.2' fill='none' stroke='%2314102a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}.pqc.a .ivt::before{background-repeat:no-repeat;background-position:center;background-size:10px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 2.5l7 7M9.5 2.5l-7 7' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}}
+/* ===== v11b END ===== */
+/* ===== v12 START ===== */
+/* 12/19 りょうさんの指摘（k 版）。この層を消せば j（v11b まで）の見た目に戻る */
+/* 1. 解決の As-Is → To-Be：各段を1つのまとまりに。絵と文字を1枚のカードに入れ（As-Is＝破線の淡い面、To-Be＝白い面＋黄色の枠）、文字は濃紺で。段と段の間は広く、絵と文字の間は詰める */
+.pq{gap:clamp(44px,5vw,72px)}
+.pqc{gap:8px;padding:10px 10px 14px;border-radius:14px;height:auto;align-content:start}
+.pqc.a{background:#eef1fb;outline:2px dashed rgba(255,255,255,.8);outline-offset:4px}
+.pqc.b{background:#fff;box-shadow:0 0 0 4px #ffd23f,0 10px 0 rgba(8,16,60,.28)}
+.pqc .ivi{outline:0!important;box-shadow:none!important;border-radius:8px}
+.pqc.b .ivi{box-shadow:none!important}
+.pqc .ivt,.pqc.a .ivt{color:var(--ink);opacity:1}
+.pqa{margin-top:10px}
+@media(max-width:759px){.pq{gap:36px}.pqc{padding:6px 6px 10px;border-radius:10px;gap:6px}.pqc.a{outline-width:1.5px;outline-offset:3px}.pqc.b{box-shadow:0 0 0 3px #ffd23f,0 6px 0 rgba(8,16,60,.28)}.pqc .ivi{border-radius:6px}.pqa{margin-top:6px}}
+/* 2. 中間 CTA のバナー：星と軌道以外で奥行きを。ボタンの後ろの柔らかい光・左下から流れる筆の帯（彩度を抑える）・色の粒 */
+.cm .in{background:radial-gradient(ellipse 46% 70% at 78% 50%,rgba(255,138,42,.22),transparent 70%),radial-gradient(ellipse 40% 60% at 4% 100%,rgba(63,180,220,.2),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 200'%3E%3Cpath d='M0 120C150 70 380 52 640 78C400 74 170 96 0 120Z' fill='%233fb4dc'/%3E%3Cpath d='M30 150C190 108 420 100 640 122C420 118 200 132 30 150Z' fill='%232db52d'/%3E%3Cpath d='M70 176C230 144 450 140 640 160C450 158 240 166 70 176Z' fill='%23d94fd0'/%3E%3Cpath d='M120 96C270 52 460 30 640 40C470 40 290 64 120 96Z' fill='%23ffd23f'/%3E%3C/svg%3E") left -40px bottom -46px/clamp(260px,30vw,440px) auto no-repeat,radial-gradient(circle at 46% 16%,rgba(255,210,63,.75) 2px,transparent 3px),radial-gradient(circle at 92% 86%,rgba(255,255,255,.5) 2px,transparent 3px),#0d1c5c}
+.cm .in>h2,.cm .in>.kk,.cm .in>.cta2{position:relative}
+@media(max-width:759px){.cm .in{background:radial-gradient(ellipse 80% 40% at 50% 70%,rgba(255,138,42,.2),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 200'%3E%3Cpath d='M0 120C150 70 380 52 640 78C400 74 170 96 0 120Z' fill='%233fb4dc'/%3E%3Cpath d='M30 150C190 108 420 100 640 122C420 118 200 132 30 150Z' fill='%232db52d'/%3E%3Cpath d='M70 176C230 144 450 140 640 160C450 158 240 166 70 176Z' fill='%23d94fd0'/%3E%3Cpath d='M120 96C270 52 460 30 640 40C470 40 290 64 120 96Z' fill='%23ffd23f'/%3E%3C/svg%3E") left -50px bottom -40px/240px auto no-repeat,#0d1c5c}}
+/* 3・4. サービス概要の上部：絵を大きくして文字の右の列の中央へ（文字と絵の幅の比をそろえる）。絵の後ろに淡い円（夕日の面）と控えめな筆のはね、足元から右へ流れる筆の帯 */
+.c4 .in.ctr::after,.c4 .in.ctr::before{display:none!important}
+.c4art{position:relative;width:min(100%,380px);margin:0 auto;aspect-ratio:900/825}
+.c4art img{position:relative;z-index:2;width:100%;height:auto;display:block}
+.c4art .dsk{position:absolute;z-index:0;left:4%;top:-2%;width:92%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 34%,#fff6e4,#f6dfc0 62%,#f1d2ad);box-shadow:inset -18px -14px 0 rgba(20,16,42,.04)}
+.c4art .dsk::after{content:"";position:absolute;inset:-18%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Cg opacity='.55'%3E%3Cpath d='M20 90C60 50 120 34 170 40C120 44 70 62 20 90Z' fill='%233fb4dc'/%3E%3Cpath d='M36 112C70 84 116 72 150 76C114 80 78 94 36 112Z' fill='%23f0983a'/%3E%3Cpath d='M200 262C230 240 262 232 290 236C262 240 234 250 200 262Z' fill='%23d94fd0'/%3E%3C/g%3E%3Ccircle cx='250' cy='60' r='4' fill='%2314102a' opacity='.3'/%3E%3Ccircle cx='40' cy='220' r='3' fill='%2314102a' opacity='.3'/%3E%3Ccircle cx='268' cy='196' r='5' fill='%23f0983a' opacity='.6'/%3E%3C/svg%3E") center/contain no-repeat}
+.c4art .wk{position:absolute;z-index:1;left:38%;top:62%;width:100vw;max-width:none;height:clamp(110px,10vw,160px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 200'%3E%3Cpath d='M0 120C150 70 380 52 640 78C400 74 170 96 0 120Z' fill='%233fb4dc'/%3E%3Cpath d='M30 150C190 108 420 100 640 122C420 118 200 132 30 150Z' fill='%232db52d'/%3E%3Cpath d='M70 176C230 144 450 140 640 160C450 158 240 166 70 176Z' fill='%23d94fd0'/%3E%3Cpath d='M120 96C270 52 460 30 640 40C470 40 290 64 120 96Z' fill='%23ffd23f'/%3E%3C/svg%3E") left center/auto 100% repeat-x;opacity:.9}
+@media(min-width:1000px){
+  .c4 .in.ctr{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+  .c4 .in.ctr>.c4art{grid-column:2;grid-row:1/3;align-self:center;justify-self:center;width:min(100%,clamp(280px,26vw,380px));margin:0}
+  .c4 .in.ctr>h2{grid-column:1}
+}
+@media(max-width:999px){.c4art{width:min(66%,260px);margin:28px auto 8px}.c4art .wk{left:40%;height:84px}}
+.bd.c4{overflow:clip}
+/* 5. 制作ラインの流れ・対象範囲のあしらいを、ページの調子（クリーム・濃紺の線・FV の筆・控えめな星）に合わせて落ち着かせる。原色の図形・紙吹雪をやめ、彩度を抑えた筆の帯と細い線で質感を出す */
+.c4 .sbx1::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 220'%3E%3Cg opacity='.38'%3E%3Cpath d='M0 70C110 20 260 10 420 36C260 30 120 44 0 70Z' fill='%237fa7c4'/%3E%3Cpath d='M0 104C120 64 270 58 400 76C270 74 130 86 0 104Z' fill='%239bb894'/%3E%3Cpath d='M0 134C100 108 220 104 330 116C220 118 110 124 0 134Z' fill='%23cf9fbd'/%3E%3C/g%3E%3Cpath d='M10 180C120 150 260 150 410 120' fill='none' stroke='%2314102a' stroke-width='1.6' stroke-dasharray='2 8' stroke-linecap='round' opacity='.35'/%3E%3C/svg%3E") left -2% top 24px/clamp(260px,26vw,400px) auto no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 220'%3E%3Cg opacity='.38' transform='translate(420 220) rotate(180)'%3E%3Cpath d='M0 70C110 20 260 10 420 36C260 30 120 44 0 70Z' fill='%23d9b27a'/%3E%3Cpath d='M0 104C120 64 270 58 400 76C270 74 130 86 0 104Z' fill='%237fa7c4'/%3E%3C/g%3E%3Cpath d='M10 40C150 70 280 70 410 100' fill='none' stroke='%2314102a' stroke-width='1.6' stroke-dasharray='2 8' stroke-linecap='round' opacity='.35'/%3E%3C/svg%3E") right -2% bottom 24px/clamp(260px,26vw,400px) auto no-repeat,radial-gradient(rgba(20,16,42,.08) 1.3px,transparent 1.9px) 0 0/24px 24px #fffdf8}
+.c4 .sbx2::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 200' fill='none' stroke='%2314102a' stroke-linecap='round' opacity='.22' stroke-width='1.4'%3E%3Cpath d='M0 60C60 30 120 90 180 60S300 30 360 60'/%3E%3Cpath d='M0 84C60 54 120 114 180 84S300 54 360 84'/%3E%3Cpath d='M0 108C60 78 120 138 180 108S300 78 360 108'/%3E%3C/svg%3E") left -40px top 40px/clamp(240px,24vw,360px) auto no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 200' fill='none' stroke='%2314102a' stroke-linecap='round' opacity='.22' stroke-width='1.4'%3E%3Cpath d='M0 60C60 30 120 90 180 60S300 30 360 60'/%3E%3Cpath d='M0 84C60 54 120 114 180 84S300 54 360 84'/%3E%3Cpath d='M0 108C60 78 120 138 180 108S300 78 360 108'/%3E%3C/svg%3E") right -40px bottom 40px/clamp(240px,24vw,360px) auto no-repeat,radial-gradient(ellipse 30% 40% at 6% 10%,rgba(255,210,63,.16),transparent 70%),radial-gradient(ellipse 30% 40% at 96% 92%,rgba(63,180,220,.14),transparent 70%),#e8ebf7}
+@media(max-width:759px){.c4 .sbx1::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 220'%3E%3Cg opacity='.38'%3E%3Cpath d='M0 70C110 20 260 10 420 36C260 30 120 44 0 70Z' fill='%237fa7c4'/%3E%3Cpath d='M0 104C120 64 270 58 400 76C270 74 130 86 0 104Z' fill='%239bb894'/%3E%3Cpath d='M0 134C100 108 220 104 330 116C220 118 110 124 0 134Z' fill='%23cf9fbd'/%3E%3C/g%3E%3Cpath d='M10 180C120 150 260 150 410 120' fill='none' stroke='%2314102a' stroke-width='1.6' stroke-dasharray='2 8' stroke-linecap='round' opacity='.35'/%3E%3C/svg%3E") right -120px top 8px/260px auto no-repeat,radial-gradient(rgba(20,16,42,.08) 1.2px,transparent 1.8px) 0 0/20px 20px #fffdf8}.c4 .sbx2::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 200' fill='none' stroke='%2314102a' stroke-linecap='round' opacity='.22' stroke-width='1.4'%3E%3Cpath d='M0 60C60 30 120 90 180 60S300 30 360 60'/%3E%3Cpath d='M0 84C60 54 120 114 180 84S300 54 360 84'/%3E%3Cpath d='M0 108C60 78 120 138 180 108S300 78 360 108'/%3E%3C/svg%3E") right -90px top 14px/220px auto no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 200' fill='none' stroke='%2314102a' stroke-linecap='round' opacity='.22' stroke-width='1.4'%3E%3Cpath d='M0 60C60 30 120 90 180 60S300 30 360 60'/%3E%3Cpath d='M0 84C60 54 120 114 180 84S300 54 360 84'/%3E%3Cpath d='M0 108C60 78 120 138 180 108S300 78 360 108'/%3E%3C/svg%3E") left -90px bottom 14px/220px auto no-repeat,#e8ebf7}}
+/* 6. 主・従の丸印付きボタン（FV・最後の相談）を一回り小さく：文字 16px・丸 40px・高さ約 56px にそろえる */
+#fb .cta2 .bt,.stx .cta2 .bt{font-size:16px;padding:8px 8px 8px 28px;gap:16px;min-height:0;letter-spacing:.04em}
+#fb .cta2 .bt.w,.stx .cta2 .bt.w{padding:6px 6px 6px 26px}
+#fb .cta2 .bt::after,.stx .cta2 .bt::after{width:40px;height:40px;flex:none}
+@media(max-width:759px){#fb .cta2 .bt,.stx .cta2 .bt{font-size:15px;padding:7px 7px 7px 22px;gap:12px}#fb .cta2 .bt.w,.stx .cta2 .bt.w{padding:5px 5px 5px 20px}#fb .cta2 .bt::after,.stx .cta2 .bt::after{width:36px;height:36px}}
+/* ===== v12 END ===== */
+/* ===== v12b 最後の相談の筆を見出しから外す（Octa） ===== */
+@media(max-width:759px){.dcw.stw .bs.a{left:58%;top:-104px;width:120px}}
+@media(min-width:760px){.bd.c1 .ld.ld2{font-size:16px;line-height:1.85}}
+/* ===== v12b END ===== */
+/* ===== v13 START ===== */
+/* 12/19 りょうさんの指摘（l 版）。この層を消せば k2（v12b まで）の見た目に戻る */
+/* 1. 本文の字の大きさを1つに：各面のリード・段落・事例の箇条・FAQ の答え・理由の本文を PC 17px／スマホ 15px、行間 1.85 に固定（見出し・札・注記・ボタン・カードの短い文は対象外） */
+#fl .c1 .ld.ld2,#fl .c3 .ld.ld2,.c4 .ld4,#mn .bg p,#cs .sth,#cs .csl li,#cs .csr li,#cs li,#fq .rv>p,#fq dd p,#fq p:not(.kk),.stx .ld{font-size:17px!important;line-height:1.85!important}
+@media(max-width:759px){#fl .c1 .ld.ld2,#fl .c3 .ld.ld2,.c4 .ld4,#mn .bg p,#cs .sth,#cs .csl li,#cs .csr li,#cs li,#fq .rv>p,#fq dd p,#fq p:not(.kk),.stx .ld{font-size:15px!important;line-height:1.85!important}}
+/* 2. サービス概要の上部：見出しは2行・リードは左の列の幅（1行 25〜30字）・文字のまとまりと絵の縦の中心をそろえる */
+@media(min-width:1000px){
+  .c4 .in.ctr{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:start}
+  .c4 .in.ctr>h2{font-size:clamp(28px,3vw,44px)}
+  .c4 .in.ctr>.ld{grid-column:1;grid-row:3;max-width:30em;margin-left:0;word-break:keep-all;overflow-wrap:normal}
+  .c4 .in.ctr>.ld4{width:auto}.c4 .ld4 .s1{display:inline;white-space:normal}.c4 .ld4 .s1 wbr{display:inline}
+  .c4 .in.ctr>.c4art{grid-row:1/4;align-self:center}
+}
+@media(max-width:999px){.c4 h2 .n2{white-space:normal}}
+/* 3. 光の塊をやめる：対象範囲は波線と淡い光を外して「控えめな星座」（濃紺の小さな星を細い点線でつなぐ）に。中間 CTA もぼんやりした光を外し、筆の帯を左下と右上に */
+.c4 .sbx2::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200'%3E%3Cpath d='M30 150L90 96L160 120L220 52L272 70' fill='none' stroke='%2314102a' stroke-width='1.2' stroke-dasharray='1 5' stroke-linecap='round' opacity='.35'/%3E%3Cg fill='%2314102a' opacity='.38'%3E%3Cpath d='M30 143Q30 150 37 150Q30 150 30 157Q30 150 23 150Q30 150 30 143Z'/%3E%3Cpath d='M160 114Q160 120 166 120Q160 120 160 126Q160 120 154 120Q160 120 160 114Z'/%3E%3Cpath d='M272 63Q272 70 279 70Q272 70 272 77Q272 70 265 70Q272 70 272 63Z'/%3E%3C/g%3E%3Cg fill='%23f0983a' opacity='.7'%3E%3Cpath d='M90 87Q90 96 99 96Q90 96 90 105Q90 96 81 96Q90 96 90 87Z'/%3E%3C/g%3E%3Cg fill='%233fb4dc' opacity='.6'%3E%3Cpath d='M220 44Q220 52 228 52Q220 52 220 60Q220 52 212 52Q220 52 220 44Z'/%3E%3C/g%3E%3Ccircle cx='120' cy='40' r='2' fill='%2314102a' opacity='.3'/%3E%3Ccircle cx='250' cy='160' r='2' fill='%2314102a' opacity='.3'/%3E%3C/svg%3E") left 2% top 28px/clamp(200px,20vw,300px) auto no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200'%3E%3Cpath d='M30 150L90 96L160 120L220 52L272 70' fill='none' stroke='%2314102a' stroke-width='1.2' stroke-dasharray='1 5' stroke-linecap='round' opacity='.35'/%3E%3Cg fill='%2314102a' opacity='.38'%3E%3Cpath d='M30 143Q30 150 37 150Q30 150 30 157Q30 150 23 150Q30 150 30 143Z'/%3E%3Cpath d='M160 114Q160 120 166 120Q160 120 160 126Q160 120 154 120Q160 120 160 114Z'/%3E%3Cpath d='M272 63Q272 70 279 70Q272 70 272 77Q272 70 265 70Q272 70 272 63Z'/%3E%3C/g%3E%3Cg fill='%23f0983a' opacity='.7'%3E%3Cpath d='M90 87Q90 96 99 96Q90 96 90 105Q90 96 81 96Q90 96 90 87Z'/%3E%3C/g%3E%3Cg fill='%233fb4dc' opacity='.6'%3E%3Cpath d='M220 44Q220 52 228 52Q220 52 220 60Q220 52 212 52Q220 52 220 44Z'/%3E%3C/g%3E%3Ccircle cx='120' cy='40' r='2' fill='%2314102a' opacity='.3'/%3E%3Ccircle cx='250' cy='160' r='2' fill='%2314102a' opacity='.3'/%3E%3C/svg%3E") right 2% bottom 28px/clamp(200px,20vw,300px) auto no-repeat,#e8ebf7!important}
+@media(max-width:759px){.c4 .sbx2::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200'%3E%3Cpath d='M30 150L90 96L160 120L220 52L272 70' fill='none' stroke='%2314102a' stroke-width='1.2' stroke-dasharray='1 5' stroke-linecap='round' opacity='.35'/%3E%3Cg fill='%2314102a' opacity='.38'%3E%3Cpath d='M30 143Q30 150 37 150Q30 150 30 157Q30 150 23 150Q30 150 30 143Z'/%3E%3Cpath d='M160 114Q160 120 166 120Q160 120 160 126Q160 120 154 120Q160 120 160 114Z'/%3E%3Cpath d='M272 63Q272 70 279 70Q272 70 272 77Q272 70 265 70Q272 70 272 63Z'/%3E%3C/g%3E%3Cg fill='%23f0983a' opacity='.7'%3E%3Cpath d='M90 87Q90 96 99 96Q90 96 90 105Q90 96 81 96Q90 96 90 87Z'/%3E%3C/g%3E%3Cg fill='%233fb4dc' opacity='.6'%3E%3Cpath d='M220 44Q220 52 228 52Q220 52 220 60Q220 52 212 52Q220 52 220 44Z'/%3E%3C/g%3E%3Ccircle cx='120' cy='40' r='2' fill='%2314102a' opacity='.3'/%3E%3Ccircle cx='250' cy='160' r='2' fill='%2314102a' opacity='.3'/%3E%3C/svg%3E") right -40px top 10px/190px auto no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200'%3E%3Cpath d='M30 150L90 96L160 120L220 52L272 70' fill='none' stroke='%2314102a' stroke-width='1.2' stroke-dasharray='1 5' stroke-linecap='round' opacity='.35'/%3E%3Cg fill='%2314102a' opacity='.38'%3E%3Cpath d='M30 143Q30 150 37 150Q30 150 30 157Q30 150 23 150Q30 150 30 143Z'/%3E%3Cpath d='M160 114Q160 120 166 120Q160 120 160 126Q160 120 154 120Q160 120 160 114Z'/%3E%3Cpath d='M272 63Q272 70 279 70Q272 70 272 77Q272 70 265 70Q272 70 272 63Z'/%3E%3C/g%3E%3Cg fill='%23f0983a' opacity='.7'%3E%3Cpath d='M90 87Q90 96 99 96Q90 96 90 105Q90 96 81 96Q90 96 90 87Z'/%3E%3C/g%3E%3Cg fill='%233fb4dc' opacity='.6'%3E%3Cpath d='M220 44Q220 52 228 52Q220 52 220 60Q220 52 212 52Q220 52 220 44Z'/%3E%3C/g%3E%3Ccircle cx='120' cy='40' r='2' fill='%2314102a' opacity='.3'/%3E%3Ccircle cx='250' cy='160' r='2' fill='%2314102a' opacity='.3'/%3E%3C/svg%3E") left -50px bottom 10px/190px auto no-repeat,#e8ebf7!important}}
+.cm .in{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 200'%3E%3Cpath d='M0 120C150 70 380 52 640 78C400 74 170 96 0 120Z' fill='%233fb4dc'/%3E%3Cpath d='M30 150C190 108 420 100 640 122C420 118 200 132 30 150Z' fill='%232db52d'/%3E%3Cpath d='M70 176C230 144 450 140 640 160C450 158 240 166 70 176Z' fill='%23d94fd0'/%3E%3Cpath d='M120 96C270 52 460 30 640 40C470 40 290 64 120 96Z' fill='%23ffd23f'/%3E%3C/svg%3E") left -40px bottom -46px/clamp(260px,30vw,440px) auto no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 200'%3E%3Cg transform='translate(640 200) rotate(180)' opacity='.55'%3E%3Cpath d='M0 120C150 70 380 52 640 78C400 74 170 96 0 120Z' fill='%23f0983a'/%3E%3Cpath d='M120 96C270 52 460 30 640 40C470 40 290 64 120 96Z' fill='%233fb4dc'/%3E%3C/g%3E%3C/svg%3E") right -40px top -40px/clamp(220px,24vw,360px) auto no-repeat,radial-gradient(circle at 46% 16%,rgba(255,210,63,.75) 2px,transparent 3px),radial-gradient(circle at 92% 86%,rgba(255,255,255,.5) 2px,transparent 3px),#0d1c5c}
+@media(max-width:759px){.cm .in{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 200'%3E%3Cpath d='M0 120C150 70 380 52 640 78C400 74 170 96 0 120Z' fill='%233fb4dc'/%3E%3Cpath d='M30 150C190 108 420 100 640 122C420 118 200 132 30 150Z' fill='%232db52d'/%3E%3Cpath d='M70 176C230 144 450 140 640 160C450 158 240 166 70 176Z' fill='%23d94fd0'/%3E%3Cpath d='M120 96C270 52 460 30 640 40C470 40 290 64 120 96Z' fill='%23ffd23f'/%3E%3C/svg%3E") left -50px bottom -40px/240px auto no-repeat,#0d1c5c}}
+/* 1 の続き：課題のリード（17px）が4行に収まるよう、PC の2列を 1：1 に（見出しは2行のまま） */
+@media(min-width:1000px){.c1 .in.ctr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+/* 4. 大見出し h2 を全面で同じ式に：PC は 1440 で 44px（clamp）、スマホは 24px、行間 1.35。下の段の見出し（制作ラインの流れ・対象範囲の h3）は PC 28px／スマホ 20px にそろえる
+   例外（強調の文のため今の大きさ）：オレンジの面「だから／力を入れるのは…」(.so)、解決の結び「…事業の加速につながる。」(.so2)、月の面の理由の大きな文字 (.tt) */
+.bd h2,.xs h2,#mn h2,#st h2,#cs h2.cst{font-size:clamp(30px,3.06vw,44px)!important;line-height:1.35!important}
+.c4 .lnh,.c4 h3.h3{font-size:28px!important;line-height:1.4!important}
+@media(max-width:759px){.bd h2,.xs h2,#mn h2,#st h2,#cs h2.cst{font-size:24px!important}.c4 .lnh,.c4 h3.h3{font-size:20px!important}}
+/* ===== v13 END ===== */
+/* ===== v14 START ===== */
+/* 12/19 りょうさん決定（中間 CTA の B 案）。クリーム地・濃紺 3px の線・8px のずらした影・角丸 24px の横長バナー（限定公開の案内と同じ言語）。左に絵・中央に見出し・右にボタン。この層を消してもバナーの中身（HTML）は B 案のまま */
+.bd.cm{padding:clamp(56px,6vw,88px) 0 calc(48px + clamp(56px,6vw,88px))!important}
+.cm .in.cmb{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:clamp(24px,2.6vw,40px);width:calc(100% - 2*var(--pad));max-width:1120px;margin:0 auto;box-sizing:border-box;padding:clamp(26px,2.6vw,36px) clamp(32px,3.4vw,48px) clamp(26px,2.6vw,36px) clamp(24px,2.6vw,36px)!important;background:radial-gradient(rgba(20,16,42,.13) 1.3px,transparent 1.9px) right 0 top 0/18px 18px no-repeat,#fffaf0;background-size:18px 18px,auto;color:#14102a;border:3px solid #14102a;border-radius:24px;box-shadow:8px 8px 0 #14102a;overflow:visible;text-align:left}
+.cm .in.cmb::before{content:"";position:absolute;right:0;top:0;width:34%;height:60%;background:radial-gradient(rgba(20,16,42,.13) 1.3px,transparent 1.9px) 0 0/18px 18px;-webkit-mask:linear-gradient(225deg,#000,transparent 70%);mask:linear-gradient(225deg,#000,transparent 70%);border-radius:0 21px 0 0;pointer-events:none}
+.cm .in.cmb::after{content:"";position:absolute;left:-46px;bottom:-34px;width:clamp(170px,17vw,240px);aspect-ratio:300/140;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 140'%3E%3Cpath d='M0 60C80 20 190 8 300 24C190 24 90 36 0 60Z' fill='%233fb4dc'/%3E%3Cpath d='M20 92C110 58 210 52 300 62C210 64 110 74 20 92Z' fill='%23ffd23f'/%3E%3Cpath d='M50 120C130 98 220 94 300 100C220 104 130 110 50 120Z' fill='%23d94fd0'/%3E%3C/svg%3E") center/contain no-repeat;transform:rotate(-8deg);pointer-events:none;z-index:-1}
+.cm .cmf{position:relative;width:clamp(96px,9vw,128px)}
+.cm .cmf::after{content:"";position:absolute;right:-18px;top:-6px;width:42px;height:42px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%2314102a' opacity='.5'%3E%3Cpath d='M20 21Q20 30 29 30Q20 30 20 39Q20 30 11 30Q20 30 20 21Z'/%3E%3Cpath d='M80 64Q80 70 86 70Q80 70 80 76Q80 70 74 70Q80 70 80 64Z'/%3E%3C/g%3E%3Cg fill='%23f0983a'%3E%3Cpath d='M62 15Q62 22 69 22Q62 22 62 29Q62 22 55 22Q62 22 62 15Z'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.cm .cmi{display:block;width:100%;height:auto}
+.cm .cmt{position:relative}
+.cm .cmt .kk{margin:0;align-items:flex-start;color:#d9620f}
+.cm .cmt .kk .kjp::before{background:#d9620f}
+.cm .cmt h2{margin:10px 0 0!important;text-align:left;color:#14102a;font-size:clamp(24px,2.1vw,30px)!important;line-height:1.45!important}
+.cm .cmbt{position:relative;display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.cm .cmbt .bt{font-size:16px;padding:8px 8px 8px 28px;gap:16px;min-height:0;letter-spacing:.04em;margin:0;white-space:nowrap}
+.cm .cmbt .bt.w{padding:6px 6px 6px 26px}
+.cm .cmbt .bt::after{width:40px;height:40px;flex:none}
+.cm .cmbt .bt wbr{display:none}
+@media(min-width:1000px){.cm .in.cmb{grid-template-columns:auto auto auto;width:fit-content;column-gap:clamp(28px,2.8vw,40px)}.cm .cmt h2{max-width:11.6em}.cm .cmf{width:clamp(84px,7.5vw,108px)}}
+@media(max-width:999px){
+  .cm .in.cmb{grid-template-columns:1fr;justify-items:center;row-gap:18px;text-align:center;padding:30px 22px 26px!important}
+  .cm .cmf{width:84px}
+  .cm .cmt .kk{align-items:center;margin:0 auto}
+  .cm .cmt h2{text-align:center}
+  .cm .cmbt{width:100%;max-width:360px}
+}
+@media(max-width:759px){
+  .bd.cm{padding:44px 0 calc(28px + 44px)!important}
+  .cm .in.cmb{width:calc(100% - 40px);border-radius:20px;box-shadow:6px 6px 0 #14102a}
+  .cm .cmt h2{font-size:22px!important}
+  .cm .cmbt .bt{font-size:15px;padding:7px 7px 7px 22px;gap:12px}.cm .cmbt .bt.w{padding:5px 5px 5px 20px}.cm .cmbt .bt::after{width:36px;height:36px}
+  .cm .in.cmb::after{width:150px;left:-30px;bottom:-26px}
+}
+@media(max-width:359px){.cm .in.cmb{width:calc(100% - 28px);padding:26px 14px 22px!important}.cm .cmbt .bt{font-size:13.5px;gap:8px;letter-spacing:0}.cm .cmbt .bt.w{padding-left:16px}.cm .cmbt .bt::after{width:32px;height:32px}.cm .cmt h2{font-size:20px}}
+/* ===== v14 END ===== */
+/* ===== v14b 中間 CTA の幅・絵を箱の中へ・ボタン（Octa 12/19） ===== */
+.cm .in.cmb{overflow:hidden;isolation:isolate}
+.cm .in.cmb::after{left:-24px;bottom:-14px;z-index:0}
+.cm .cmf,.cm .cmt,.cm .cmbt{z-index:1}
+.cm .cmbt{gap:14px}
+.cm .cmbt .bt{position:relative;justify-content:center;text-align:center;min-width:0}
+.cm .cmbt .bt:not(.w){color:#fff;padding:15px 64px!important;font-size:16px;letter-spacing:.06em}
+.cm .cmbt .bt:not(.w)::after{position:absolute;right:7px;top:50%;translate:0 -50%;width:38px;height:38px}
+.cm .cmbt .bt.w{background:transparent!important;border:0!important;box-shadow:inset 0 0 0 2px #14102a!important;color:#14102a;padding:15px 28px!important;font-size:15px;letter-spacing:.04em;gap:10px}
+.cm .cmbt .bt.w::after{position:static;width:18px;height:18px;border-radius:0;background-color:transparent;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314102a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7 10l5 5 5-5M5 20h14'/%3E%3C/svg%3E");background-size:contain}
+.cm .cmbt .bt.w:hover{background:#14102a!important;color:#fff}
+.cm .cmbt .bt.w:hover::after{filter:invert(1)}
+@media(min-width:1000px){.cm .in.cmb{grid-template-columns:auto minmax(0,1fr) auto;width:calc(100% - 2*var(--pad));max-width:1120px;column-gap:clamp(32px,3.2vw,48px);padding-left:clamp(36px,3.4vw,52px)!important}.cm .cmbt{width:300px}.cm .cmf{width:clamp(96px,8vw,116px)}}
+@media(max-width:999px){.cm .in.cmb::after{top:40px;bottom:auto;left:-44px;width:150px}}
+@media(max-width:759px){.cm .cmbt .bt:not(.w){padding:14px 56px!important;font-size:15px}.cm .cmbt .bt:not(.w)::after{width:34px;height:34px;right:6px}.cm .cmbt .bt.w{padding:13px 20px!important;font-size:14.5px}.cm .in.cmb::after{top:40px;bottom:auto;left:-44px;width:140px}}
+@media(max-width:359px){.cm .cmbt .bt:not(.w){padding:13px 48px!important;font-size:14px}.cm .cmbt .bt.w{font-size:13.5px;padding:12px 14px!important}}
+/* ===== v14b END ===== */
+/* F11：「だから」のオレンジの面だけ上下の余白を詰める（12/19 りょうさん決定） */
+.bd.c2{min-height:0!important;padding-top:clamp(150px,13vw,190px)!important;padding-bottom:clamp(80px,7.5vw,112px)!important}
+/* スクロール後のヘッダー：ロゴを帯の上下中央に（12/19） */
+.hd.hon .lg{align-self:stretch;height:auto;display:flex;align-items:center;padding-top:0;padding-bottom:0}
+
 </style>
 </head>
 <body>
-<div id="ld"><img class="ldl" src="img/logo-white.webp" alt=""><i class="ldb"></i></div>
+<div id="ld"><img width="936" height="120" class="ldl" src="img/logo-white.webp" alt=""><i class="ldb"></i></div>
 <canvas id="sky"></canvas>
-<img id="hop" src="img/astro-jump.webp" alt="">
-<header class="hd"><a class="lg" href="#fv"><img src="img/logo-mint.webp" alt="Nova Stream" width="936" height="120"></a><a class="bt s" href="#st">相談する</a></header>
+<img width="900" height="779" id="hop" src="img/astro-jump.webp" alt="">
+<header class="hd"><a class="lg" href="#fv"><img src="img/logo-mint.webp" alt="Nova Stream" width="936" height="120"></a><nav class="hdb"><a class="bt s w dl" href="#st">サービス資料DL</a><a class="bt s" href="#st">まずは相談する</a></nav></header>
 
 <main>
 <section id="fv"><div class="pin" id="fvp">
@@ -1031,18 +1847,18 @@ h2 .ch{transform:translateY(.35em);transition:opacity .7s ease-out,transform .9s
     <canvas id="vx"></canvas>
     <div id="ceil" aria-hidden="true"></div>
     <svg id="trk"><path id="tg" fill="none" stroke="#2f8cf0" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path id="ta" fill="none" stroke="#ffd23f" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path id="tp" fill="none" stroke="#ff8a2a" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
-    <img id="earth" src="img/earth.webp" alt="">
+    <img width="1100" height="1102" id="earth" src="img/earth.webp" alt="">
     <svg id="trf"><path id="tf0" fill="none" stroke="#2f8cf0" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path id="tf1" fill="none" stroke="#ffd23f" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path id="tf" fill="none" stroke="#ff8a2a" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path id="tx" fill="none"/><text id="ot" dominant-baseline="hanging"><textPath href="#tx" startOffset="50%" text-anchor="middle"><tspan>制</tspan><tspan>作</tspan><tspan>が</tspan><tspan>、</tspan><tspan>止</tspan><tspan>ま</tspan><tspan>ら</tspan><tspan>ず</tspan><tspan>に</tspan><tspan>回</tspan><tspan>り</tspan><tspan>続</tspan><tspan>け</tspan><tspan>る</tspan><tspan>。</tspan></textPath></text></svg>
     <div class="rk" id="rkF"></div>
-    <img id="as2" src="img/astro-jump.webp" alt="">
+    <img width="900" height="779" id="as2" src="img/astro-jump.webp" alt="">
   </div>
   <div class="hc"><div class="hci">
     <div id="hw">
-    <p class="tgl"><span>制作会社・代理店向け</span><b>Web制作BPOサービス<wbr>「Nova Stream」</b></p>
-    <h1 id="h1"><span class="va"><span class="l"><span>Web制作で、</span></span><span class="l"><span id="l2">売上の<span id="kd">天井</span>を<wbr>壊す。</span></span></span><span class="vb" aria-hidden="true"><span class="l"><span><span class="rb">制作<i>重力</i></span>から、</span></span><span class="l"><span>事業を<em>解き放つ。</em></span></span></span></h1></div>
+    <p class="tgl"><span>採用支援会社・制作会社向け</span><b>WEB制作BPOサービス<wbr>「Nova Stream」</b></p>
+    <h1 id="h1"><span class="va"><span class="l"><span>WEB制作で、</span></span><span class="l"><span id="l2">売上の<span id="kd">天井</span>を<wbr>壊す。</span></span></span><span class="vb" aria-hidden="true"><span class="l"><span><span class="rb">制作<i>重力</i></span>から、</span></span><span class="l"><span>事業を<em>解き放つ。</em></span></span></span></h1></div>
     <div class="rail" id="rail"></div>
-    <div id="fb"><p class="sb"><strong class="sbh"><span class="n">外注管理も、</span><wbr><span class="n">採用の<wbr>手間もいらない。</span></strong><br><span class="n">貴社専用のWeb制作基盤を</span><wbr><span class="n">オーダーメイドで<wbr>構築し、</span><br><span class="n">営業と<wbr>コア業務に<wbr>集中できる</span><wbr><span class="n">体制を<wbr>提供します。</span></p>
-    <div class="cta2"><a class="bt" href="#st">まずは<wbr>相談する</a><a class="bt w" href="#st">サービス資料を<wbr>ダウンロード</a></div></div>
+    <div id="fb"><p class="sb"><strong class="sbh"><span class="n">外注管理も、</span><wbr><span class="n">採用の<wbr>手間もいらない。</span></strong><br><span class="n">貴社専用のWEB制作基盤を</span><wbr><span class="n">オーダーメイドで<wbr>構築し、</span><br><span class="n">営業と<wbr>コア業務に<wbr>集中できる</span><wbr><span class="n">体制を<wbr>提供します。</span></p>
+    <div class="cta2"><a class="bt" href="#st">まずは<wbr>相談する</a><a class="bt w dl" href="#st">サービス資料を<wbr>ダウンロード</a></div></div>
   </div></div>
   <p class="late" id="late"></p>
   <div class="scr" id="scr">Scroll</div>
@@ -1050,67 +1866,63 @@ h2 .ch{transform:translateY(.35em);transition:opacity .7s ease-out,transform .9s
 
 <section id="fl">
   <div class="lane" id="lane"></div>
-  <div class="bd c1"><div class="in ctr">
+  <div class="bd c1"><div class="dcw" aria-hidden="true"><svg class="dc tr" viewBox="-320 -320 640 640"><circle r="250" fill="none" stroke="#ff8a2a" stroke-width="30" stroke-linecap="round" pathLength="100" stroke-dasharray="30 20 18 32"/><circle r="200" fill="none" stroke="#2aa8f5" stroke-width="18" stroke-linecap="round" pathLength="100" stroke-dasharray="22 14 40 24"/><circle r="150" fill="none" stroke="#35c93a" stroke-width="26" stroke-linecap="round" pathLength="100" stroke-dasharray="36 30 14 20"/><circle r="300" fill="none" stroke="#ff86c4" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="16 40 24 20"/></svg><svg class="dc bl r" viewBox="-320 -320 640 640"><circle r="220" fill="none" stroke="#ffd23f" stroke-width="26" stroke-linecap="round" pathLength="100" stroke-dasharray="34 22 20 24"/><circle r="170" fill="none" stroke="#ff86c4" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="20 30 30 20"/><circle r="270" fill="none" stroke="#2aa8f5" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="26 34 14 26"/></svg><i class="sp4" style="left:8%;top:14%;--z:26px;--c:#ff8a2a;animation-delay:0s"></i><i class="sp4" style="left:90%;top:46%;--z:18px;--c:#2aa8f5;animation-delay:0.6s"></i><i class="sp4" style="left:5%;top:52%;--z:14px;--c:#ff86c4;animation-delay:1.1s"></i><i class="sp4" style="left:93%;top:88%;--z:24px;--c:#ffd23f;animation-delay:0.3s"></i></div><div class="in ctr">
     <p class="kk rv"><b>01</b>課題</p>
     <h2 class="rv"><span class="n">案件はあるのに、</span><wbr><span class="n"><em class="acc">作る手</em>が</span><wbr><span class="n">成長を<wbr>止めていませんか？</span></h2>
-    <p class="ld ld2 rv">案件や<wbr>引き合いは<wbr>増えているのに、<wbr>社内の<wbr>制作キャパシティが<wbr>限界。<wbr>フリーランスや<wbr>外注先を<wbr>増やすほど<wbr>進行管理や<wbr>品質のばらつきが<wbr>膨らみ、<wbr>気づけば<wbr>管理コストが<wbr>利益を<wbr>圧迫している<br>——そんな<wbr>「制作の<wbr>天井」を<wbr>抱える<wbr>企業が<wbr>増えています。</p>
-    <div class="wr">
-      <div class="drw rv"><img class="dr" src="img/drag.webp" alt="" loading="lazy"></div>
+    <p class="ld ld2 rv">案件や<wbr>引き合いは<wbr>増えているのに、<wbr>社内の<wbr>制作キャパシティが<wbr>限界。<wbr>フリーランスや<wbr>外注先を<wbr>増やすほど<wbr>進行管理や<wbr>品質のばらつきが<wbr>膨らみ、<wbr>気づけば<wbr>管理コストが<wbr>利益を<wbr>圧迫している<wbr><span class="n">——そんな「制作の天井」を</span><wbr><span class="n">抱える企業が増えています。</span></p>
+    <div class="c1g"><div class="wr">
+      <div class="drw rv"><img width="1300" height="832" class="dr" src="img/drag.webp" alt="" loading="lazy"></div>
       <p class="bb b-1 rv"><span class="n">案件は<wbr>取れるのに、</span><wbr><span class="n">制作キャパが<wbr>上限。</span></p>
       <p class="bb b-2 rv"><span class="n">外注を<wbr>増やすほど、</span><wbr><span class="n">管理・支払工数が<wbr>膨らむ。</span></p>
       <p class="bb b-3 rv"><span class="n">連絡が<wbr>途絶える</span><wbr><span class="n">リスクも<wbr>増える。</span></p>
     </div>
-    <p class="ask rv"><img class="askr" src="img/astro-think.webp" alt="" aria-hidden="true" width="264" height="520"><span>じゃあ、<wbr>どうする？</span></p>
+    <svg class="zar" viewBox="0 0 180 90" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="l" d="M6 70Q70 4 150 30" stroke="#ff8a2a" stroke-width="7"/><g><path d="M140 10l28 26-36 10z" fill="#ff8a2a" stroke="#ff8a2a" stroke-width="5"/></g></svg><p class="ask rv"><img loading="lazy" class="askr" src="img/astro-think.webp" alt="" aria-hidden="true" width="264" height="520"><span>じゃあ、<wbr>どうする？</span></p></div>
   </div></div>
-  <div class="bd c2"><div class="in"><i class="pad" aria-hidden="true"></i>
+  <div class="bd c2"><div class="dcw" aria-hidden="true"><svg class="dc bl" viewBox="-320 -320 640 640"><circle r="230" fill="none" stroke="#14102a" stroke-width="24" stroke-linecap="round" pathLength="100" stroke-dasharray="30 24 20 26"/><circle r="175" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="22 28 30 20"/><circle r="285" fill="none" stroke="#ffd23f" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="18 36 22 24"/></svg><svg class="dc tr r" viewBox="-320 -320 640 640"><circle r="210" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" pathLength="100" stroke-dasharray="26 30 18 26"/><circle r="160" fill="none" stroke="#14102a" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="34 22 20 24"/></svg><i class="sp4" style="left:12%;top:22%;--z:22px;--c:#fff;animation-delay:0s"></i><i class="sp4" style="left:86%;top:70%;--z:16px;--c:#fff;animation-delay:0.7s"></i></div><div class="in"><i class="pad" aria-hidden="true"></i>
     <p class="so rv"><small>だから</small><span class="n">力を<wbr>入れるのは、</span><wbr><span class="n"><em>営業</em>と<em>ディレクション</em></span><wbr><span class="n">だけでいい。</span></p>
-    <div class="fr rv"><i class="ob"></i><img src="img/astro-jump.webp" alt="" width="900" height="779"><s></s><s></s><s></s></div>
+    <div class="fr rv"><i class="ob"></i><!-- オレンジの面の絵：差し替えはこの src（予定 img/astro-relax.webp） --><img loading="lazy" src="img/astro-relax.webp" alt="" width="900" height="636"><s></s><s></s><s></s></div>
   </div></div>
-  <div class="bd c3"><div class="in ctr">
+  <div class="bd c3"><div class="dcw" aria-hidden="true"><svg class="dc tl" viewBox="-320 -320 640 640"><circle r="260" fill="none" stroke="#ffd23f" stroke-width="28" stroke-linecap="round" pathLength="100" stroke-dasharray="32 22 18 28"/><circle r="200" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="20 30 28 22"/><circle r="150" fill="none" stroke="#6fd0ff" stroke-width="24" stroke-linecap="round" pathLength="100" stroke-dasharray="38 26 14 22"/></svg><svg class="dc mr r" viewBox="-320 -320 640 640"><circle r="230" fill="none" stroke="#ff86c4" stroke-width="24" stroke-linecap="round" pathLength="100" stroke-dasharray="28 24 22 26"/><circle r="180" fill="none" stroke="#35c93a" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="36 20 16 28"/><circle r="280" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="16 40 22 22"/></svg><i class="sp4" style="left:92%;top:10%;--z:22px;--c:#ffd23f;animation-delay:0s"></i><i class="sp4" style="left:6%;top:58%;--z:16px;--c:#fff;animation-delay:0.5s"></i><i class="sp4" style="left:94%;top:90%;--z:14px;--c:#6fd0ff;animation-delay:1s"></i></div><div class="in ctr">
     <p class="kk rv"><b>02</b>解決</p>
-    <h2 class="rv"><span class="n">人手を<wbr>増やすのではなく、</span><wbr><span class="n">「制作の<wbr>仕組み」を</span><wbr><span class="n">導入するという<wbr>選択。</span></h2>
-    <p class="ld ld2 rv">属人的な外注管理<wbr>（As-Is）から、<wbr>発注・制作・本番反映までを<wbr>一元化した<wbr>専用ライン<wbr>（To-Be）へ。<br>単なる<wbr>スポット外注ではなく、<wbr>貴社の<wbr>業務フローに<wbr>合わせたWeb制作BPO基盤を<wbr>構築します。</p>
-    <div class="ba">
-      <div class="bf rv"><p class="bl"><b>As-Is</b>属人的な外注管理</p>
-        <div class="sc sb4"><img class="bai" src="img/ba-chaos.webp" alt="" loading="lazy">
-          <span class="sy s1">進行どうなってる？</span><span class="sy s2">連絡がつかない</span><span class="sy s3">支払・見積の<wbr>調整が…</span></div>
-        <ul><li>案件は<wbr>取れるが、<wbr>制作キャパが<wbr>上限</li><li><span class="n">外注を<wbr>増やすほど、</span><wbr><span class="n">管理・支払工数が<wbr>膨らむ</span></li><li>品質のばらつき、<wbr>連絡途絶の<wbr>リスク</li></ul></div>
-      <div class="arw rv"><i></i></div>
-      <div class="af rv"><p class="bl"><b>To-Be</b>一元化した<wbr>専用ライン</p>
-        <div class="sc sa4"><div class="orb2" id="orb2"><i class="el"></i><img class="oa" src="img/ba-astro.webp" alt="" loading="lazy"><i class="oc" style="--c:#ff8a2a"></i><i class="oc" style="--c:#5ad0f5"></i><i class="oc" style="--c:#ffd23f"></i><i class="oc" style="--c:#a46ee8"></i><i class="oc" style="--c:#ff86c4"></i><i class="oc" style="--c:#5ad0f5"></i></div><span class="hub">一元管理</span></div>
-        <ul><li>発注・制作・本番反映までを<wbr>一元管理</li><li>貴社の<wbr>業務フローに<wbr>合わせた<wbr>専用ライン</li><li>スムーズに<wbr>回り、<wbr>次の<wbr>事業開発へ<wbr>進める</li></ul></div>
-    </div>
+    <h2 class="rv"><span class="n">人手を<wbr>増やすのではなく、</span><br><span class="n">「制作の<wbr>仕組み」を</span><wbr><span class="n">導入するという<wbr>選択。</span></h2>
+    <p class="ld ld2 rv">属人的な外注管理<wbr><span class="n">（As-Is）から、</span><wbr>発注・制作・本番反映までを<wbr>一元化した<wbr>専用ライン<wbr><span class="n">（To-Be）へ。</span><br>単なる<wbr>スポット外注ではなく、<wbr>貴社の<wbr>業務フローに<wbr>合わせたWEB制作BPO基盤を<wbr>構築します。</p>
+    <div class="pq"><div class="pqh rv"><p class="bl as"><b>As-Is</b>属人的な外注管理</p><i></i><p class="bl tb"><b>To-Be</b>一元化した<wbr>専用ライン</p></div><div class="pqr rv"><div class="pqc a"><span class="ivi"><svg class="iis" viewBox="0 0 240 160" fill="none" stroke="#14102a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="14" y="52" width="98" height="68" rx="7" fill="#fff"/><path d="M14 66h98"/><circle cx="23" cy="59" r="1.800" fill="#14102a"/><circle cx="30" cy="59" r="1.800" fill="#14102a"/><g stroke="none"><rect x="22" y="73" width="60" height="8" rx="3" fill="#ff5a4f"/><rect x="22" y="85" width="78" height="8" rx="3" fill="#ff8a2a"/><rect x="22" y="97" width="46" height="8" rx="3" fill="#ffd23f"/><rect x="22" y="109" width="70" height="6" rx="3" fill="#ff5a4f"/></g><path d="M52 120v12M36 133h34"/><image href="img/ba-chaos.webp" x="92" y="30" width="150" height="100"/><circle cx="100" cy="46" r="13" fill="#ff5a4f"/><path d="M100 39v8M100 52v.500" stroke="#fff" stroke-width="3.500"/><g stroke="none" fill="#fff"><rect x="150" y="6" width="26" height="18" rx="3" transform="rotate(-14 163 15)"/><rect x="196" y="12" width="24" height="17" rx="3" transform="rotate(12 208 20)"/></g><g stroke-width="2.200"><rect x="150" y="6" width="26" height="18" rx="3" transform="rotate(-14 163 15)"/><rect x="196" y="12" width="24" height="17" rx="3" transform="rotate(12 208 20)"/></g></svg></span><p class="ivt">案件は<wbr>取れるが、<wbr>制作キャパが<wbr>上限</p></div><div class="pqa"><svg viewBox="0 0 90 28" aria-hidden="true"><path class="l" d="M4 14h64" fill="none" stroke="#ffd23f" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 11"/><path d="M62 3l22 11-22 11z" fill="#ffd23f" stroke="#ffd23f" stroke-width="3" stroke-linejoin="round"/></svg></div><div class="pqc b"><span class="ivi"><svg class="iis" viewBox="0 0 240 160" fill="none" stroke="#14102a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><image href="img/ba-calm.webp" x="18" y="10" width="204" height="131"/><g><rect x="80" y="130" width="80" height="24" rx="12" fill="#14102a"/><text x="120" y="147" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" stroke="none">一元管理</text></g></svg></span><p class="ivt">発注・制作・本番反映までを<wbr>一元管理</p></div></div><div class="pqr rv"><div class="pqc a"><span class="ivi"><svg class="iis" viewBox="0 0 240 160" fill="none" stroke="#14102a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><image href="img/ba-sales.webp" x="14" y="12" width="108" height="140"/><g transform="rotate(10 176 60)"><rect x="150" y="26" width="52" height="68" rx="5" fill="#fff"/><path d="M159 41h22M159 51h34M159 61h34" stroke-width="2.500"/><circle cx="186" cy="78" r="10" fill="#ff5a4f"/><path d="M181.5 73l4.500 6 4.500-6M186 79v6M182 80.5h8" stroke="#fff" stroke-width="2.200"/></g><g transform="rotate(-8 154 92)"><rect x="128" y="58" width="52" height="68" rx="5" fill="#fff"/><path d="M137 73h22M137 83h34M137 93h34" stroke-width="2.500"/><circle cx="164" cy="110" r="10" fill="#ff8a2a"/><path d="M159.5 105l4.500 6 4.500-6M164 111v6M160 112.5h8" stroke="#fff" stroke-width="2.200"/></g><g transform="rotate(6 196 108)"><rect x="170" y="74" width="52" height="68" rx="5" fill="#fff"/><path d="M179 89h22M179 99h34M179 109h34" stroke-width="2.500"/><circle cx="206" cy="126" r="10" fill="#ff5a4f"/><path d="M201.5 121l4.500 6 4.500-6M206 127v6M202 128.5h8" stroke="#fff" stroke-width="2.200"/></g><path d="M112 30q10-12 22-8" stroke="#14102a" stroke-dasharray="2 7"/><g stroke="none" fill="#14102a"><circle cx="64" cy="14" r="2.600"/><circle cx="74" cy="10" r="2.600"/><circle cx="84" cy="14" r="2.600"/></g></svg></span><p class="ivt"><span class="n">外注を<wbr>増やすほど、</span><wbr><span class="n">管理・支払工数が<wbr>膨らむ</span></p></div><div class="pqa"><svg viewBox="0 0 90 28" aria-hidden="true"><path class="l" d="M4 14h64" fill="none" stroke="#ffd23f" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 11"/><path d="M62 3l22 11-22 11z" fill="#ffd23f" stroke="#ffd23f" stroke-width="3" stroke-linejoin="round"/></svg></div><div class="pqc b"><span class="ivi"><svg class="iis" viewBox="0 0 240 160" fill="none" stroke="#14102a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><image href="img/tobe-line.webp" x="0" y="0" width="240" height="160"/></svg></span><p class="ivt">貴社の<wbr>業務フローに<wbr>合わせた<wbr>専用ライン</p></div></div><div class="pqr rv"><div class="pqc a"><span class="ivi"><svg class="iis" viewBox="0 0 240 160" fill="none" stroke="#14102a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><image href="img/astro-chase-ufo.webp" x="38" y="5" width="164" height="150"/></svg></span><p class="ivt">品質のばらつき、<wbr>連絡途絶の<wbr>リスク</p></div><div class="pqa"><svg viewBox="0 0 90 28" aria-hidden="true"><path class="l" d="M4 14h64" fill="none" stroke="#ffd23f" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 11"/><path d="M62 3l22 11-22 11z" fill="#ffd23f" stroke="#ffd23f" stroke-width="3" stroke-linejoin="round"/></svg></div><div class="pqc b"><span class="ivi"><svg class="iis" viewBox="0 0 240 160" fill="none" stroke="#14102a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M20 140q70 10 120-36t84-78" stroke="#ffd23f" stroke-width="9"/><path d="M196 22l30 2-4 30" stroke="#ffd23f" stroke-width="9"/><image href="img/rocket.webp" x="112" y="26" width="118" height="59" transform="rotate(-32 171 55)"/><image href="img/astro.webp" x="10" y="56" width="110" height="101"/><path d="M146 112l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#fff" stroke-width="2.200"/><path d="M52 26l2.600 7.400 7.400 2.600-7.400 2.600-2.600 7.400-2.600-7.400-7.400-2.600 7.400-2.600z" fill="#ff8a2a" stroke="none"/></svg></span><p class="ivt">スムーズに<wbr>回り、<wbr>次の<wbr>事業開発へ<wbr>進める</p></div></div></div>
     <p class="so2 rv"><span class="n">スピード・品質・</span><wbr><span class="n">単価の<wbr>改善が、</span><wbr><span class="n"><em>事業の<wbr>加速</em>につながる。</span></p>
   </div></div>
-  <div class="bd cm"><div class="in ctr">
-    <p class="kk rv">ご相談</p><i class="cpl p1" aria-hidden="true"></i><i class="cpl p2" aria-hidden="true"></i><img class="cfa a1" src="img/ba-astro.webp" alt="" aria-hidden="true"><img class="cfa a2" src="img/astro-jump.webp" alt="" aria-hidden="true"><i class="shs" aria-hidden="true"><b></b><b></b><b></b></i><i class="cms s4"></i><i class="cms s5"></i><i class="cms s6"></i>
-    <i class="cms s1"></i><i class="cms s2"></i><i class="cms s3"></i>
-    <h2 class="rv"><span class="n">まずは<wbr>貴社の<wbr>制作課題を</span><wbr><span class="n">お聞かせください</span></h2>
-    <div class="lp rv" aria-hidden="true"><span class="rkw"><img src="img/rocket.webp" alt=""></span><i class="pd"></i><i class="sm s1"></i><i class="sm s2"></i><i class="sm s3"></i><i class="sm s4"></i><span class="flg"></span></div>
-    <div class="cta2 rv"><a class="bt" href="#st">無料相談する</a><a class="bt w" href="#st">サービス資料を<wbr>ダウンロード</a></div>
+  <div class="bd cm"><div class="in cmb">
+    <div class="cmf" aria-hidden="true"><img class="cmi" loading="lazy" src="img/astro-listen.webp" alt="" width="315" height="640"></div><!-- 中間 CTA の絵：差し替えはこの src だけ（予定 img/astro-listen.webp） -->
+    <div class="cmt"><p class="kk rv">ご相談</p>
+    <h2 class="rv"><span class="n">まずは<wbr>貴社の<wbr>制作課題を</span><wbr><span class="n">お聞かせください</span></h2></div>
+    <div class="cmbt"><a class="bt" href="#st">無料相談する</a><a class="bt w dl" href="#st">サービス資料を<wbr>ダウンロード</a></div>
   </div></div>
-  <div class="bd c4"><div class="in ctr">
+  <div class="bd c4"><div class="dcw" aria-hidden="true"><svg class="dc ml" viewBox="-320 -320 640 640"><circle r="240" fill="none" stroke="#2aa8f5" stroke-width="26" stroke-linecap="round" pathLength="100" stroke-dasharray="30 22 20 28"/><circle r="185" fill="none" stroke="#ff86c4" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="22 30 26 22"/><circle r="290" fill="none" stroke="#ff8a2a" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="18 38 20 24"/></svg><svg class="dc br r" viewBox="-320 -320 640 640"><circle r="230" fill="none" stroke="#35c93a" stroke-width="28" stroke-linecap="round" pathLength="100" stroke-dasharray="34 24 16 26"/><circle r="175" fill="none" stroke="#ffd23f" stroke-width="18" stroke-linecap="round" pathLength="100" stroke-dasharray="24 26 30 20"/></svg><i class="sp4" style="left:90%;top:8%;--z:24px;--c:#ff8a2a;animation-delay:0s"></i><i class="sp4" style="left:7%;top:12%;--z:16px;--c:#2aa8f5;animation-delay:0.4s"></i><i class="sp4" style="left:94%;top:52%;--z:14px;--c:#ff86c4;animation-delay:0.9s"></i></div><div class="in ctr">
     <p class="kk rv"><b>03</b>サービス概要</p>
-    <h2 class="rv"><span class="n">貴社専用のWeb制作ラインを、</span><wbr><span class="n">オーダーメイドで</span><wbr><span class="n">まるごと<wbr>構築。</span></h2>
-    <p class="ld ld2 rv">LP制作<wbr>（FV動画対応）から<wbr>コーポレートHP構築、<wbr>WordPress実装・本番反映、<wbr>納品後の<wbr>保守運用まで。<wbr>貴社の<wbr>案件規模や<wbr>進行ルールに<wbr>合わせて<wbr>設計した<wbr>制作基盤を、<br>月額固定費なし<wbr>・制作本数に<wbr>応じた<wbr>従量課金で<wbr>ご提供します。</p>
-    <h3 class="lnh rv"><span>貴社専用に<wbr>構築する<wbr><em>制作ライン</em>の<wbr>例</span></h3>
-    <div class="lnw"><span class="trv" aria-hidden="true"><i class="fm"></i><img src="img/rocket.webp" alt=""></span><ul class="ln">
-      <li class="rv"><i>01</i><span class="ill"><svg class="art" viewBox="0 0 92 190"><rect x="44" y="0" width="4" height="26" fill="#cfd3e6"/><circle cx="46" cy="4" r="5" fill="#ffd23f"/><path d="M6 24h80l-10 40H16z" fill="#35c93a"/><path d="M12 30h68l-5 22H17z" fill="#b9f5ff"/><rect x="30" y="62" width="32" height="128" fill="#eef1fb"/><rect x="30" y="62" width="13" height="128" fill="#fff"/><rect x="18" y="176" width="56" height="14" rx="4" fill="#1e9a25"/><g fill="#2aa8f5"><rect x="41" y="80" width="10" height="12" rx="2"/><rect x="41" y="106" width="10" height="12" rx="2"/><rect x="41" y="132" width="10" height="12" rx="2"/></g></svg></span><b><span class="n">専用アプリによる</span><wbr><span class="n">発注・進捗の</span><wbr><span class="n"><em class="e1">一元管理</em></span></b></li>
-      <li class="rv"><i>02</i><span class="ill"><svg class="art" viewBox="0 0 126 92"><rect x="60" y="0" width="4" height="22" fill="#cfd3e6"/><circle cx="62" cy="4" r="5" fill="#e64e43"/><path d="M4 92V70a59 59 0 01118 0v22z" fill="#eef1fb"/><path d="M4 92V70a59 59 0 0159-59v81z" fill="#fff"/><rect x="0" y="78" width="126" height="14" rx="4" fill="#2aa8f5"/><path d="M50 92V62a13 13 0 0126 0v30z" fill="#1b2a6b"/><circle cx="26" cy="54" r="9" fill="#6fd0ff"/><circle cx="100" cy="54" r="9" fill="#6fd0ff"/></svg></span><b><span class="n">統一された</span><wbr><span class="n"><em class="e2">発注・フィードバック</em></span><wbr><span class="n">フローの整備</span></b></li>
-      <li class="rv"><i>03</i><span class="ill"><svg class="art" viewBox="0 0 112 124"><path d="M56 60L80 20" stroke="#cfd3e6" stroke-width="5"/><circle cx="82" cy="17" r="7" fill="#e64e43"/><path d="M10 40a52 52 0 0086 44z" fill="#fff"/><path d="M10 40a52 52 0 0050 52z" fill="#dfe4f6"/><rect x="46" y="78" width="14" height="30" fill="#cfd3e6"/><rect x="16" y="100" width="80" height="24" rx="8" fill="#ee4fe0"/><rect x="46" y="108" width="20" height="16" rx="3" fill="#1b2a6b"/></svg></span><b><span class="n"><em class="e3">プロ監修</em>による</span><wbr><span class="n">品質チェック体制の</span><wbr><span class="n">構築</span></b></li>
-      <li class="rv"><i>04</i><span class="ill"><svg class="art" viewBox="0 0 140 108"><rect x="100" y="0" width="18" height="52" rx="4" fill="#cfd3e6"/><rect x="100" y="8" width="18" height="8" fill="#e64e43"/><path d="M0 108V56l34-22v22l34-22v22l34-22v22h38v52z" fill="#2aa8f5"/><path d="M0 108V56l34-22v74z" fill="#6fd0ff"/><g fill="#fff6c8"><rect x="14" y="70" width="18" height="14" rx="3"/><rect x="46" y="70" width="18" height="14" rx="3"/><rect x="78" y="70" width="18" height="14" rx="3"/></g><rect x="108" y="74" width="20" height="34" rx="4" fill="#1b2a6b"/></svg></span><b><span class="n">納品後の<wbr>修正ルール・</span><wbr><span class="n">保守運用体制の</span><wbr><span class="n"><em class="e4">明確化</em></span></b></li>
+    <h2 class="rv"><span class="n">貴社専用の</span><wbr><span class="n">WEB制作ラインを、</span><wbr><span class="n">オーダーメイドで</span><wbr><span class="n">まるごと構築。</span></h2>
+    <div class="c4art" aria-hidden="true"><i class="dsk"></i><i class="wk"></i><img loading="lazy" src="img/astro.webp" alt="" width="900" height="825"></div>
+    <p class="ld ld2 ld4 rv"><span class="s1">LP制作<wbr>（FV動画対応）から<wbr>コーポレートHP構築、<wbr>WordPress実装・本番反映、<wbr>納品後の<wbr>保守運用まで。</span><wbr>貴社の<wbr>案件規模や<wbr>進行ルールに<wbr>合わせて<wbr>設計した<wbr>制作基盤を、<wbr><span class="n">月額固定費なし・</span><wbr><span class="n">制作本数に応じた</span><wbr><span class="n">従量課金で</span><wbr><span class="n">ご提供します。</span></p>
+    <div class="sbx sbx1">
+    <h3 class="lnh rv"><span><span class="n">貴社専用に構築する</span><wbr><span class="n"><em>制作ライン</em>の流れ</span></span></h3>
+    <div class="lnw"><span class="trv" aria-hidden="true"><i class="fm"></i><img loading="lazy" width="700" height="348" src="img/rocket.webp" alt=""></span><ul class="ln">
+      <li class="rv"><i>01</i><span class="ill"><svg class="art2" viewBox="0 0 200 120" fill="none" stroke="#14102a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="16" y="30" width="38" height="30" rx="5" fill="#6fd0ff"/><circle cx="27" cy="40" r="4" fill="#ffd23f" stroke="none"/><path d="M19 56l10-9 8 6 7-5 8 8" stroke-width="2.5"/><rect x="150" y="22" width="32" height="40" rx="4" fill="#fff"/><path d="M157 33h18M157 41h18M157 49h10" stroke-width="2.5"/><path d="M58 46h10M142 44h-10" stroke="#ff8a2a" stroke-dasharray="1 7" stroke-width="4"/><rect x="72" y="6" width="56" height="108" rx="11" fill="#fff"/><path d="M75 20h50" stroke-width="2.5"/><rect x="80" y="28" width="40" height="20" rx="4" fill="#ffd23f" stroke="none"/><rect x="80" y="54" width="18" height="14" rx="3" fill="#ff9af2" stroke="none"/><rect x="102" y="54" width="18" height="14" rx="3" fill="#6fd0ff" stroke="none"/><rect x="80" y="78" width="40" height="18" rx="9" fill="#ff8a2a"/><path d="M112 88l22 8-9 4 7 10-6 4-7-10-6 7z" fill="#fff"/><path d="M104 74l-3-6M114 72l1-7M123 76l5-5" stroke="#ff8a2a" stroke-width="2.5"/></svg></span><b>専用アプリから<wbr><mark>ワンクリックで<wbr>発注</mark>・<wbr>素材共有</b></li>
+      <li class="rv"><i>02</i><span class="ill"><svg class="art2" viewBox="0 0 200 120" fill="none" stroke="#14102a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M6 40h18M2 58h14M8 76h16" stroke="#ff8a2a" stroke-width="4"/><rect x="30" y="14" width="118" height="92" rx="8" fill="#fff"/><path d="M30 30h118"/><circle cx="40" cy="22" r="2" fill="#14102a"/><circle cx="48" cy="22" r="2" fill="#14102a"/><rect x="38" y="38" width="102" height="28" rx="4" fill="#2aa8f5" stroke="none"/><path d="M46 48h34M46 57h20" stroke="#fff"/><rect x="38" y="72" width="30" height="26" rx="3" fill="#ffd23f" stroke="none"/><rect x="74" y="72" width="30" height="26" rx="3" fill="#ff9af2" stroke="none"/><path d="M110 72h30v26h-30z" stroke-dasharray="5 5" stroke-width="2.5"/><path d="M158 40v-9M150 31h16" stroke-width="4"/><circle cx="158" cy="74" r="32" fill="#fff"/><circle cx="158" cy="74" r="23" fill="#f6f1e4" stroke="none"/><path d="M158 74V56" stroke-width="4"/><path d="M158 74l13 8" stroke="#ff8a2a" stroke-width="4"/><circle cx="158" cy="74" r="3.5" fill="#14102a"/></svg></span><b>独自スキームで<wbr>制作し、<wbr><mark>最短当日〜<wbr>3営業日</mark>で<wbr>初稿提出</b></li>
+      <li class="rv"><i>03</i><span class="ill"><svg class="art2" viewBox="0 0 200 120" fill="none" stroke="#14102a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="40" y="8" width="96" height="106" rx="8" fill="#fff"/><g stroke="none" fill="#35c93a"><circle cx="58" cy="32" r="9"/><circle cx="58" cy="60" r="9"/></g><path d="M53.5 32l3.5 3.5 6-7M53.5 60l3.5 3.5 6-7" stroke="#fff" stroke-width="2.8"/><circle cx="58" cy="88" r="8" fill="#fff" stroke="#cfd3e6"/><path d="M76 29h44M76 37h28M76 57h44M76 65h30M76 86h34" stroke-width="2.5"/><path d="M146 92l22 22" stroke-width="9"/><circle cx="130" cy="76" r="25" fill="#b9f5ff"/><path d="M119 76l8 8 15-17" stroke="#ee4fe0" stroke-width="5"/><path d="M172 22l3.5 10 10 3.5-10 3.5-3.5 10-3.5-10-10-3.5 10-3.5z" fill="#ffd23f" stroke-width="2.5"/><path d="M22 54l2.4 6.6 6.6 2.4-6.6 2.4-2.4 6.6-2.4-6.6-6.6-2.4 6.6-2.4z" fill="#ff8a2a" stroke="none"/></svg></span><b><mark>プロ監修の<wbr>品質チェック</mark>と、<wbr>スムーズな<wbr>修正対応</b></li>
+      <li class="rv"><i>04</i><span class="ill"><svg class="art2" viewBox="0 0 200 120" fill="none" stroke="#14102a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M122 58a20 20 0 01-3-39.800a27 27 0 0152 5a18 18 0 01-3 34.800z" fill="#fff"/><path d="M146 52V30M136 39l10-10 10 10" stroke="#ff8a2a" stroke-width="5"/><rect x="18" y="20" width="84" height="26" rx="5" fill="#1b2a6b"/><rect x="18" y="50" width="84" height="26" rx="5" fill="#1b2a6b"/><rect x="18" y="80" width="84" height="26" rx="5" fill="#1b2a6b"/><g fill="#35c93a" stroke="none"><circle cx="32" cy="33" r="4"/><circle cx="32" cy="63" r="4"/><circle cx="32" cy="93" r="4"/></g><path d="M46 33h42M46 63h42M46 93h42" stroke="#6fd0ff" stroke-width="2.5"/><path d="M102 63h14" stroke-dasharray="1 7" stroke="#ff8a2a" stroke-width="4"/><path d="M152 68l24 8v16c0 13-10 20-24 26-14-6-24-13-24-26V76z" fill="#ee4fe0"/><path d="M141 91l8 8 14-15" stroke="#fff" stroke-width="5"/></svg></span><b>本番サーバー<wbr>反映まで<wbr>完結。<wbr>納品後の<wbr><mark>保守も<wbr>一元管理</mark></b></li>
     </ul></div>
     <div class="rl rv">
-      <div class="yu"><small>貴社</small><b><span class="n">営業と</span><wbr><span class="n">コア業務に集中</span></b><ul><li>営業</li><li>コア業務</li></ul><img src="img/ba-sales.webp" alt=""></div>
+      <div class="yu"><small>貴社</small><b><span class="n">営業と</span><wbr><span class="n">コア業務に集中</span></b><ul><li>新規開拓</li><li>顧客対応</li><li>事業企画</li></ul><img loading="lazy" width="870" height="1130" src="img/ba-sales.webp" alt=""></div>
       <i class="pl">＋</i>
-      <div class="nv"><small>Nova Stream</small><b><span class="n">貴社専用の</span><wbr><span class="n">Web制作基盤</span></b><ul><li>発注</li><li>制作</li><li>本番反映</li><li>保守運用</li></ul><img src="img/rocket.webp" alt=""></div>
+      <div class="nv"><small>Nova Stream</small><b><span class="n">貴社専用の</span><wbr><span class="n">WEB制作基盤</span></b><ul><li>進行管理</li><li>制作</li><li>本番反映</li><li>保守運用</li></ul><img loading="lazy" width="700" height="348" src="img/rocket.webp" alt=""></div>
     </div>
+    </div>
+    <div class="sbx sbx2">
     <h3 class="h3 rv"><span>対象範囲</span></h3>
+    <p class="svn rv">※詳細な制作仕様・<wbr>対応範囲については、<wbr>サービス概要資料または<wbr>お打ち合わせ時に<wbr>ご案内いたします。</p>
     <div class="sv">
-      <div class="rv"><svg class="mk" viewBox="0 0 110 72" fill="none" stroke="#14102a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="36" y="3" width="38" height="66" rx="7" fill="#fff"/><path d="M39 10h32v22H39z" fill="#2aa8f5" stroke="none"/><circle cx="62" cy="18" r="5" fill="#ffd23f" stroke="none"/><path d="M43 38h22M43 44h16"/><rect x="45" y="52" width="20" height="7" rx="3.5" fill="#ff8a2a"/></svg><b>LP制作</b><ul><li>FV動画対応</li></ul></div>
-      <div class="rv"><svg class="mk" viewBox="0 0 110 72" fill="none" stroke="#14102a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="10" y="4" width="90" height="64" rx="7" fill="#fff"/><path d="M10 16h90"/><circle cx="18" cy="10" r="1.6" fill="#14102a"/><circle cx="24" cy="10" r="1.6" fill="#14102a"/><path d="M16 22h88" stroke="none"/><rect x="16" y="22" width="78" height="20" rx="3" fill="#ffd23f"/><path d="M22 30h30M22 35h18"/><rect x="16" y="48" width="23" height="14" rx="2" fill="#6fd0ff"/><rect x="44" y="48" width="23" height="14" rx="2" fill="#ff9af2"/><rect x="72" y="48" width="22" height="14" rx="2" fill="#35c93a"/></svg><b>HP制作</b><ul><li>コーポレートサイト</li><li>採用サイト</li></ul></div>
-      <div class="rv"><svg class="mk" viewBox="0 0 110 72" fill="none" stroke="#14102a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="14" width="36" height="46" rx="4" fill="#fff"/><path d="M13 24h22M13 31h22M13 38h14"/><path d="M48 37h14" stroke="#ff8a2a" stroke-width="4"/><path d="M57 30l7 7-7 7" stroke="#ff8a2a" stroke-width="4"/><rect x="70" y="8" width="34" height="18" rx="3" fill="#1b2a6b"/><rect x="70" y="28" width="34" height="18" rx="3" fill="#1b2a6b"/><rect x="70" y="48" width="34" height="18" rx="3" fill="#1b2a6b"/><g fill="#35c93a" stroke="none"><circle cx="78" cy="17" r="2.6"/><circle cx="78" cy="37" r="2.6"/><circle cx="78" cy="57" r="2.6"/></g><path d="M86 17h12M86 37h12M86 57h12" stroke="#6fd0ff"/></svg><b><span class="n">WordPress実装・</span><wbr><span class="n">本番反映</span></b><ul><li>本番サーバーへの<wbr>アップロード</li></ul></div>
-      <div class="rv"><svg class="mk" viewBox="0 0 110 72" fill="none" stroke="#14102a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="8" width="72" height="54" rx="6" fill="#fff"/><path d="M6 19h72"/><rect x="13" y="25" width="58" height="14" rx="2" fill="#ffd23f"/><path d="M13 46h40M13 53h28"/><circle cx="84" cy="46" r="17" fill="#ee4fe0"/><path d="M76 46l6 6 10-11" stroke="#fff" stroke-width="4"/></svg><b>保守運用</b><ul><li>月額保守</li><li>納品後の<wbr>軽微な修正</li></ul></div>
+      <div class="rv"><svg class="mk" viewBox="33 0 44 72" fill="none" stroke="#14102a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="36" y="3" width="38" height="66" rx="7" fill="#fff"/><path d="M39 10h32v22H39z" fill="#2aa8f5" stroke="none"/><circle cx="62" cy="18" r="5" fill="#ffd23f" stroke="none"/><path d="M43 38h22M43 44h16"/><rect x="45" y="52" width="20" height="7" rx="3.5" fill="#ff8a2a"/></svg><b>LP制作</b><ul><li>FV動画対応</li></ul></div>
+      <div class="rv"><svg class="mk" viewBox="7 1 100 70" fill="none" stroke="#14102a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="10" y="4" width="90" height="64" rx="7" fill="#fff"/><path d="M10 16h90"/><circle cx="18" cy="10" r="1.6" fill="#14102a"/><circle cx="24" cy="10" r="1.6" fill="#14102a"/><path d="M16 22h88" stroke="none"/><rect x="16" y="22" width="78" height="20" rx="3" fill="#ffd23f"/><path d="M22 30h30M22 35h18"/><rect x="16" y="48" width="23" height="14" rx="2" fill="#6fd0ff"/><rect x="44" y="48" width="23" height="14" rx="2" fill="#ff9af2"/><rect x="72" y="48" width="22" height="14" rx="2" fill="#35c93a"/></svg><b>HP制作</b><ul><li>コーポレートサイト</li><li>採用サイト</li></ul></div>
+      <div class="rv"><svg class="mk" viewBox="3 5 104 64" fill="none" stroke="#14102a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="14" width="36" height="46" rx="4" fill="#fff"/><path d="M13 24h22M13 31h22M13 38h14"/><path d="M48 37h14" stroke="#ff8a2a" stroke-width="4"/><path d="M57 30l7 7-7 7" stroke="#ff8a2a" stroke-width="4"/><rect x="70" y="8" width="34" height="18" rx="3" fill="#1b2a6b"/><rect x="70" y="28" width="34" height="18" rx="3" fill="#1b2a6b"/><rect x="70" y="48" width="34" height="18" rx="3" fill="#1b2a6b"/><g fill="#35c93a" stroke="none"><circle cx="78" cy="17" r="2.6"/><circle cx="78" cy="37" r="2.6"/><circle cx="78" cy="57" r="2.6"/></g><path d="M86 17h12M86 37h12M86 57h12" stroke="#6fd0ff"/></svg><b><span class="n">WordPress実装・</span><wbr><span class="n">本番反映</span></b><ul><li>本番サーバーへの<wbr>アップロード</li></ul></div>
+      <div class="rv"><svg class="mk" viewBox="3 5 101 61" fill="none" stroke="#14102a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="8" width="72" height="54" rx="6" fill="#fff"/><path d="M6 19h72"/><rect x="13" y="25" width="58" height="14" rx="2" fill="#ffd23f"/><path d="M13 46h40M13 53h28"/><circle cx="84" cy="46" r="17" fill="#ee4fe0"/><path d="M76 46l6 6 10-11" stroke="#fff" stroke-width="4"/></svg><b>保守運用</b><ul><li>月額保守</li><li>納品後の<wbr>軽微な修正</li></ul></div>
+    </div>
     </div>
   </div></div>
 </section>
@@ -1118,7 +1930,7 @@ h2 .ch{transform:translateY(.35em);transition:opacity .7s ease-out,transform .9s
 <section id="mn"><div class="pin" id="mnp">
   <div class="msky" id="msky"></div>
   <div class="mst">
-    <img class="me" id="me" src="img/earth.webp" alt="">
+    <img loading="lazy" width="1100" height="1102" class="me" id="me" src="img/earth.webp" alt="">
     <div class="beam" id="beam"></div>
     <div class="mrot" id="mrot"></div>
     <div class="chip" id="chE"><b>EARTH</b><span>貴社が<wbr>集中すること</span><strong>営業 ／ コア業務</strong></div>
@@ -1141,7 +1953,7 @@ h2 .ch{transform:translateY(.35em);transition:opacity .7s ease-out,transform .9s
   </div>
 </div></section>
 
-<section class="xs cs" id="cs"><div class="in ctr">
+<section class="xs cs" id="cs"><div class="dcw" aria-hidden="true"><svg class="dc tr" viewBox="-320 -320 640 640"><circle r="260" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" pathLength="100" stroke-dasharray="30 22 20 28"/><circle r="205" fill="none" stroke="#14102a" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="20 32 26 22"/><circle r="150" fill="none" stroke="#ffd23f" stroke-width="24" stroke-linecap="round" pathLength="100" stroke-dasharray="36 26 16 22"/></svg><svg class="dc ml r" viewBox="-320 -320 640 640"><circle r="230" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="24 30 24 22"/><circle r="180" fill="none" stroke="#ffd23f" stroke-width="26" stroke-linecap="round" pathLength="100" stroke-dasharray="32 24 18 26"/></svg><i class="sp4" style="left:8%;top:6%;--z:22px;--c:#fff;animation-delay:0s"></i><i class="sp4" style="left:92%;top:40%;--z:16px;--c:#14102a;animation-delay:0.6s"></i></div><div class="in ctr">
   <p class="kk rv"><b>05</b>導入事例</p>
   <div class="csc rv">
     <h2 class="cst"><span class="n">制作・管理工数を</span><wbr><span class="n">半分以下に<wbr>削減し、</span><br><span class="n">受注拡大の<wbr>ボトルネックを<wbr>解消。</span><br><em><span class="n">月間80〜100件<wbr>（約2倍）の</span><wbr><span class="n">制作体制を<wbr>確立し、</span></em><wbr><span class="n">事業成長を<wbr>加速！</span></h2>
@@ -1150,9 +1962,9 @@ h2 .ch{transform:translateY(.35em);transition:opacity .7s ease-out,transform .9s
         <div class="cic"><svg viewBox="0 0 120 90" fill="none" stroke="#14102a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="18" y="14" width="46" height="66" rx="4" fill="#fff"/><rect x="64" y="38" width="38" height="42" rx="4" fill="#ffd23f"/><path d="M30 28h8M46 28h8M30 42h8M46 42h8M30 56h8M46 56h8M76 52h14M76 64h14M6 80h108"/></svg></div>
         <dl>
           <div><dt>企業名</dt><dd>採用支援・Webマーケティング企業 A社様</dd></div>
-          <div><dt>事業内容</dt><dd>採用支援事業 / Web制作・運用支援</dd></div>
-          <div><dt>導入メニュー</dt><dd>採用LP/採用HP/ コーポレートHP 制作<br>LP用ダイジェスト動画/企業紹介動画 製作</dd></div>
-          <div><dt>月間制作規模</dt><dd>導入前：<wbr>月40〜50件 →<br><b>導入後：<wbr>月80〜100件規模<wbr>（約2倍の<wbr>体制へ）</b></dd></div>
+          <div><dt>事業内容</dt><dd>採用支援事業 / WEB制作・運用支援</dd></div>
+          <div><dt>導入メニュー</dt><dd>採用LP / 採用HP / コーポレートHP制作<br>LP用ダイジェスト動画 / 企業紹介動画制作</dd></div>
+          <div><dt>月間制作規模</dt><dd class="mvs"><span>導入前：<wbr>月40〜50件</span><i aria-hidden="true">↓</i><b>導入後：<wbr>月80〜100件規模<wbr>（約2倍の<wbr>体制へ）</b></dd></div>
         </dl>
       </div>
       <div class="csr">
@@ -1168,11 +1980,11 @@ h2 .ch{transform:translateY(.35em);transition:opacity .7s ease-out,transform .9s
     </div>
     <blockquote class="csq">「対応スピードだけでなく、<wbr>運用の<wbr>改善スピードも<wbr>速く臨機応変に<wbr>応えてもらえるので<wbr>助かっています。<wbr>エンドの<wbr>お客様からも<wbr>デザインを<wbr>含めお褒めの<wbr>言葉をいただいており、<wbr>社内の<wbr>別事業部でも<wbr>質が<wbr>良いと<wbr>評判です。」</blockquote>
   </div>
-  <div class="wks rv"><p class="wkh">制作実績の一部</p><div class="wkt"><figure class="wk"><div class="wph"><div class="wsc"><img src="img/works/full/fastpass-hp-sp.webp" alt="FastPassのサービスサイト" loading="lazy" width="540" height="12000"></div><i class="wbn"></i><i class="wbn"></i></div><figcaption><b>サービスサイト</b>FastPass</figcaption></figure><figure class="wk"><div class="wph"><div class="wsc"><img src="img/works/full/fastpass-lp-sp.webp" alt="FastPassのサービスLP" loading="lazy" width="540" height="12000"></div><i class="wbn"></i><i class="wbn"></i></div><figcaption><b>サービスLP</b>FastPass</figcaption></figure><figure class="wk"><div class="wph"><div class="wsc"><img src="img/works/full/fastpass-hp-sp.webp" alt="FastPassのサービスサイト" loading="lazy" width="540" height="12000"></div><i class="wbn"></i><i class="wbn"></i></div><figcaption><b>サービスサイト</b>FastPass</figcaption></figure><figure class="wk"><div class="wph"><div class="wsc"><img src="img/works/full/fastpass-lp-sp.webp" alt="FastPassのサービスLP" loading="lazy" width="540" height="12000"></div><i class="wbn"></i><i class="wbn"></i></div><figcaption><b>サービスLP</b>FastPass</figcaption></figure><figure class="wk"><div class="wph"><div class="wsc"><img src="img/works/full/fastpass-hp-sp.webp" alt="FastPassのサービスサイト" loading="lazy" width="540" height="12000"></div><i class="wbn"></i><i class="wbn"></i></div><figcaption><b>サービスサイト</b>FastPass</figcaption></figure><figure class="wk"><div class="wph"><div class="wsc"><img src="img/works/full/fastpass-lp-sp.webp" alt="FastPassのサービスLP" loading="lazy" width="540" height="12000"></div><i class="wbn"></i><i class="wbn"></i></div><figcaption><b>サービスLP</b>FastPass</figcaption></figure><figure class="wk" aria-hidden="true"><div class="wph"><div class="wsc"><img src="img/works/full/fastpass-hp-sp.webp" alt="FastPassのサービスサイト" loading="lazy" width="540" height="12000"></div><i class="wbn"></i><i class="wbn"></i></div><figcaption><b>サービスサイト</b>FastPass</figcaption></figure><figure class="wk" aria-hidden="true"><div class="wph"><div class="wsc"><img src="img/works/full/fastpass-lp-sp.webp" alt="FastPassのサービスLP" loading="lazy" width="540" height="12000"></div><i class="wbn"></i><i class="wbn"></i></div><figcaption><b>サービスLP</b>FastPass</figcaption></figure><figure class="wk" aria-hidden="true"><div class="wph"><div class="wsc"><img src="img/works/full/fastpass-hp-sp.webp" alt="FastPassのサービスサイト" loading="lazy" width="540" height="12000"></div><i class="wbn"></i><i class="wbn"></i></div><figcaption><b>サービスサイト</b>FastPass</figcaption></figure><figure class="wk" aria-hidden="true"><div class="wph"><div class="wsc"><img src="img/works/full/fastpass-lp-sp.webp" alt="FastPassのサービスLP" loading="lazy" width="540" height="12000"></div><i class="wbn"></i><i class="wbn"></i></div><figcaption><b>サービスLP</b>FastPass</figcaption></figure><figure class="wk" aria-hidden="true"><div class="wph"><div class="wsc"><img src="img/works/full/fastpass-hp-sp.webp" alt="FastPassのサービスサイト" loading="lazy" width="540" height="12000"></div><i class="wbn"></i><i class="wbn"></i></div><figcaption><b>サービスサイト</b>FastPass</figcaption></figure><figure class="wk" aria-hidden="true"><div class="wph"><div class="wsc"><img src="img/works/full/fastpass-lp-sp.webp" alt="FastPassのサービスLP" loading="lazy" width="540" height="12000"></div><i class="wbn"></i><i class="wbn"></i></div><figcaption><b>サービスLP</b>FastPass</figcaption></figure></div></div>
-  <p class="more rv"><a href="cases/">もっと<wbr>制作事例・サンプルを<wbr>見る<i>→</i></a><small>※公開用サンプルはどなたでも<wbr>ご覧いただけます。<wbr>詳細事例集<wbr>（限定公開）の<wbr>閲覧を<wbr>ご希望の<wbr>方は、<wbr>お問い合わせ<wbr>フォームよりご連絡ください。</small></p>
+  <div class="wks rv"><p class="wkh">制作実績の一部</p><div class="wkt"><figure class="wk"><div class="wph"><div class="wsc"><img src="img/works/full/fastpass-hp-sp.webp" alt="FastPassのサービスサイト" loading="lazy" width="540" height="12000"></div><i class="wbn"></i><i class="wbn"></i></div><figcaption><b>サービスサイト</b></figcaption></figure><figure class="wk"><div class="wph"><div class="wsc"><img src="img/works/spinova-hp-sp.webp" alt="SPINOVAのコーポレートサイト" loading="lazy" width="300" height="600" class="st1"></div><i class="wbn"></i><i class="wbn"></i></div><figcaption><b>コーポレートサイト</b></figcaption></figure><figure class="wk"><div class="wph"><div class="wsc"><img src="img/works/full/fastpass-lp-sp.webp" alt="FastPassのサービスLP" loading="lazy" width="540" height="12000"></div><i class="wbn"></i><i class="wbn"></i></div><figcaption><b>サービスLP</b></figcaption></figure><figure class="wk dup"><div class="wph"><div class="wsc"><img src="img/works/full/fastpass-hp-sp.webp" alt="FastPassのサービスサイト" loading="lazy" width="540" height="12000"></div><i class="wbn"></i><i class="wbn"></i></div><figcaption><b>サービスサイト</b></figcaption></figure><figure class="wk dup"><div class="wph"><div class="wsc"><img src="img/works/spinova-hp-sp.webp" alt="SPINOVAのコーポレートサイト" loading="lazy" width="300" height="600" class="st1"></div><i class="wbn"></i><i class="wbn"></i></div><figcaption><b>コーポレートサイト</b></figcaption></figure><figure class="wk dup"><div class="wph"><div class="wsc"><img src="img/works/full/fastpass-lp-sp.webp" alt="FastPassのサービスLP" loading="lazy" width="540" height="12000"></div><i class="wbn"></i><i class="wbn"></i></div><figcaption><b>サービスLP</b></figcaption></figure></div></div>
+  <div class="more rv"><a class="mrb" href="cases/"><span class="mrl"><img loading="lazy" src="img/nova-works-white.webp" alt="Nova Works" width="1796" height="251"><small>SPINOVA 制作・開発実績</small><b>より多くの<wbr>制作事例・サンプルを<wbr>見る</b></span><span class="mrp" aria-hidden="true"><img width="960" height="600" src="img/works/fastpass-hp.webp" alt="" loading="lazy"><img width="960" height="600" src="img/works/spinova-hp.webp" alt="" loading="lazy"><img width="960" height="600" src="img/works/fastpass-lp.webp" alt="" loading="lazy"></span><i aria-hidden="true"></i></a><small>※公開用サンプルはどなたでも<wbr>ご覧いただけます。<wbr>詳細事例集<wbr>（限定公開）の<wbr>閲覧を<wbr>ご希望の<wbr>方は、<wbr>お問い合わせ<wbr>フォームよりご連絡ください。</small></div>
 </div></section>
 
-<section class="xs fq" id="fq"><div class="in ctr">
+<section class="xs fq" id="fq"><div class="dcw" aria-hidden="true"><svg class="dc tl" viewBox="-320 -320 640 640"><circle r="250" fill="none" stroke="#2aa8f5" stroke-width="24" stroke-linecap="round" pathLength="100" stroke-dasharray="30 22 20 28"/><circle r="195" fill="none" stroke="#ff86c4" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="22 30 26 22"/><circle r="300" fill="none" stroke="#ffd23f" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="18 38 20 24"/></svg><svg class="dc br r" viewBox="-320 -320 640 640"><circle r="240" fill="none" stroke="#ff8a2a" stroke-width="26" stroke-linecap="round" pathLength="100" stroke-dasharray="32 24 18 26"/><circle r="185" fill="none" stroke="#35c93a" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="24 28 28 20"/></svg><i class="sp4" style="left:90%;top:12%;--z:20px;--c:#ffd23f;animation-delay:0s"></i><i class="sp4" style="left:8%;top:70%;--z:14px;--c:#fff;animation-delay:0.5s"></i><i class="sp4" style="left:94%;top:60%;--z:12px;--c:#ff86c4;animation-delay:1s"></i></div><div class="in ctr">
   <p class="kk rv"><b>06</b>ご質問</p>
   <h2 class="rv">よくあるご質問</h2>
   <div class="fqt rv" role="group" aria-label="質問の分類"><button type="button" aria-pressed="true" data-c="">すべて</button><button type="button" aria-pressed="false" data-c="p">料金・契約</button><button type="button" aria-pressed="false" data-c="s">納期・スピード</button><button type="button" aria-pressed="false" data-c="t">体制・進め方</button><button type="button" aria-pressed="false" data-c="d">制作物・データ</button></div>
@@ -1196,12 +2008,11 @@ h2 .ch{transform:translateY(.35em);transition:opacity .7s ease-out,transform .9s
     <p class="kk"><b>07</b>ご相談</p>
     <h2><span class="n">制作の天井を壊し、</span><wbr><span class="n">事業を次のフェーズへ。</span></h2>
     <p class="ld">現在の<wbr>月間制作本数や<wbr>進行フローをもとに、<wbr>最適な制作基盤を<wbr>ご提案します。<wbr>まずは<wbr>お気軽に<wbr>ご相談ください。</p>
-    <div class="cta2"><a class="bt" href="https://sp1nova.com/" target="_blank" rel="noopener">無料相談する</a><a class="bt w" href="#st">サービス資料を<wbr>ダウンロード</a></div>
-    <p class="nt">※&nbsp;デザイン検討用の<wbr>ページです。<wbr>相談フォームは<wbr>準備中です。</p>
+    <div class="cta2"><a class="bt" href="https://sp1nova.com/" target="_blank" rel="noopener">無料相談する</a><a class="bt w dl" href="#st">サービス資料を<wbr>ダウンロード</a></div>
   </div>
 </div></section>
 </main>
-<footer class="ft"><span class="fl"><img src="img/logo-white.webp" alt="Nova Stream" width="936" height="120"><small>運営：株式会社SPINOVA</small></span><nav class="fn"><a href="privacy/">プライバシーポリシー</a><a href="terms/">利用約款</a><a href="https://sp1nova.com/" target="_blank" rel="noopener">運営元（コーポレートサイト）</a></nav></footer>
+<footer class="ft"><span class="fl"><img loading="lazy" src="img/logo-white.webp" alt="Nova Stream" width="936" height="120"><small>運営：株式会社SPINOVA</small></span><nav class="fn"><a href="privacy/">プライバシーポリシー</a><a href="terms/">利用約款</a><a href="https://sp1nova.com/" target="_blank" rel="noopener">運営元（コーポレートサイト）</a></nav></footer>
 
 <canvas id="fx"></canvas>
 <div class="rk" id="rk"></div>
@@ -1226,16 +2037,20 @@ const cards=[];
 
 /* ── 粒（炎・砂・きらめき） ── */
 const fx=$('#fx'),fc=fx.getContext('2d'),sky=$('#sky'),sc=sky.getContext('2d');let PT=[],RG=[],STARS=[];
-function emit(x,y,a,pw,n,ty='f',sz=1){n=Math.round(n*(ty=='f'?.7:.5));for(let i=0;i<n&&PT.length<900;i++){const d=a+(rnd()-.5)*(ty=='f'?.55:ty=='b'?T2:1.6),v=(ty=='b'?150+rnd()*950:160+rnd()*380)*pw;PT.push({x:x+(rnd()-.5)*8*sz,y:y+(rnd()-.5)*8*sz,vx:Math.cos(d)*v,vy:Math.sin(d)*v,l:0,m:(ty=='b'?.5+rnd()*.9:ty=='d'?.6+rnd()*.7:ty=='s'?.7+rnd()*.9:.3+rnd()*.5),s:(ty=='s'?2+rnd()*3:7+rnd()*13)*sz,t:ty})}}
+/* v10：FV の煙は FV の中だけ・課題以降の本文の上には粒を描かない */let EZ=0,FXT=null;function fxText(){if(!FXT)FXT=[...document.querySelectorAll('#fl :is(h2,h3,p,li,dt,dd)')].filter(e=>!e.closest('.kk'));const o=[];for(const e of FXT){const r=e.getBoundingClientRect();if(r.bottom>0&&r.top<H&&r.width>0)o.push(r)}return o}
+function emit(x,y,a,pw,n,ty='f',sz=1){n=Math.round(n*(ty=='f'?.7:.5));for(let i=0;i<n&&PT.length<900;i++){const d=a+(rnd()-.5)*(ty=='f'?.55:ty=='b'?T2:1.6),v=(ty=='b'?150+rnd()*950:160+rnd()*380)*pw;PT.push({z:EZ,x:x+(rnd()-.5)*8*sz,y:y+(rnd()-.5)*8*sz,vx:Math.cos(d)*v,vy:Math.sin(d)*v,l:0,m:(ty=='b'?.5+rnd()*.9:ty=='d'?.6+rnd()*.7:ty=='s'?.7+rnd()*.9:.3+rnd()*.5),s:(ty=='s'?2+rnd()*3:7+rnd()*13)*sz,t:ty})}}
 function boom(x,y,pw=1){emit(x,y,0,pw*.6,Math.round(70*pw),'b',1.1*pw);RG.push({x,y,l:0,m:.8,r:22*pw});warp=.14*pw;shake=.07*pw;const f=$('#flash');f.style.setProperty('--fx',x+'px');f.style.setProperty('--fy',y+'px');f.animate([{opacity:.1*pw},{opacity:0}],{duration:1100,easing:'ease-out'})}
-function drawFx(dt){fc.clearRect(0,0,W,H);fc.globalCompositeOperation='source-over';
-  for(let i=PT.length-1;i>=0;i--){const p=PT[i];p.l+=dt;if(p.l>=p.m){PT.splice(i,1);continue}const k=p.l/p.m;p.x+=p.vx*dt;p.y+=p.vy*dt;const dg=Math.pow(p.t=='b'?.04:.12,dt);p.vx*=dg;p.vy*=dg;
+let FXC=null;function fxClip(){if(scrollY>innerHeight*.9){FXC=null;return}FXC=[...document.querySelectorAll('#fb .sb,#fb .bt,.hd .lg,.hdb')].map(e=>{const r=e.getBoundingClientRect();return[r.left,r.top,r.width,r.height,Math.min(parseFloat(getComputedStyle(e).borderBottomLeftRadius)||0,r.height/2)]})}
+function drawFx(dt){fc.clearRect(0,0,W,H);fc.globalCompositeOperation='source-over';fxClip();fc.save();if(FXC){fc.beginPath();fc.rect(0,0,W,H);for(const r of FXC)fc.roundRect(r[0],r[1],r[2],r[3],r[4]);fc.clip('evenodd')}
+  const FVB=fv.getBoundingClientRect().bottom;
+  for(let i=PT.length-1;i>=0;i--){const p=PT[i];p.l+=dt;if(p.l>=p.m){PT.splice(i,1);continue}const k=p.l/p.m;p.x+=p.vx*dt;p.y+=p.vy*dt;const dg=Math.pow(p.t=='b'?.04:.12,dt);p.vx*=dg;p.vy*=dg;if(p.z&&p.y>FVB-8)continue;
     if(p.t=='d'){fc.globalCompositeOperation='source-over';fc.fillStyle=`rgba(214,218,232,${.5*(1-k)})`;fc.beginPath();fc.arc(p.x,p.y,p.s*(.6+k*1.6),0,T2);fc.fill();fc.globalCompositeOperation='source-over';continue}
     if(p.t=='s'){fc.fillStyle=`rgba(${k<.5?'255,196,40':'238,79,224'},${(1-k)*(.6+.4*Math.sin(p.l*30))})`;fc.beginPath();fc.arc(p.x,p.y,p.s*(1-k*.5),0,T2);fc.fill();continue}
     fc.fillStyle=k<.18?`rgba(255,246,200,${.9})`:k<.45?`rgba(255,176,46,${.8})`:k<.75?`rgba(255,90,31,${.6*(1.2-k)})`:`rgba(150,60,70,${.5*(1-k)})`;
     fc.beginPath();fc.arc(p.x,p.y,p.s*(k<.2?.6+k*2:1-k*.55),0,T2);fc.fill()}
   for(let i=RG.length-1;i>=0;i--){const r=RG[i];r.l+=dt;if(r.l>=r.m){RG.splice(i,1);continue}if(r.l<0)continue;const k=r.l/r.m;fc.strokeStyle=`rgba(255,220,150,${1-k})`;fc.lineWidth=8*(1-k)+1;fc.beginPath();fc.arc(r.x,r.y,r.r+k*300,0,T2);fc.stroke()}
-  fc.globalCompositeOperation='source-over'}
+  if(scrollY>innerHeight*.5){const tr=fxText();if(tr.length){fc.globalCompositeOperation='destination-out';fc.fillStyle='#000';for(const r of tr)fc.fillRect(r.left-6,r.top-6,r.width+12,r.height+12)}}
+  fc.globalCompositeOperation='source-over';fc.restore()}
 function drawSky(sy){sc.clearRect(0,0,W,H);const sl=cl(vel/2600)*46+warp*150;for(const s of STARS){const y=((s.y-sy*s.d)%H+H)%H,a=.35+.65*Math.abs(Math.sin(time*s.tw+s.x));sc.globalAlpha=a*s.a;sc.fillStyle=s.c;if(sl>3){sc.fillRect(s.x,y-sl*s.d*2,s.r,sl*s.d*2+s.r)}else{sc.beginPath();sc.arc(s.x,y,s.r,0,T2);sc.fill()}}sc.globalAlpha=1}
 
 /* ── ロケットを置く ── */
@@ -1252,7 +2067,7 @@ function buildFV(){
   const ed=SP?Math.min(W*.36,140,H*.2):Math.min(W*.25,H*.46),cx=W/2,cy=SP?Math.min(H-ed*.42,fb.getBoundingClientRect().bottom-pr.top+ed*.85):H*.63;
   const ex=SP?cx:Math.max(ed*.42,W*.1),ey=SP?cy:H-ed*.1,rx=SP?W*.43:W*.25,ry=rx*.36,ph=-16*PI/180,th0=.5,cp=Math.cos(ph),sp=Math.sin(ph);
   const ph0=(SP?55:52)*PI/180,nx=Math.sin(ph0),ny=-Math.cos(ph0),rr=ed*.455+RW*.42,x0=ex+nx*rr,yr=ey+ny*rr,x1=x0+nx*RW*.5,y1=yr+ny*RW*.5;
-  F.hy=H*(SP?.42:.47)-((h1r.top+h1r.bottom)/2-pr.top);F.hs=1;
+  F.hy=H*(SP?.42:.47)-((h1r.top+h1r.bottom)/2-pr.top);F.hs=1;F.U={x:SP?W*.62:(h1r.left+h1r.right)/2+h1r.width*.28,y:h1r.bottom-pr.top};
   const ell=t=>[cx+rx*Math.cos(t)*cp-ry*Math.sin(t)*sp,cy+rx*Math.cos(t)*sp+ry*Math.sin(t)*cp];
   const E=ell(th0),e2=ell(th0+.01),tl=Math.hypot(e2[0]-E[0],e2[1]-E[1]),T=[(e2[0]-E[0])/tl,(e2[1]-E[1])/tl];
   const d1=Math.hypot(E[0]-x1,E[1]-y1)*.62,d2=d1*.9;
@@ -1276,7 +2091,7 @@ function buildFV(){
   document.documentElement.style.setProperty('--lx',(W-lane.x)+'px');
   const end=at(Smax);
   const aw=SP?Math.min(W*.4,160):Math.min(W*.2,H*.34);
-  F={at,S0,C,Smax,sA,sB,L1:S0+C,cx,cy,ex,ey,ed,lane,end,yr,hy:F.hy,hs:F.hs,as:{w:aw,x:SP?W-aw*.6:ex+ed*.72}};
+  F={at,S0,C,Smax,sA,sB,L1:S0+C,cx,cy,ex,ey,ed,lane,end,yr,hy:F.hy,hs:F.hs,U:F.U,as:{w:aw,x:SP?W-aw*.6:ex+ed*.72}};
   buildVx(cx,cy,rx);
   {const ce=$('#ceil');seed=7;if(!ce.children.length){let h='';for(let k=0;k<18;k++){const w=8+rnd()*22,hh=8+rnd()*20,pts=[0,1,2].map(j=>`${(rnd()*100).toFixed(0)}% ${(j==0?rnd()*30:j==1?40+rnd()*60:70+rnd()*30).toFixed(0)}%`);h+=`<i style="width:${w.toFixed(0)}px;height:${hh.toFixed(0)}px;clip-path:polygon(${pts.join(',')})"></i>`}ce.innerHTML=h+'<svg id="crk"></svg>'}
     const cr=ce.getBoundingClientRect(),bx=W*(SP?.74:.8),by=cr.top-pr.top;F.B={x:bx,y:by};
@@ -1305,26 +2120,34 @@ function drawVx(p){
 }
 
 const NOFLY=true,QB=.4,CE={els:[],t0:null,v:[],done:false},LAUNCH=.82,OT=[...document.querySelectorAll('#ot tspan')];
+const LP0=6.2,LPD=1.6,LPE=1.9,LPH=2.2,LPC=LPD+LPE+LPH,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let LND=true,HVK=-1;
+const aLp=(a,b,t)=>a+((((b-a)%T2)+T2+PI)%T2-PI)*t;
+const bz=(P0,P1,P2,P3,t)=>{const u=1-t,x=u*u*u*P0[0]+3*u*u*t*P1[0]+3*u*t*t*P2[0]+t*t*t*P3[0],y=u*u*u*P0[1]+3*u*u*t*P1[1]+3*u*t*t*P2[1]+t*t*t*P3[1],dx=3*u*u*(P1[0]-P0[0])+6*u*t*(P2[0]-P1[0])+3*t*t*(P3[0]-P2[0]),dy=3*u*u*(P1[1]-P0[1])+6*u*t*(P2[1]-P1[1])+3*t*t*(P3[1]-P2[1]);return[x,y,Math.atan2(dy,dx)]};
+const HV=[$('.va'),$('.vb')];HV[0].classList.add('hv-on');
+HV.forEach(v=>{let i=0;const w=document.createTreeWalker(v,NodeFilter.SHOW_TEXT),ts=[];while(w.nextNode())ts.push(w.currentNode);ts.forEach(t=>{const f=document.createDocumentFragment();for(const c of t.textContent){const e=document.createElement('span');e.className='hc1';e.style.setProperty('--i',i++);e.textContent=c;f.append(e)}t.replaceWith(f)})});
+function hvSync(n,k){const ph=k<.5?-1:k<LPD-.2?0:1;if(ph<0)return;const key=n*2+ph;if(key==HVK)return;HVK=key;const cur=HV[n%2],nxt=HV[(n+1)%2];
+  if(ph==0){cur.classList.remove('hv-in');cur.classList.add('hv-on');void cur.offsetWidth;cur.classList.remove('hv-on');cur.classList.add('hv-out');nxt.classList.remove('hv-on','hv-in','hv-out')}
+  else{cur.classList.remove('hv-on','hv-in','hv-out');nxt.classList.remove('hv-out');nxt.classList.add('hv-in')}}
 function fvFrame(p,dt,pp){
   drawVx(p);
   {const hk=Math.max(sm((time-TJ-.15)/.9),sm(p/.04));$('#hw').style.transform=hk<1?`translateY(${(F.hy*(1-hk)).toFixed(1)}px) scale(${lerp(F.hs,1,hk).toFixed(3)})`:''}
   const e=cl((p-BRD)/(LAUNCH-BRD)),head=hdS(p);
   const fr=cl((head-F.S0)/F.C);for(const i of ['tp','tg'])$('#'+i).style.strokeDashoffset=1-fr;{const ta=$('#ta');ta.style.strokeDashoffset=1-cl(head/F.S0);ta.style.opacity=1-sm((head-F.S0)/(F.C*.5))}
   {const o=1-cl((head-F.S0-F.sA)/(F.sB-F.sA));for(const i of ['tf','tf0','tf1'])$('#'+i).style.strokeDashoffset=o}
-  /* ロケット */
-  let x,y,a,s=1,thr,back=false;
-  if(p<BRD){const q=F.at(0);x=q.x;y=q.y+Math.sin(time*1.4)*4*(1-p/BRD);a=q.a;thr=0}
-  else if(p<LAUNCH){const q=F.at(head);x=q.x;y=q.y;a=q.a;if(q.th!=null){const d=Math.sin(q.th);s=.84+.2*d;back=d<0}thr=p<BRD?0:.55+e*.6+cl(vel/1400)*.5}
-  else{const q=(p-LAUNCH)/(1-LAUNCH),E=F.end,B=F.B,by=B.y+RW*.18;
-    if(q<QB){const t=q/QB,tt=t*(.55+.45*t),dist=Math.hypot(B.x-E.x,by-E.y),c1=[E.x+Math.cos(E.a)*dist*.45,E.y+Math.sin(E.a)*dist*.45],c2=[B.x,by+dist*.55],u=1-tt;
-      x=u*u*u*E.x+3*u*u*tt*c1[0]+3*u*tt*tt*c2[0]+tt*tt*tt*B.x;y=u*u*u*E.y+3*u*u*tt*c1[1]+3*u*tt*tt*c2[1]+tt*tt*tt*by;
-      const dx=3*u*u*(c1[0]-E.x)+6*u*tt*(c2[0]-c1[0])+3*tt*tt*(B.x-c2[0]),dy=3*u*u*(c1[1]-E.y)+6*u*tt*(c2[1]-c1[1])+3*tt*tt*(by-c2[1]);a=Math.atan2(dy,dx);s=1.04;thr=.9+t*.6}
-    else{const t=(q-QB)/(1-QB),ox=lerp(B.x,F.lane.x,.6),oy=-RW*1.6;
-      if(t<.4){const u=t/.4;x=lerp(B.x,ox,u*u);y=lerp(by,oy,u);a=Math.atan2(oy-by,(ox-B.x)*2*u+.001);s=1.04;thr=1.5}
-      else{const u=sm((t-.4)/.6);x=F.lane.x;y=lerp(oy,F.lane.y,u);a=PI/2;s=lerp(1.04,1,u);thr=1.2-u*.6}}}
-  rkF.style.zIndex=back?3:8;put(rkF,x,y,a,s,thr);show(rkF);
-  const overE=Math.hypot(x-F.ex,y-F.ey)<F.ed*.5;rkF.style.opacity=time<I0+1.85?0:1;if(p>BRD&&time>I0+2&&!(back&&overE))flame(x,y,a,s,thr*.7,dt);
-  if(!NOFLY&&pp<LAUNCH&&p>=LAUNCH&&p-pp<.2)boom(F.end.x,F.end.y,.6);
+  /* ロケット（v4 F6・F7）：グルグルをやめ、コピーと連動。
+     コピー表示→3秒後に地球から発射→見出しの下まで上がり右上へ抜ける（コピーも上へ消える）→左から飛んで来て着陸と同時に次のコピー→くり返し */
+  let x,y,a,s=1,thr=0,back=false;
+  {const q0=F.at(0),t=time-LP0,nx=Math.cos(q0.a),ny=Math.sin(q0.a);
+    if(t<0||RM){x=q0.x;y=q0.y+(t<0?Math.sin(time*1.4)*4:0);a=q0.a}
+    else{const n=Math.floor(t/LPC),k=t-n*LPC;hvSync(n,k);
+      if(k<LPD){const u=k/LPD,e=u*u*(.55+.45*u),r=bz([q0.x,q0.y],[q0.x+nx*H*.2,q0.y+ny*H*.2],[F.U.x,F.U.y+H*.12],[W+RW*2.5,-RW*2.5],e);
+        x=r[0];y=r[1];a=r[2];s=1+e*.12;thr=.9+e*.9;LND=false}
+      else if(k<LPD+LPE){const u=(k-LPD)/LPE,e=1-Math.pow(1-u,2.4),r=bz([-RW*2.5,H*(SP?.26:.2)],[W*(SP?.4:.32),H*(SP?.12:.08)],[q0.x+nx*H*.24,q0.y+ny*H*.24],[q0.x,q0.y],e);
+        x=r[0];y=r[1];a=aLp(r[2],q0.a,sm((u-.45)/.4));thr=u<.96?lerp(1,.4,u):0;
+        if(!LND&&u>=.96){LND=true;emit(q0.x-nx*RW*.5,q0.y-ny*RW*.5,q0.a+PI/2,.7,12,'d',1.1);emit(q0.x-nx*RW*.5,q0.y-ny*RW*.5,q0.a-PI/2,.7,12,'d',1.1)}}
+      else{x=q0.x;y=q0.y;a=q0.a}}}
+  rkF.style.zIndex=back?3:6;put(rkF,x,y,a,s,thr);show(rkF);
+  rkF.style.opacity=time<I0+1.85?0:1;if(thr>0)flame(x,y,a,s,thr*.7,dt);
   /* 天井：近づくとひびが入り、突き破ると割れて落ちる */
   if(!NOFLY){const PB=LAUNCH+(1-LAUNCH)*QB,ck=$('#crk');
     if(p<PB){if(CE.t0!=null){CE.t0=null;CE.done=false;CE.els.forEach(e=>{e.style.transform='';e.style.opacity=''})}const k=cl(((p-LAUNCH)/(1-LAUNCH)-QB*.5)/(QB*.5));ck.style.opacity=k>0?1:0;ck.firstChild.style.strokeDashoffset=1-k}
@@ -1340,7 +2163,7 @@ function fvFrame(p,dt,pp){
     e2.style.width=w.toFixed(1)+'px';e2.style.transform=`translate3d(${(ax-w/2).toFixed(1)}px,${(ay-w*.433).toFixed(1)}px,0) rotate(${(-360*u+Math.sin(time*2)*1.5*(1-u)).toFixed(1)}deg) scale(${(1+cr*.04).toFixed(3)},${(1-cr*.07).toFixed(3)})`;e2.style.opacity=time<TB0||t>=1?0:1-cl((u-.93)/.07);
     if(!boarded&&t>=1){boarded=true;emit(x,y,0,.7,30,'s',1.5);RG.push({x,y,l:0,m:.45,r:10})}wn.style.opacity=boarded?0:1}
   /* 文字 */
-  /* 文字は半透明にせず（12/14 ベタ塗り指示）、そのまま上へ抜ける */const q=sm(p/.13);hci.style.opacity=q>=1?0:1;hci.style.transform=`translateY(${(-q*(hci.parentElement.offsetTop+hci.offsetHeight+160)).toFixed(1)}px)`;hci.style.pointerEvents=q>.7?'none':'';
+  /* 文字は半透明にせず（12/14 ベタ塗り指示）、そのまま上へ抜ける */const q=sm(p/.2);hci.style.opacity=q>=1?0:1;hci.style.transform=`translateY(${(-q*(hci.parentElement.offsetTop+hci.offsetHeight+160)).toFixed(1)}px)`;hci.style.pointerEvents=q>.7?'none':'';
   {const k=cl((p-.3)/.36)*OT.length,f=1-sm((p-.8)/.06);OT.forEach((e,i)=>e.style.opacity=(cl(k-i)*f).toFixed(2));$('#fb').style.opacity=1}$('#scr').style.opacity=p>.02?0:1;
 }
 
@@ -1367,7 +2190,7 @@ const ART={
 };
 const ITEMS=[
  [.125,-5,'flag',0,'sway'],[.15,6,'astro',0,'bob'],[.19,-10,'crate'],[.22,11,'tent'],[.255,-14,'astro',1,'bob'],[.285,16.5,'lamp'],
- [.36,-21,'dome','設計'],[.385,-15.5,'astro',2,'bob'],[.40,21,'tower','デザイン'],[.425,16.8,'astro',0,'bob'],[.44,-31,'fact','実装'],[.465,-25.5,'solar'],[.48,29,'dish','検査'],[.505,24.6,'astro',1,'bob'],[.52,39.5,'ctrl','進行の管理'],[.545,-35.5,'lamp'],[.565,35.5,'solar'],[.585,-8,'astro',2,'bob'],
+ [.36,-21,'dome','設計'],[.385,-15.5,'astro',2,'bob'],[.40,9,'tower','デザイン'],[.425,3.5,'astro',0,'bob'],[.44,-31,'fact','実装'],[.48,18,'dish','検査'],[.52,27,'ctrl','進行の管理','lbl-l'],[.585,-8,'astro',2,'bob'],
  [.64,-18,'tree'],[.652,13.5,'pine'],[.664,-27.5,'tree'],[.676,32.5,'tree'],[.688,-3,'bush'],[.70,8.5,'bush'],[.712,-37.5,'pine'],[.724,-40.5,'tree'],[.736,-12,'bush'],[.748,26,'pine'],[.76,-45,'tree'],[.772,19,'bush'],
  [.70,-33,'astro',0,'bob'],[.715,3.5,'astro',1,'bob'],[.73,37,'astro',0,'bob'],[.745,-23,'astro',2,'bob'],[.76,9.5,'astro',0,'bob'],[.775,-43,'astro',1,'bob'],[.79,31,'astro',2,'bob'],[.805,-6.5,'astro',0,'bob'],
  [.78,-46,'green'],[.80,-48.5,'mini',0,'go'],[.82,48.5,'mini',0,'go'],[.835,-29,'bush'],[.845,23.5,'bush'],[.855,41.5,'pine'],[.865,-16,'pine']
@@ -1379,7 +2202,7 @@ function buildMoon(){
   let gc='';for(let i=0;i<7;i++){const a=(i-3)*.24;gc+=`<circle class="gc" data-m="${(.8+rnd()*.5).toFixed(2)}" cx="${(Math.sin(a)*R).toFixed(0)}" cy="${(-Math.cos(a)*R).toFixed(0)}" r="0"/>`}
   const mr=$('#mrot');mr.style.left=mx+'px';mr.style.top=my+'px';
   mr.innerHTML=`<svg width="${2*R}" height="${2*R}" viewBox="${-R} ${-R} ${2*R} ${2*R}" style="left:${-R}px;top:${-R}px"><defs><clipPath id="gcp">${gc}</clipPath></defs><circle r="${R}" fill="#c9cede"/><path d="M${-R} 0A${R} ${R} 0 01${R} 0" fill="none" stroke="#e6e9f5" stroke-width="10" transform="scale(.992)"/><g fill="#a9afc6">${cr}</g><g clip-path="url(#gcp)"><circle r="${R}" fill="#4fd23f"/><path d="M${-R} 0A${R} ${R} 0 01${R} 0" fill="none" stroke="#8cf06a" stroke-width="12" transform="scale(.99)"/><g fill="#2fae36">${cr}</g></g></svg>`;
-  items=ITEMS.map(([t,a,ty,lb,cls],i)=>{const it=document.createElement('div');it.className='it';it.style.transform=`rotate(${a}deg) translateY(${-R}px)`;const sv=ty=='astro'?astro(lb||0):ART[ty]();it.innerHTML=`<div class="iw ${cls||''}" style="animation-delay:${(i%5)*.2}s">${typeof lb=='string'?`<span class="sg">${lb}</span>`:''}${sv}<i class="pf"></i></div>`;if(cls){const s=it.querySelector('svg');s.style.animationDelay=(-(i%7)*.37)+'s'}mr.appendChild(it);return{t,w:it.firstChild,s:-1}});
+  items=ITEMS.map(([t,a,ty,lb,cls],i)=>{if(SP&&t>.35&&t<.6)a*=.72;const it=document.createElement('div');it.className='it';it.style.transform=`rotate(${a}deg) translateY(${-R}px)`;const sv=ty=='astro'?astro(lb||0):ART[ty]();it.innerHTML=`<div class="iw ${cls||''}" style="animation-delay:${(i%5)*.2}s">${typeof lb=='string'?`<span class="sg">${lb}</span>`:''}${sv}<i class="pf"></i></div>`;if(cls){const s=it.querySelector('svg');s.style.animationDelay=(-(i%7)*.37)+'s'}mr.appendChild(it);return{t,w:it.firstChild,s:-1}});
   const me=$('#me'),ex=SP?W-74:W-210,ey=SP?0:92;
   const tb=$('.mtx').getBoundingClientRect(),pb=$('#mnp').getBoundingClientRect();
   const eY=SP?Math.min(tb.bottom-pb.top+34,top-176):ey;me.style.left=ex+'px';me.style.top=eY+'px';
@@ -1387,11 +2210,12 @@ function buildMoon(){
   if(SP){chE.style.right='82px';chE.style.left='auto';chE.style.top=(eY-2)+'px'}else{chE.style.right=(W-ex+18)+'px';chE.style.top=(eY+26)+'px'}
   chM.style.left=(SP?Math.max(14,mx-150):mx-190)+'px';chM.style.top=(SP?top+178:Math.min(top+292,H-88))+'px';if(SP)chM.style.right='14px';
   const bx=ex+es/2,by=eY+es/2,tx=mx+R*Math.sin(.06),ty=top-70*k,bm=$('#beam');bm.style.left=bx+'px';bm.style.top=by+'px';bm.style.width=Math.hypot(tx-bx,ty-by)+'px';bm.style.transform=`rotate(${Math.atan2(ty-by,tx-bx)}rad)`;
-  M={R,top,mx,my,k,gcs:[...mr.querySelectorAll('.gc')],g:-1,si:-1,dp:SP?34:52,bg:[...$('#big').children]};
+  M={R,top,mx,my,k,gcs:[...mr.querySelectorAll('.gc')],g:-1,si:-1,dp:SP?28:40,bg:[...$('#big').children]};
 }
 const TD=.16,LO=.88;
+(function lb(){const e=document.querySelector('.iw.lbl-l .sg'),m=document.getElementById('mn');if(e&&m){const r=m.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){e.style.translate='0 0';const b=e.getBoundingClientRect(),ov=b.width>4?b.right-(innerWidth-30):0;if(ov>0)e.style.translate=(-ov*1.2).toFixed(1)+'px 0'}}requestAnimationFrame(lb)})();
 function moonFrame(mp,dt,pp,active){
-  const p=cl(mp),rot=lerp(12,-12,p),A=rot*PI/180;$('#mrot').style.transform=`rotate(${rot.toFixed(2)}deg)`;
+  const p=cl(mp*720/640),rot=lerp(12,-12,p),A=rot*PI/180;$('#mrot').style.transform=`rotate(${rot.toFixed(2)}deg)`;
   for(const it of items){const s=back((p-it.t)/.03)*M.k;if(Math.abs(s-it.s)>.002){it.s=s;it.w.style.transform=`translateX(-50%) scale(${s.toFixed(3)})`;it.w.classList.toggle('on',s>.3*M.k)}}
   const g=sm((p-.615)/.26);if(Math.abs(g-M.g)>.002){M.g=g;for(const c of M.gcs)c.setAttribute('r',(g*M.R*.36*c.dataset.m).toFixed(1));$('#msky').style.opacity=(g*.9).toFixed(3)}
   const si=p<.12?0:p<.34?1:p<.615?2:3;if(si!=M.si){M.si=si;[...$('#ms').children].forEach((l,i)=>{l.className=si==i+1?'on':si>i+1?'dn':''});$('#mld').style.opacity=SP&&si>0?0:1;$('#mld').style.display=SP&&si>0?'none':'';M.bg.forEach((b,i)=>b.classList.toggle('on',si==i+1));$('#chE').classList.toggle('on',si>=1);$('#beam').classList.toggle('on',si>=1);$('#chM').classList.toggle('on',si>=2)}
@@ -1486,7 +2310,7 @@ function frame(now){
   const dt=Math.min(.05,(now-lt)/1000);lt=now;time+=dt;const sy=scrollY;
   vel=lerp(vel,Math.abs(sy-lastY)/Math.max(dt,.001),.2);lastY=sy;warp*=Math.pow(.02,dt);
   SY=SY==null||Math.abs(sy-SY)>H*2.5?sy:lerp(SY,sy,1-Math.pow(.02,dt));const fp=pr('fv',SY),mp=pr('mn',SY),sp=pr('st',SY);
-  if(fp<1){fvFrame(cl(fp),dt,pv.f)}
+  if(SY<sec.fv.top+sec.fv.h){EZ=1;fvFrame(0,dt,0);EZ=0}
   else if(mp<0){if(NOFLY){rkG.style.visibility='hidden';$('#hop').style.opacity=0}else flFrame(dt)}
   pv.f=fp;
   if(!(fp>=1&&mp<0))$('#hop').style.opacity=0;moonFrame(mp,dt,pv.m,fp>=1&&mp>=0&&mp<1);pv.m=mp;
@@ -1512,6 +2336,30 @@ document.querySelectorAll('.fqt button').forEach(b=>b.addEventListener('click',(
 {const vs=[...document.querySelectorAll('.wk video')];if(vs.length&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.15});vs.forEach(v=>{v.muted=true;vo.observe(v)})}}
 window.__err=0;addEventListener('error',()=>window.__err++);
 })();
+</script>
+<script>(function(){var h=document.querySelector(".hd");function f(){h.classList.toggle("hon",scrollY>innerHeight*.55)}addEventListener("scroll",f,{passive:true});f()})()</script>
+<script>(function(){function f(){document.querySelectorAll(".pqr").forEach(function(r){var t=r.querySelector(".ivi"),a=r.querySelector(".pqa");if(t&&a)a.style.height=t.offsetHeight+"px"})}addEventListener("resize",f);addEventListener("load",f);f()})()</script>
+<script>(function(){
+var EN={"課題":"PROBLEM","解決":"SOLUTION","サービス概要":"SERVICE","選ばれる理由":"REASON","導入事例":"CASE","ご質問":"FAQ","ご相談":"CONTACT"};
+document.querySelectorAll(".kk").forEach(function(k){var t=k.textContent.replace(/[0-9\s]/g,"");if(EN[t]&&!k.querySelector(".ken")){var e=document.createElement("span");e.className="ken";e.textContent=EN[t];k.prepend(e);var w=document.createElement("span");w.className="kjp";[].slice.call(k.childNodes,1).forEach(function(n){w.appendChild(n)});k.appendChild(w)}});
+var C=["#e8503a","#f0983a","#3fb4dc","#2db52d","#d94fd0","#ffd23f"];
+function st(c,r,x,y,s){return '<path transform="translate('+x+' '+y+') rotate('+r+') scale('+s+')" d="M0 0C60 -46 190 -58 300 -8C196 -34 78 -22 0 0Z" fill="'+c+'"/>'}
+function bs(k,cls){var o=k*2;return '<svg class="bs '+cls+'" viewBox="0 0 340 220">'+st(C[o%6],-8,10,120,1)+st(C[(o+1)%6],-2,40,160,.8)+st(C[(o+2)%6],6,70,196,.55)+'<ellipse cx="318" cy="150" rx="12" ry="6" transform="rotate(-20 318 150)" fill="'+C[(o+3)%6]+'"/></svg>'}
+document.querySelectorAll(".dcw").forEach(function(d,i){d.innerHTML=bs(i,"a")+bs(i+1,"b")});
+var x=document.getElementById("stx");if(x&&!x.querySelector(".dcw")){var d=document.createElement("div");d.className="dcw stw";d.setAttribute("aria-hidden","true");var STA_SRC="img/astro-fly.webp";/* 最後の相談の絵：差し替えはここ（予定 img/astro-fly.webp） */d.innerHTML=bs(2,"a")+bs(4,"b")+'<img class="sta" src="'+STA_SRC+'" alt="">';x.prepend(d)}
+})()</script>
+<script>/* v11：課題の紺の枠 → 「じゃあ、どうする？」の矢印。枠の縁から出て吹き出しの縁に届く線を、レイアウトに合わせて引き直す */
+(function(){var g=document.querySelector('.c1g');if(!g)return;var w=g.querySelector('.wr'),b=g.querySelector('.ask span');if(!w||!b)return;
+var NS='http://www.w3.org/2000/svg',sv=document.createElementNS(NS,'svg');sv.setAttribute('class','zar2');sv.setAttribute('aria-hidden','true');var l=document.createElementNS(NS,'path'),h=document.createElementNS(NS,'path');l.setAttribute('class','l');sv.appendChild(l);sv.appendChild(h);g.appendChild(sv);
+function f(){var G=g.getBoundingClientRect(),W=w.getBoundingClientRect(),B=b.getBoundingClientRect(),x0,y0,x1,y1,c1,c2;
+ if(B.left>W.right-4){x0=W.right+14;y0=W.top+W.height*.5;x1=B.left-30;y1=B.top+B.height*.5;var dx=x1-x0;c1=[x0+dx*.55,y0];c2=[x1-dx*.5,y1]}
+ else{x1=B.left+B.width*.5;y1=B.top-16;x0=x1-18;y0=W.bottom+14;var dy=y1-y0;c1=[x0,y0+dy*.5];c2=[x1,y1-dy*.55]}
+ x0-=G.left;x1-=G.left;y0-=G.top;y1-=G.top;c1[0]-=G.left;c2[0]-=G.left;c1[1]-=G.top;c2[1]-=G.top;
+ l.setAttribute('d','M'+x0+' '+y0+'C'+c1[0]+' '+c1[1]+' '+c2[0]+' '+c2[1]+' '+x1+' '+y1);
+ var a=Math.atan2(y1-c2[1],x1-c2[0]),k=13,s=.55;h.setAttribute('d','M'+(x1-k*Math.cos(a-s))+' '+(y1-k*Math.sin(a-s))+'L'+x1+' '+y1+'L'+(x1-k*Math.cos(a+s))+' '+(y1-k*Math.sin(a+s)))}
+f();addEventListener('resize',f);addEventListener('load',f);if(window.ResizeObserver)new ResizeObserver(f).observe(g);setTimeout(f,1500)})();
+/* v11：サービス概要の筆の帯の高さを、波乗りの絵の足元に合わせる */
+(function(){var c=document.querySelector('.c4 .in.ctr');if(!c)return;function f(){var a=getComputedStyle(c,'::after');if(a.display=='none'||a.content=='none')return;var k=c.querySelector('.kk'),h=c.querySelector('h2');if(!h)return;var R=c.getBoundingClientRect(),H=h.getBoundingClientRect();c.style.setProperty('--wk',Math.round(H.bottom-R.top-70)+'px')}f();addEventListener('resize',f);addEventListener('load',f)})();
 </script>
 </body>
 </html>
