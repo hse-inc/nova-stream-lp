@@ -23,14 +23,10 @@ a{color:inherit;text-decoration:none}
 .in{max-width:1280px;margin:0 auto;padding:0 var(--pad);position:relative;z-index:2}
 .mono{font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);line-height:1.8}
 .mono b{font-weight:500;color:var(--ac)}
-
-/* ---- 宇宙の地（全ページ共通・固定） ---- */
 #stars{position:fixed;inset:0;width:100%;height:100%;z-index:0}
 .grain{position:fixed;inset:0;z-index:30;pointer-events:none;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 main{position:relative;z-index:1;overflow-x:clip}
 html{overflow-x:clip}
-
-/* ---- 航路とロケット ---- */
 #route{position:absolute;left:0;top:0;width:100%;z-index:3;pointer-events:none;overflow:visible}
 #route .bg{fill:none;stroke:rgba(243,241,234,.3);stroke-width:1;stroke-dasharray:1 9;stroke-linecap:round}
 #route .fg{fill:none;stroke:var(--ac);stroke-width:1.5}
@@ -38,8 +34,6 @@ html{overflow-x:clip}
 #ship img{position:relative;width:100%;height:100%;display:block}
 #ship i{position:absolute;right:92%;top:50%;width:120px;height:26px;margin-top:-13px;border-radius:50%;background:linear-gradient(270deg,#fff 0%,#ffc46b 14%,#ff6a3d 42%,rgba(255,106,61,0) 100%);filter:blur(5px);animation:fl .12s linear infinite alternate}
 @keyframes fl{to{transform:scaleX(.86)}}
-
-/* ---- header ---- */
 .hd{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:22px var(--pad)}
 .logo{font-family:var(--en);font-weight:600;font-size:20px;letter-spacing:.02em;line-height:1}
 .hd nav{display:flex;gap:30px;align-items:center}
@@ -50,15 +44,11 @@ html{overflow-x:clip}
 .btn:hover{background:var(--w);color:var(--bg)}
 .btn.f{background:var(--w);color:var(--bg);font-size:16px;padding:16px 34px}
 .btn.f:hover{background:transparent;color:var(--w)}
-
-/* ---- 見出し ---- */
 .h2{font-weight:900;font-size:clamp(28px,4.2vw,62px);line-height:1.36;margin:18px 0 0;letter-spacing:.005em}
 .lead{font-size:clamp(15px,1.2vw,17px);line-height:2.1;margin:26px 0 0;color:#c9ccd9;max-width:30em;font-weight:400}
 .ghost{position:absolute;font-family:var(--en);font-weight:200;font-size:clamp(90px,19vw,290px);line-height:.8;letter-spacing:-.03em;color:rgba(243,241,234,.06);white-space:nowrap;pointer-events:none;z-index:0}
 .rv{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
 .rv.on,.static .rv{opacity:1;transform:none}
-
-/* ---- FV（地球・発射） ---- */
 .fv{position:relative;min-height:max(100vh,700px);display:flex;align-items:flex-end;overflow:hidden}
 .earth{position:absolute;left:88%;top:-8%;width:68vw;aspect-ratio:1;transform:translate(-50%,-50%)}
 .earth img{width:100%;height:100%;display:block;transform:rotate(150deg);filter:drop-shadow(0 0 60px rgba(90,150,255,.45))}
@@ -84,7 +74,6 @@ h1 .ob circle{fill:var(--ac)}
 .nums div{line-height:1.2}
 .nums b{display:block;font-family:var(--en);font-weight:300;font-size:clamp(34px,4vw,60px);letter-spacing:-.02em;margin-top:6px}
 .nums b i{font-family:var(--jp);font-style:normal;font-weight:700;font-size:.28em;margin-left:6px;letter-spacing:0}
-
 .od{position:absolute;left:88%;top:-8%;width:0;height:0;pointer-events:none;--k:1}
 .od .rg{position:absolute;left:0;top:0;width:0;height:0;animation:spin linear infinite}
 .od .rg i{position:absolute;left:-2px;top:-2px;width:4px;height:4px;border-radius:50%;background:var(--w);box-shadow:0 0 8px rgba(243,241,234,.8)}
@@ -98,7 +87,6 @@ h1 .ob circle{fill:var(--ac)}
 .hud .bar{width:120px;height:1px;background:var(--line);position:relative}
 .hud .bar i{position:absolute;left:0;top:0;height:1px;background:var(--ac);width:0}
 .hud .km{color:var(--w);min-width:11em}
-/* ---- 01 重力 ---- */
 .s1{position:relative;padding:clamp(110px,14vw,210px) 0 clamp(90px,11vw,170px);background:linear-gradient(180deg,rgba(18,34,86,0) 0%,rgba(18,34,86,.5) 30%,rgba(6,7,15,0) 100%)}
 .s1 .ghost{right:-2vw;top:5vw}
 .s1 .two{align-items:center}
@@ -112,13 +100,11 @@ h1 .ob circle{fill:var(--ac)}
 .stmt{margin-top:clamp(80px,10vw,150px);max-width:62%}
 .stmt p{margin:14px 0 0;font-weight:900;font-size:clamp(24px,3.5vw,52px);line-height:1.5}
 .stmt u{text-decoration:none;background:linear-gradient(var(--ac),var(--ac)) 0 100%/100% 2px no-repeat;padding-bottom:.06em}
-
 .drag{display:block;width:92%;height:auto;margin:-40px 0 26px auto;filter:drop-shadow(0 26px 40px rgba(0,0,0,.6))}
 .station{position:absolute;right:calc(var(--pad) - 20px);top:-10px;width:min(31vw,440px);height:auto;z-index:1;filter:drop-shadow(0 30px 50px rgba(0,0,0,.6));animation:drift 9s ease-in-out infinite}
 .station.rv{transition:opacity .6s}
 @keyframes drift{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-18px) rotate(2deg)}}
 .static .station{animation:none}
-/* ---- 02 軌道（工程） ---- */
 .s2{position:relative;padding:clamp(90px,11vw,170px) 0}
 .s2 .ghost{left:-1vw;top:2vw}
 .s2 .hd2{max-width:62%}
@@ -141,8 +127,6 @@ h1 .ob circle{fill:var(--ac)}
 .stp h3{margin:2px 0 0;font-size:clamp(22px,2.5vw,36px);font-weight:900;line-height:1.5}
 .stp p{margin:2px 0 0;font-size:14px;line-height:1.8;color:#b9bdcc;font-weight:400}
 .note{font-size:12px;color:var(--dim);margin:40px 0 0;font-weight:400}
-
-/* ---- 03 月の基地 ---- */
 .s3{position:relative;padding:clamp(90px,11vw,170px) 0 clamp(110px,13vw,200px);background:linear-gradient(180deg,rgba(60,62,74,0) 0%,rgba(60,62,74,.34) 45%,rgba(6,7,15,0) 100%)}
 .s3 .ghost{left:-1vw;bottom:2vw}
 .s3 .two{grid-template-columns:minmax(0,.5fr) minmax(0,.5fr)}
@@ -158,15 +142,11 @@ h1 .ob circle{fill:var(--ac)}
 .flow{margin:48px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .flow li{font-size:14px;line-height:1.8;color:#b9bdcc;font-weight:400}
 .flow b{display:block;font-size:17px;font-weight:700;color:var(--w)}
-
-/* ---- 次の星 ---- */
 .nx{position:relative;padding:clamp(60px,8vw,120px) 0 clamp(90px,10vw,150px);text-align:center}
 .sat{width:min(46vw,620px);margin:0 auto}
 .sat img{width:100%;height:auto;display:block;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6))}
 .nx .h2{margin-top:10px}
 .nx p.x{margin:18px 0 34px;font-size:14px;color:var(--dim);font-weight:400}
-
-/* ---- SP ---- */
 @media(max-width:820px){
   .hd{padding:14px 18px}.hd nav a.t{display:none}.btn{padding:7px 16px;font-size:12px}
   .in{padding:0 15vw 0 20px}
@@ -221,7 +201,7 @@ h1 .ob circle{fill:var(--ac)}
 <svg id="route" aria-hidden="true"><path class="bg"/><path class="fg"/></svg>
 <div id="ship" aria-hidden="true"><i></i><img src="img/rocket.webp" alt="" width="1098" height="622"></div>
 
-<!-- ================= FV ================= -->
+
 <section class="fv" id="top">
   <div class="orbits" aria-hidden="true"></div>
   <div class="od" id="od" aria-hidden="true"></div>
@@ -242,7 +222,7 @@ h1 .ob circle{fill:var(--ac)}
   </div>
 </section>
 
-<!-- ================= 01 ================= -->
+
 <section class="s1" id="s1">
   <div class="ghost" aria-hidden="true">Gravity</div>
   <div class="in">
@@ -267,7 +247,7 @@ h1 .ob circle{fill:var(--ac)}
   </div>
 </section>
 
-<!-- ================= 02 ================= -->
+
 <section class="s2" id="s2">
   <div class="ghost" aria-hidden="true">Orbit</div>
   <div class="in">
@@ -294,7 +274,7 @@ h1 .ob circle{fill:var(--ac)}
   </div>
 </section>
 
-<!-- ================= 03 ================= -->
+
 <section class="s3" id="s3">
   <div class="ghost" aria-hidden="true">Moon Base</div>
   <div class="in">
@@ -321,7 +301,7 @@ h1 .ob circle{fill:var(--ac)}
   </div>
 </section>
 
-<!-- ================= next ================= -->
+
 <section class="nx" id="nx">
   <div class="in">
     <div class="sat rv" id="sat" aria-hidden="true"><img src="img/saturn.webp" alt="" width="1486" height="837"></div>
@@ -339,18 +319,12 @@ const isStatic=location.search.includes('static');
 const still=isStatic||matchMedia('(prefers-reduced-motion:reduce)').matches;
 if(isStatic)document.documentElement.classList.add('static');
 const $=s=>document.querySelector(s);
-
-/* ---- 星（固定の地。1回だけ描く） ---- */
 const sc=$('#stars'),sx=sc.getContext('2d');
 function stars(){const d=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight;sc.width=W*d;sc.height=H*d;sx.setTransform(d,0,0,d,0,0);
   let s=5;const r=()=>(s=(s*16807)%2147483647)/2147483647;
   for(let i=0;i<260;i++){const b=r();sx.globalAlpha=.15+b*b*.8;sx.fillStyle=r()<.12?'#ffd9b8':(r()<.2?'#bcd4ff':'#fff');sx.beginPath();sx.arc(r()*W,r()*H,.3+b*b*1.3,0,7);sx.fill();}}
-
-/* ---- FV の軌道を回る30の点（月30本） ---- */
 const od=$('#od');[[41.7,12,150,1],[52.4,18,220,-1]].forEach(([r,n,sec,dir],k)=>{const g=document.createElement('div');g.className='rg';g.style.animationDuration=sec+'s';if(dir<0)g.style.animationDirection='reverse';
   for(let i=0;i<n;i++){const d=document.createElement('i');if((i+k)%6==0)d.className='a';d.style.transform=`rotate(${i/n*360+k*11}deg) translateX(calc(${r}vw * var(--k)))`;g.appendChild(d);}od.appendChild(g);});
-
-/* ---- 航路：各セクションの通過点をつないで1本の線にする ---- */
 const main=$('#main'),route=$('#route'),bg=route.querySelector('.bg'),fg=route.querySelector('.fg'),ship=$('#ship');
 let len=0,W=0,Lm=1,marks=[];const hud=$('#hud'),hs=$('#hs'),hk=$('#hk'),hb=$('#hb'),hd=$('#hd');
 const STG=[['#top','00','Launch'],['#s1','01','Gravity'],['#s2','02','Orbit'],['#s3','03','Moon Base'],['#nx','04','To Saturn']];
@@ -389,8 +363,6 @@ addEventListener('resize',()=>{stars();build();});
 stars();build();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(build);
 addEventListener('load',build);
-
-/* ---- 出現・カウントアップ ---- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('on');e.target.querySelectorAll('[data-count]').forEach(count);io.unobserve(e.target);}),{threshold:.15});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 function count(el){if(still||el.dataset.done)return;el.dataset.done=1;const to=+el.dataset.count,t0=performance.now();
@@ -399,7 +371,6 @@ if(!still)document.querySelectorAll('.fv [data-count]').forEach(count);
 })();
 </script>
 <script>
-/* livereload：localhost で開いている間だけ、保存のたびに自動で読み直す（公開時は動かない） */
 if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&!location.search.includes('static')){let last=null;setInterval(async()=>{try{const m=await (await fetch(location.pathname,{cache:'no-store'})).text();if(last&&m&&m!==last){sessionStorage.setItem('sy',scrollY);location.reload();}last=m;}catch(e){}},1500);
 const sy=sessionStorage.getItem('sy');if(sy){addEventListener('load',()=>{document.documentElement.style.scrollBehavior='auto';scrollTo(0,+sy);});}}
 </script>
